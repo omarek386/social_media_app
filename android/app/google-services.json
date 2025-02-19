@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "693811462583",
+    "project_id": "easylearnapp-fd076",
+    "storage_bucket": "easylearnapp-fd076.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:693811462583:android:7df9fd15dbb9edf0302832",
+        "android_client_info": {
+          "package_name": "com.example.easy_learn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfV8pHK9T7wJKVDS369mDQqeLfvtVc0mY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
