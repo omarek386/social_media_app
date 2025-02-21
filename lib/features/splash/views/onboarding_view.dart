@@ -1,6 +1,6 @@
+import 'package:easy_learn/core/router/routes.dart';
 import 'package:easy_learn/core/utils/custom_button.dart';
 import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Authentication/views/signin_view.dart';
 import 'package:easy_learn/features/splash/widgets/onboard_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -71,7 +71,7 @@ class _OnboardingViewState extends State<OnboardingView> {
               text: index == 2 ? "Get Started" : "Next",
               onTap: () {
                 if (index == 2) {
-                  Navigator.pushReplacementNamed(context, SigninView.routeName);
+                  Navigator.pushReplacementNamed(context, Routes.login);
                 } else {
                   controller.animateToPage(
                     index + 1,

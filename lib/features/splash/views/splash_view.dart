@@ -6,7 +6,6 @@ import 'package:page_transition/page_transition.dart';
 
 class SplashView extends StatelessWidget {
   const SplashView({super.key});
-  static String routeName = 'SplashView';
   @override
   Widget build(BuildContext context) {
     ScreenSize.init(context);

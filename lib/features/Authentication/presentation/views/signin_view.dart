@@ -1,12 +1,12 @@
 import 'package:easy_learn/core/utils/custom_button.dart';
 import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Authentication/views/signup_view.dart';
-import 'package:easy_learn/features/Authentication/widgets/normal_textfield.dart';
+import 'package:easy_learn/features/Authentication/presentation/widgets/normal_textfield.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/router/routes.dart';
 
 class SigninView extends StatefulWidget {
   const SigninView({super.key});
-  static String routeName = 'signin';
   @override
   State<SigninView> createState() => _SigninViewState();
 }
@@ -131,7 +131,7 @@ class _SigninViewState extends State<SigninView> {
                       onPressed: () {
                         Navigator.pushReplacementNamed(
                           context,
-                          SignupView.routeName,
+                          Routes.signup,
                         );
                       },
                       child: Text(
