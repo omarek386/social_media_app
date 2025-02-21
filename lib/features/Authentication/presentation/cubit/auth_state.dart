@@ -17,4 +17,26 @@ final class AuthSignUpFailed extends AuthState {
   AuthSignUpFailed(this.message);
 }
 
+//* pick image
+
+final class AuthPickImageLoading extends AuthState {}
+
+final class AuthPickImageSuccess extends AuthState {}
+
+final class AuthPickImageFailed extends AuthState {
+  final String message;
+
+  AuthPickImageFailed(this.message);
+}
+
 //* Sign In
+
+final class AuthSignInLoading extends AuthState {}
+
+final class AuthSignInSuccess extends AuthState {}
+
+final class AuthSignInFailed extends AuthState {
+  final String message;
+
+  AuthSignInFailed(this.message);
+}

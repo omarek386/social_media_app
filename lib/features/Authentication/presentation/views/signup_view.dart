@@ -39,7 +39,11 @@ class _SignupViewState extends State<SignupView> {
       },
       builder: (context, state) {
         return ModalProgressHUD(
-          inAsyncCall: state is AuthSignUpLoading,
+          inAsyncCall:
+              state is AuthSignUpLoading || state is AuthPickImageLoading,
+          progressIndicator: CircularProgressIndicator(
+            color: kPrimaryColor,
+          ),
           child: Scaffold(
             backgroundColor: kBGColor,
             body: Padding(
@@ -57,9 +61,12 @@ class _SignupViewState extends State<SignupView> {
                       children: [
                         CircleAvatar(
                           radius: ScreenSize.width / 5,
-                          backgroundImage: AssetImage(
-                            "assets/images/avatar.png",
-                          ),
+                          backgroundImage:
+                              context.read<AuthCubit>().image == null
+                                  ? AssetImage(
+                                      "assets/images/avatar.png",
+                                    )
+                                  : FileImage(context.read<AuthCubit>().image!),
                         ),
                         Positioned(
                           bottom: 0,
@@ -73,7 +80,9 @@ class _SignupViewState extends State<SignupView> {
                               color: kPrimaryColor,
                               size: ScreenSize.width / 15,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.read<AuthCubit>().pickImage();
+                            },
                           ),
                         ),
                       ],

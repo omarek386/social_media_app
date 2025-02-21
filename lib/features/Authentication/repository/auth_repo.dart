@@ -1,29 +1,36 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 import 'package:easy_learn/features/Authentication/data/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path/path.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthRepo {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   // final User? user = FirebaseAuth.instance.currentUser;
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final CollectionReference<Map<String, dynamic>> users =
+      FirebaseFirestore.instance.collection('users');
 
-  // Future<void> signInWithEmailAndPassword(String email, String password) async {
-  //   try {
-  //     await _firebaseAuth.signInWithEmailAndPassword(
-  //       email: email,
-  //       password: password,
-  //     );
-  //   } on FirebaseAuthException catch (e) {
-  //     log(e.toString());
-  //   } catch (e) {
-  //     log(e.toString());
-  //   }
-  // }
+  Future<Either<void, String>> signInWithEmailAndPassword(
+      String email, String password) async {
+    try {
+      await _firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return left(null);
+    } on FirebaseAuthException catch (e) {
+      log(e.toString());
+      return right(e.message!);
+    } catch (e) {
+      log(e.toString());
+      return right(e.toString());
+    }
+  }
 
   //* sign up with email and password ///////////////////////
 
@@ -33,22 +40,24 @@ class AuthRepo {
     required String email,
     required String password,
     required String userType,
-    required String profileImage,
   }) async {
     try {
+      uploadImage();
+      getDownloadUrl();
       await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
+
       UserModel user = UserModel(
         email: email,
         password: password,
         name: name,
         phoneNumber: phoneNumber,
         userType: userType,
-        profileImage: profileImage,
+        profileImage: imageUrl ?? '',
       );
-      await _firestore.collection('users').add(user.toMap());
+      await users.add(user.toMap()); //* add user to firestore
       return left(user);
     } on FirebaseAuthException catch (e) {
       log(e.toString());
@@ -62,10 +71,45 @@ class AuthRepo {
 
   //* image upload /////////////////////////////////////////
 
-  imagePick() async {
-    XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
+  File? profileImage;
 
-    return image;
+  Future<Either<File?, String>> imagePick() async {
+    try {
+      XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
+      if (image != null) {
+        profileImage = File(image.path);
+      }
+
+      return left(profileImage);
+    } on Exception catch (e) {
+      return right(e.toString());
+    }
+  }
+
+  SupabaseClient supabaseClient = Supabase.instance.client;
+  String? path;
+
+  uploadImage() async {
+    if (profileImage != null) {
+      try {
+        path = basename(profileImage!.path);
+        await supabaseClient.storage
+            .from('Easy_learn')
+            .upload(path!, profileImage!);
+      } catch (e) {
+        log(e.toString());
+      }
+    }
+  }
+
+  String? imageUrl;
+
+  getDownloadUrl() {
+    try {
+      imageUrl = supabaseClient.storage.from('Easy_learn').getPublicUrl(path!);
+    } catch (e) {
+      log(e.toString());
+    }
   }
 
   // Future<void> signOut() async {

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 import 'package:easy_learn/features/Authentication/data/user_model.dart';
 import 'package:easy_learn/features/Authentication/repository/auth_repo.dart';
@@ -7,6 +9,7 @@ part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   AuthCubit() : super(AuthInitial());
+  AuthRepo authRepo = AuthRepo();
 
   //* Sign Up
 
@@ -20,9 +23,9 @@ class AuthCubit extends Cubit<AuthState> {
   GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
   GlobalKey<FormState> nameKey = GlobalKey<FormState>();
 
-  signUp() async {
+  Future<void> signUp() async {
     emit(AuthSignUpLoading());
-    AuthRepo authRepo = AuthRepo();
+
     Either<UserModel, String> response =
         await authRepo.signUpWithEmailAndPassword(
       name: nameUP.text,
@@ -30,7 +33,6 @@ class AuthCubit extends Cubit<AuthState> {
       email: emailUP.text,
       password: passwordUP.text,
       userType: userType ?? '',
-      profileImage: '',
     );
     response.fold(
       (user) {
@@ -38,6 +40,52 @@ class AuthCubit extends Cubit<AuthState> {
       },
       (message) {
         emit(AuthSignUpFailed(message));
+      },
+    );
+  }
+
+  //* pick image
+
+  File? image;
+
+  Future<void> pickImage() async {
+    emit(AuthPickImageLoading());
+
+    await authRepo.imagePick().then(
+      (value) {
+        value.fold(
+          (image) {
+            this.image = image;
+            emit(AuthPickImageSuccess());
+          },
+          (message) {
+            emit(AuthPickImageFailed(message));
+          },
+        );
+      },
+    );
+  }
+
+//* Sign In
+
+  TextEditingController emailIN = TextEditingController();
+  TextEditingController passwordIN = TextEditingController();
+  GlobalKey<FormState> emailKeyIN = GlobalKey<FormState>();
+  GlobalKey<FormState> passwordKeyIN = GlobalKey<FormState>();
+
+  Future<void> signIn() async {
+    emit(AuthSignInLoading());
+
+    Either<void, String> response = await authRepo.signInWithEmailAndPassword(
+      emailIN.text,
+      passwordIN.text,
+    );
+    response.fold(
+      (user) {
+        emit(AuthSignInSuccess());
+      },
+      (message) {
+        emit(AuthSignInFailed(message));
       },
     );
   }
