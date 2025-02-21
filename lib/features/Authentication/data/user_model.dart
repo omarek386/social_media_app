@@ -5,6 +5,9 @@ class UserModel {
   final String password;
   final String userType;
   final String profileImage;
+  final num latitude;
+  final num longitude;
+  final String address;
 
   UserModel({
     required this.name,
@@ -13,6 +16,9 @@ class UserModel {
     required this.password,
     required this.userType,
     required this.profileImage,
+    required this.latitude,
+    required this.longitude,
+    required this.address,
   });
 
   Map<String, dynamic> toMap() {
@@ -23,6 +29,9 @@ class UserModel {
       'password': password,
       'userType': userType,
       'profileImage': profileImage,
+      'latitude': latitude,
+      'longitude': longitude,
+      'address': address,
     };
   }
 
@@ -34,6 +43,9 @@ class UserModel {
       password: map['password'],
       userType: map['userType'],
       profileImage: map['profileImage'],
+      latitude: map['latitude'],
+      longitude: map['longitude'],
+      address: map['address'],
     );
   }
 }

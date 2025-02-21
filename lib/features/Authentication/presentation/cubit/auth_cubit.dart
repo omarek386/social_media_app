@@ -5,6 +5,7 @@ import 'package:easy_learn/features/Authentication/data/user_model.dart';
 import 'package:easy_learn/features/Authentication/repository/auth_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
@@ -25,7 +26,6 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> signUp() async {
     emit(AuthSignUpLoading());
-
     Either<UserModel, String> response =
         await authRepo.signUpWithEmailAndPassword(
       name: nameUP.text,
@@ -86,6 +86,25 @@ class AuthCubit extends Cubit<AuthState> {
       },
       (message) {
         emit(AuthSignInFailed(message));
+      },
+    );
+  }
+
+  //* location
+
+  Future<void> getLocation() async {
+    emit(AuthLocationLoading());
+    await authRepo.getLocation().then(
+      (value) {
+        value.fold(
+          (position) {
+            emit(AuthLocationSuccess(position));
+            return position;
+          },
+          (message) {
+            emit(AuthLocationFailed(message));
+          },
+        );
       },
     );
   }

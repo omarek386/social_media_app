@@ -9,8 +9,9 @@ plugins {
 }
 
 android {
+    
     namespace = "com.example.easy_learn"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 34
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -32,6 +33,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         minSdkVersion 23   
+        
     }
 
     buildTypes {

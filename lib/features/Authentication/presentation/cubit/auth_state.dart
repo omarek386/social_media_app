@@ -40,3 +40,19 @@ final class AuthSignInFailed extends AuthState {
 
   AuthSignInFailed(this.message);
 }
+
+//* Location
+
+final class AuthLocationLoading extends AuthState {}
+
+final class AuthLocationSuccess extends AuthState {
+  final Position position;
+
+  AuthLocationSuccess(this.position);
+}
+
+final class AuthLocationFailed extends AuthState {
+  final String message;
+
+  AuthLocationFailed(this.message);
+}

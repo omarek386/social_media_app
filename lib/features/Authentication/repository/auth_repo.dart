@@ -3,8 +3,10 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
+import 'package:easy_learn/core/services/Locatoin/geolocation.dart';
 import 'package:easy_learn/features/Authentication/data/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -42,13 +44,10 @@ class AuthRepo {
     required String userType,
   }) async {
     try {
-      uploadImage();
+      Position position = await Geolocation.getCurrentPosition();
+      String address = await Geolocation.getFullAddress(position);
+      await uploadImage();
       getDownloadUrl();
-      await _firebaseAuth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-
       UserModel user = UserModel(
         email: email,
         password: password,
@@ -56,6 +55,13 @@ class AuthRepo {
         phoneNumber: phoneNumber,
         userType: userType,
         profileImage: imageUrl ?? '',
+        latitude: position.latitude,
+        longitude: position.longitude,
+        address: address,
+      );
+      await _firebaseAuth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
       );
       await users.add(user.toMap()); //* add user to firestore
       return left(user);
@@ -89,7 +95,7 @@ class AuthRepo {
   SupabaseClient supabaseClient = Supabase.instance.client;
   String? path;
 
-  uploadImage() async {
+  Future<void> uploadImage() async {
     if (profileImage != null) {
       try {
         path = basename(profileImage!.path);
@@ -109,6 +115,18 @@ class AuthRepo {
       imageUrl = supabaseClient.storage.from('Easy_learn').getPublicUrl(path!);
     } catch (e) {
       log(e.toString());
+    }
+  }
+
+  //* location /////////////////////////////////////////////
+
+  Future<Either<Position, String>> getLocation() async {
+    try {
+      Position position = await Geolocation.getCurrentPosition();
+      return Left(position);
+    } catch (e) {
+      log(e.toString());
+      return right(e.toString());
     }
   }
 

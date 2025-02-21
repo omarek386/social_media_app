@@ -16,12 +16,25 @@ class SigninView extends StatefulWidget {
 
 class _SigninViewState extends State<SigninView> {
   @override
+  void initState() {
+    super.initState();
+    context.read<AuthCubit>().getLocation();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthSignInSuccess) {
           Navigator.pushReplacementNamed(context, Routes.home);
         } else if (state is AuthSignInFailed) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.message),
+              backgroundColor: Colors.red,
+            ),
+          );
+        } else if (state is AuthLocationFailed) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.message),
