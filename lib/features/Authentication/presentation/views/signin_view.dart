@@ -27,6 +27,12 @@ class _SigninViewState extends State<SigninView> {
       listener: (context, state) {
         if (state is AuthSignInSuccess) {
           Navigator.pushReplacementNamed(context, Routes.home);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text("Sign In Successful"),
+              backgroundColor: Colors.green,
+            ),
+          );
         } else if (state is AuthSignInFailed) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

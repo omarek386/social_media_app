@@ -64,6 +64,8 @@ class AuthRepo {
         password: password,
       );
       await users.add(user.toMap()); //* add user to firestore
+      await _firebaseAuth.currentUser!.sendEmailVerification();
+
       return left(user);
     } on FirebaseAuthException catch (e) {
       log(e.toString());

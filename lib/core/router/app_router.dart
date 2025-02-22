@@ -1,5 +1,6 @@
 import 'package:easy_learn/core/router/routes.dart';
 import 'package:easy_learn/features/Authentication/presentation/cubit/auth_cubit.dart';
+import 'package:easy_learn/features/Home/presentation/views/home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -12,8 +13,8 @@ class AppRouter {
   Route onGenerateRoute(RouteSettings settings) {
     AuthCubit authCubit = AuthCubit();
     switch (settings.name) {
-      // case Routes.home:
-      //   return MaterialPageRoute(builder: (_) => Home());
+      case Routes.home:
+        return MaterialPageRoute(builder: (_) => Home());
       case Routes.login:
         return MaterialPageRoute(
             builder: (_) => BlocProvider(
