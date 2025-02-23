@@ -2,9 +2,11 @@ import 'package:easy_learn/core/utils/custom_button.dart';
 import 'package:easy_learn/core/utils/utils.dart';
 import 'package:easy_learn/features/Authentication/presentation/cubit/auth_cubit.dart';
 import 'package:easy_learn/features/Authentication/presentation/widgets/normal_textfield.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+import 'package:stylish_dialog/stylish_dialog.dart';
 
 import '../../../../core/router/routes.dart';
 
@@ -26,27 +28,36 @@ class _SigninViewState extends State<SigninView> {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthSignInSuccess) {
-          Navigator.pushReplacementNamed(context, Routes.home);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("Sign In Successful"),
-              backgroundColor: Colors.green,
-            ),
-          );
+          if (FirebaseAuth.instance.currentUser!.emailVerified) {
+            Navigator.pushReplacementNamed(context, Routes.home);
+            StylishDialog(
+              context: context,
+              alertType: StylishDialogType.SUCCESS,
+              title: Text('Success'),
+              content: Text('You have successfully signed in'),
+            ).show();
+          } else {
+            StylishDialog(
+              context: context,
+              alertType: StylishDialogType.INFO,
+              title: Text('oops!'),
+              content: Text('Please verify your email'),
+            ).show();
+          }
         } else if (state is AuthSignInFailed) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: Colors.red,
-            ),
-          );
+          StylishDialog(
+            context: context,
+            alertType: StylishDialogType.ERROR,
+            title: Text('Error'),
+            content: Text(state.message),
+          ).show();
         } else if (state is AuthLocationFailed) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: Colors.red,
-            ),
-          );
+          StylishDialog(
+            context: context,
+            alertType: StylishDialogType.ERROR,
+            title: Text('Error'),
+            content: Text(state.message),
+          ).show();
         }
       },
       builder: (context, state) {

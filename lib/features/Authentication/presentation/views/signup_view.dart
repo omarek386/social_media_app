@@ -8,6 +8,7 @@ import 'package:easy_learn/features/Authentication/presentation/widgets/secret_t
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+import 'package:stylish_dialog/stylish_dialog.dart';
 
 class SignupView extends StatefulWidget {
   const SignupView({super.key});
@@ -21,20 +22,20 @@ class _SignupViewState extends State<SignupView> {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthSignUpSuccess) {
+          StylishDialog(
+            context: context,
+            alertType: StylishDialogType.SUCCESS,
+            title: Text('Success'),
+            content: Text('You have successfully signed in'),
+          ).show();
           Navigator.pushNamed(context, Routes.login);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text("Sign Up Successful"),
-              backgroundColor: Colors.green,
-            ),
-          );
         } else if (state is AuthSignUpFailed) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: Colors.red,
-            ),
-          );
+          StylishDialog(
+            context: context,
+            alertType: StylishDialogType.ERROR,
+            title: Text('Error'),
+            content: Text(state.message),
+          ).show();
         }
       },
       builder: (context, state) {

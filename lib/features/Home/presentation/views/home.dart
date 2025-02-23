@@ -24,52 +24,55 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: kBGColor,
-      bottomNavigationBar: AnimatedNotchBottomBar(
-        color: kPrimaryColor,
-        notchBottomBarController: notchBottomBarController,
-        bottomBarItems: [
-          const BottomBarItem(
-              inActiveItem: Icon(
-                Icons.home_filled,
-                color: Colors.blueGrey,
-              ),
-              activeItem: Icon(
-                Icons.home_filled,
-                color: Colors.blueAccent,
-              ),
-              itemLabel: 'Home'),
-          const BottomBarItem(
-              inActiveItem: Icon(
-                Icons.chat_bubble,
-                color: Colors.blueGrey,
-              ),
-              activeItem: Icon(
-                Icons.chat_bubble,
-                color: Colors.blueAccent,
-              ),
-              itemLabel: 'chats'),
-          const BottomBarItem(
-              inActiveItem: Icon(
-                Icons.person,
-                color: Colors.blueGrey,
-              ),
-              activeItem: Icon(
-                Icons.person,
-                color: Colors.blueAccent,
-              ),
-              itemLabel: 'profile'),
-        ],
-        onTap: (index) {
-          setState(() {
-            notchBottomBarController.jumpTo(index);
-          });
-        },
-        kIconSize: ScreenSize.width / 20,
-        kBottomRadius: ScreenSize.width / 20,
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: kBGColor,
+        bottomNavigationBar: AnimatedNotchBottomBar(
+          color: kPrimaryColor,
+          notchBottomBarController: notchBottomBarController,
+          bottomBarItems: [
+            const BottomBarItem(
+                inActiveItem: Icon(
+                  Icons.home_filled,
+                  color: Colors.blueGrey,
+                ),
+                activeItem: Icon(
+                  Icons.home_filled,
+                  color: Colors.blueAccent,
+                ),
+                itemLabel: 'Home'),
+            const BottomBarItem(
+                inActiveItem: Icon(
+                  Icons.chat_bubble,
+                  color: Colors.blueGrey,
+                ),
+                activeItem: Icon(
+                  Icons.chat_bubble,
+                  color: Colors.blueAccent,
+                ),
+                itemLabel: 'chats'),
+            const BottomBarItem(
+                inActiveItem: Icon(
+                  Icons.person,
+                  color: Colors.blueGrey,
+                ),
+                activeItem: Icon(
+                  Icons.person,
+                  color: Colors.blueAccent,
+                ),
+                itemLabel: 'profile'),
+          ],
+          onTap: (index) {
+            setState(() {
+              notchBottomBarController.jumpTo(index);
+            });
+          },
+          kIconSize: ScreenSize.width / 20,
+          kBottomRadius: ScreenSize.width / 20,
+        ),
+        body: pages[notchBottomBarController.index],
       ),
-      body: pages[notchBottomBarController.index],
     );
   }
 }

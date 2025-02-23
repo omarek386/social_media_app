@@ -1,4 +1,5 @@
 import 'package:easy_learn/core/utils/utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -18,6 +19,19 @@ class ProfileScreen extends StatelessWidget {
             color: Colors.white,
             fontSize: ScreenSize.width / 20,
           ),
+        ),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton(
+              onPressed: () {
+                FirebaseAuth.instance.signOut();
+              },
+              child: Text('Logout'),
+            ),
+          ],
         ),
       ),
     );
