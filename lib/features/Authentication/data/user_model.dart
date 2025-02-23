@@ -5,8 +5,8 @@ class UserModel {
   final String password;
   final String userType;
   final String profileImage;
-  final num latitude;
-  final num longitude;
+  final double latitude;
+  final double longitude;
   final String address;
 
   UserModel({

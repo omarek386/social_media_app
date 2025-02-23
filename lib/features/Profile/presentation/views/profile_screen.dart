@@ -1,9 +1,23 @@
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import '../../../../core/utils/utils.dart';
+import '../cubit/profile_cubit.dart';
+import '../widgets/data_box.dart';
+import '../widgets/profile_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  @override
+  void initState() {
+    context.read<ProfileCubit>().getProfileData();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -17,21 +31,39 @@ class ProfileScreen extends StatelessWidget {
           'profile',
           style: TextStyle(
             color: Colors.white,
-            fontSize: ScreenSize.width / 20,
+            fontSize: ScreenSize.width / 15,
+            fontFamily: kHeaderfont,
           ),
         ),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextButton(
-              onPressed: () {
-                FirebaseAuth.instance.signOut();
-              },
-              child: Text('Logout'),
-            ),
-          ],
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: ScreenSize.width / 20),
+        child: BlocBuilder<ProfileCubit, ProfileState>(
+          builder: (context, state) {
+            if (state is ProfileLoading) {
+              return Center(
+                child: CircularProgressIndicator(),
+              );
+            } else if (state is ProfileError) {
+              return Center(
+                child: Text(state.message),
+              );
+            } else if (state is ProfileLoaded) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ProfileImage(imageUrl: state.profileModel.imageUrl),
+                  DataBox(text: state.profileModel.name),
+                  DataBox(text: state.profileModel.email),
+                  DataBox(text: state.profileModel.phone),
+                  DataBox(text: state.profileModel.address),
+                ],
+              );
+            } else {
+              return Container();
+            }
+          },
         ),
       ),
     );

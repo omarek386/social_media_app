@@ -1,10 +1,12 @@
-import 'package:easy_learn/core/router/routes.dart';
-import 'package:easy_learn/core/utils/custom_button.dart';
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Authentication/presentation/cubit/auth_cubit.dart';
-import 'package:easy_learn/features/Authentication/presentation/widgets/normal_textfield.dart';
-import 'package:easy_learn/features/Authentication/presentation/widgets/radio_type.dart';
-import 'package:easy_learn/features/Authentication/presentation/widgets/secret_textfield.dart';
+import '../../../../core/router/routes.dart';
+import '../../../../core/utils/custom_button.dart';
+import '../../../../core/utils/utils.dart';
+import '../cubit/auth_cubit.dart';
+import '../widgets/normal_textfield.dart';
+import '../widgets/radio_type.dart';
+import '../widgets/secret_textfield.dart';
+import '../widgets/signin_from_signup.dart';
+import '../widgets/signup_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -58,39 +60,11 @@ class _SignupViewState extends State<SignupView> {
                     SizedBox(
                       height: ScreenSize.height / 15,
                     ),
-                    Stack(
-                      children: [
-                        CircleAvatar(
-                          radius: ScreenSize.width / 5,
-                          backgroundImage:
-                              context.read<AuthCubit>().image == null
-                                  ? AssetImage(
-                                      "assets/images/avatar.png",
-                                    )
-                                  : FileImage(context.read<AuthCubit>().image!),
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: IconButton(
-                            style: IconButton.styleFrom(
-                                shape: CircleBorder(),
-                                backgroundColor: kBGColor),
-                            icon: Icon(
-                              Icons.camera_alt,
-                              color: kPrimaryColor,
-                              size: ScreenSize.width / 15,
-                            ),
-                            onPressed: () {
-                              context.read<AuthCubit>().pickImage();
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
+                    SignupImage(),
                     SizedBox(
                       height: ScreenSize.height / 30,
                     ),
+                    //* Sign Up Text
                     Row(
                       children: [
                         Text(
@@ -107,6 +81,7 @@ class _SignupViewState extends State<SignupView> {
                     SizedBox(
                       height: ScreenSize.height / 20,
                     ),
+                    //* Name Textfield
                     NormalTextfield(
                       controller: context.read<AuthCubit>().nameUP,
                       type: TextInputType.name,
@@ -117,6 +92,7 @@ class _SignupViewState extends State<SignupView> {
                     SizedBox(
                       height: ScreenSize.height / 20,
                     ),
+                    //* Phone Textfield
                     NormalTextfield(
                       controller: context.read<AuthCubit>().phoneUP,
                       type: TextInputType.phone,
@@ -127,6 +103,7 @@ class _SignupViewState extends State<SignupView> {
                     SizedBox(
                       height: ScreenSize.height / 20,
                     ),
+                    //* Email Textfield
                     NormalTextfield(
                       controller: context.read<AuthCubit>().emailUP,
                       type: TextInputType.emailAddress,
@@ -137,6 +114,7 @@ class _SignupViewState extends State<SignupView> {
                     SizedBox(
                       height: ScreenSize.height / 20,
                     ),
+                    //* Password Textfield
                     SecretTextField(
                       controller: context.read<AuthCubit>().passwordUP,
                       formKey: context.read<AuthCubit>().passwordKey,
@@ -147,6 +125,7 @@ class _SignupViewState extends State<SignupView> {
                     SizedBox(
                       height: ScreenSize.height / 15,
                     ),
+                    //* Radio Buttons
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -182,6 +161,7 @@ class _SignupViewState extends State<SignupView> {
                     SizedBox(
                       height: ScreenSize.height / 20,
                     ),
+                    //* Sign Up Button
                     CustomButton(
                       text: "Sign Up",
                       onTap: () {
@@ -191,33 +171,7 @@ class _SignupViewState extends State<SignupView> {
                     SizedBox(
                       height: ScreenSize.height / 20,
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "Already have an account? ",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: ScreenSize.width / 20,
-                            fontFamily: kBodyfont,
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () {
-                            Navigator.pushNamed(context, Routes.login);
-                          },
-                          child: Text(
-                            "Sign In", // Replace with your desired text
-                            style: TextStyle(
-                              color: kPrimaryColor,
-                              fontSize: ScreenSize.width / 20,
-                              fontFamily: kBodyfont,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    SigninFromSignup(),
                     SizedBox(
                       height: ScreenSize.height / 20,
                     ),

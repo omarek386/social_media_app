@@ -1,6 +1,6 @@
-import 'package:easy_learn/core/router/routes.dart';
-import 'package:easy_learn/features/Authentication/presentation/cubit/auth_cubit.dart';
-import 'package:easy_learn/features/Home/presentation/views/home.dart';
+import 'routes.dart';
+import '../../features/Authentication/presentation/cubit/auth_cubit.dart';
+import '../../features/Home/presentation/views/home.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

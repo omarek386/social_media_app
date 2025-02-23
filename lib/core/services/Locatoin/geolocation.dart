@@ -200,6 +200,13 @@ class Geolocation {
         .replaceAll(placemark.street.toString(), '');
   }
 
+  static Future<String> getCountryAndCity(
+      double latitude, double longitude) async {
+    List<Placemark> placemark =
+        await placemarkFromCoordinates(latitude, longitude);
+    return '${placemark[0].country}, ${placemark[0].locality}';
+  }
+
   static Future<String> getFullAddressWithoutCountryAndCityAndStreet(
       Position position) async {
     Placemark placemark = await getPlacemark(position);

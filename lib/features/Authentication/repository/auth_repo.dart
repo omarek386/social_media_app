@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
-import 'package:easy_learn/core/services/Locatoin/geolocation.dart';
-import 'package:easy_learn/features/Authentication/data/user_model.dart';
+import '../../../core/services/Locatoin/geolocation.dart';
+import '../data/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';

@@ -1,7 +1,9 @@
-import 'package:easy_learn/core/utils/custom_button.dart';
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Authentication/presentation/cubit/auth_cubit.dart';
-import 'package:easy_learn/features/Authentication/presentation/widgets/normal_textfield.dart';
+import '../../../../core/utils/custom_button.dart';
+import '../../../../core/utils/utils.dart';
+import '../cubit/auth_cubit.dart';
+import '../widgets/normal_textfield.dart';
+import '../widgets/signin_with_google_button.dart';
+import '../widgets/signup_from_signin.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -87,6 +89,7 @@ class _SigninViewState extends State<SigninView> {
                       SizedBox(
                         height: ScreenSize.height / 30,
                       ),
+                      //* Sign In Text
                       Row(
                         children: [
                           Text(
@@ -103,6 +106,7 @@ class _SigninViewState extends State<SigninView> {
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
+                      //* Email Textfield
                       NormalTextfield(
                         formKey: context.read<AuthCubit>().emailKeyIN,
                         controller: context.read<AuthCubit>().emailIN,
@@ -113,6 +117,7 @@ class _SigninViewState extends State<SigninView> {
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
+                      //* Password Textfield
                       NormalTextfield(
                         formKey: context.read<AuthCubit>().passwordKeyIN,
                         controller: context.read<AuthCubit>().passwordIN,
@@ -123,6 +128,7 @@ class _SigninViewState extends State<SigninView> {
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
+                      //* Sign In Button
                       CustomButton(
                         text: "Sign In",
                         onTap: () {
@@ -132,70 +138,11 @@ class _SigninViewState extends State<SigninView> {
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
-                      MaterialButton(
-                        minWidth: ScreenSize.width / 2,
-                        height: ScreenSize.height / 15,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            ScreenSize.width / 40,
-                          ),
-                        ),
-                        color: kSecondaryColor,
-                        onPressed: () {},
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              "Sign In with ",
-                              style: TextStyle(
-                                color: kBGColor,
-                                fontSize: ScreenSize.width / 20,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: kBodyfont,
-                              ),
-                            ),
-                            Image.asset(
-                              "assets/images/google.png",
-                              width: ScreenSize.width / 10,
-                              height: ScreenSize.height / 20,
-                            ),
-                          ],
-                        ),
-                      ),
+                      SigninWithGoogleButton(),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            "Don't have an account?",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: ScreenSize.width / 20,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: kBodyfont,
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pushReplacementNamed(
-                                context,
-                                Routes.signup,
-                              );
-                            },
-                            child: Text(
-                              "Sign Up",
-                              style: TextStyle(
-                                color: kPrimaryColor,
-                                fontSize: ScreenSize.width / 20,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: kBodyfont,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                      SignupFromSignin(),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),

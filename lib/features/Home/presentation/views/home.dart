@@ -1,9 +1,11 @@
 import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Chats/presentation/views/chate_screen.dart';
-import 'package:easy_learn/features/Home/presentation/views/home_screen.dart';
-import 'package:easy_learn/features/Profile/presentation/views/profile_screen.dart';
+import '../../../../core/utils/utils.dart';
+import '../../../Chats/presentation/views/chate_screen.dart';
+import 'home_screen.dart';
+import '../../../Profile/presentation/cubit/profile_cubit.dart';
+import '../../../Profile/presentation/views/profile_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class Home extends StatefulWidget {
   const Home({super.key});
@@ -16,61 +18,65 @@ class _HomeState extends State<Home> {
   NotchBottomBarController notchBottomBarController =
       NotchBottomBarController();
 
-  List<Widget> pages = [
+  List pages = [
     HomeScreen(),
     ChatScreen(),
-    ProfileScreen(),
+    BlocProvider(
+      create: (context) => ProfileCubit(),
+      child: ProfileScreen(),
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    var animatedNotchBottomBar = AnimatedNotchBottomBar(
+      color: kPrimaryColor,
+      notchBottomBarController: notchBottomBarController,
+      bottomBarItems: [
+        const BottomBarItem(
+            inActiveItem: Icon(
+              Icons.home_filled,
+              color: Colors.blueGrey,
+            ),
+            activeItem: Icon(
+              Icons.home_filled,
+              color: Colors.blueAccent,
+            ),
+            itemLabel: 'Home'),
+        const BottomBarItem(
+            inActiveItem: Icon(
+              Icons.chat_bubble,
+              color: Colors.blueGrey,
+            ),
+            activeItem: Icon(
+              Icons.chat_bubble,
+              color: Colors.blueAccent,
+            ),
+            itemLabel: 'chats'),
+        const BottomBarItem(
+            inActiveItem: Icon(
+              Icons.person,
+              color: Colors.blueGrey,
+            ),
+            activeItem: Icon(
+              Icons.person,
+              color: Colors.blueAccent,
+            ),
+            itemLabel: 'profile'),
+      ],
+      onTap: (index) {
+        setState(() {
+          notchBottomBarController.jumpTo(index);
+        });
+      },
+      kIconSize: ScreenSize.width / 20,
+      kBottomRadius: ScreenSize.width / 20,
+    );
     return PopScope(
       canPop: false,
       child: Scaffold(
         backgroundColor: kBGColor,
-        bottomNavigationBar: AnimatedNotchBottomBar(
-          color: kPrimaryColor,
-          notchBottomBarController: notchBottomBarController,
-          bottomBarItems: [
-            const BottomBarItem(
-                inActiveItem: Icon(
-                  Icons.home_filled,
-                  color: Colors.blueGrey,
-                ),
-                activeItem: Icon(
-                  Icons.home_filled,
-                  color: Colors.blueAccent,
-                ),
-                itemLabel: 'Home'),
-            const BottomBarItem(
-                inActiveItem: Icon(
-                  Icons.chat_bubble,
-                  color: Colors.blueGrey,
-                ),
-                activeItem: Icon(
-                  Icons.chat_bubble,
-                  color: Colors.blueAccent,
-                ),
-                itemLabel: 'chats'),
-            const BottomBarItem(
-                inActiveItem: Icon(
-                  Icons.person,
-                  color: Colors.blueGrey,
-                ),
-                activeItem: Icon(
-                  Icons.person,
-                  color: Colors.blueAccent,
-                ),
-                itemLabel: 'profile'),
-          ],
-          onTap: (index) {
-            setState(() {
-              notchBottomBarController.jumpTo(index);
-            });
-          },
-          kIconSize: ScreenSize.width / 20,
-          kBottomRadius: ScreenSize.width / 20,
-        ),
+        bottomNavigationBar: animatedNotchBottomBar,
         body: pages[notchBottomBarController.index],
       ),
     );

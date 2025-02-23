@@ -1,7 +1,7 @@
-import 'package:easy_learn/core/router/routes.dart';
-import 'package:easy_learn/core/utils/custom_button.dart';
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/splash/widgets/onboard_widget.dart';
+import '../../../core/router/routes.dart';
+import '../../../core/utils/custom_button.dart';
+import '../../../core/utils/utils.dart';
+import '../widgets/onboard_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 

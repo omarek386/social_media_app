@@ -1,7 +1,7 @@
 import 'package:animated_splash_screen/animated_splash_screen.dart';
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Home/presentation/views/home.dart';
-import 'package:easy_learn/features/splash/views/onboarding_view.dart';
+import '../../../core/utils/utils.dart';
+import '../../Home/presentation/views/home.dart';
+import 'onboarding_view.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
