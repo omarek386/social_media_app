@@ -19,4 +19,14 @@ class ProfileCubit extends Cubit<ProfileState> {
       emit(ProfileError(e.toString()));
     }
   }
+
+  Future<void> signOut() async {
+    emit(ProfileSignOutLoading());
+    try {
+      await _profileRepo.signOut();
+      emit(ProfileSignOutLoaded());
+    } catch (e) {
+      emit(ProfileError(e.toString()));
+    }
+  }
 }

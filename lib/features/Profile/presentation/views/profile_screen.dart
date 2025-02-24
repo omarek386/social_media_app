@@ -1,3 +1,5 @@
+import 'package:easy_learn/core/router/routes.dart';
+
 import '../../../../core/utils/utils.dart';
 import '../cubit/profile_cubit.dart';
 import '../widgets/data_box.dart';
@@ -35,12 +37,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
             fontFamily: kHeaderfont,
           ),
         ),
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.read<ProfileCubit>().signOut();
+              Navigator.pushReplacementNamed(context, Routes.login);
+            },
+            icon: Icon(
+              Icons.exit_to_app,
+              color: Colors.white,
+              size: ScreenSize.width / 15,
+            ),
+          ),
+        ],
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: ScreenSize.width / 20),
         child: BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, state) {
-            if (state is ProfileLoading) {
+            if (state is ProfileLoading || state is ProfileSignOutLoading) {
               return Center(
                 child: CircularProgressIndicator(),
               );

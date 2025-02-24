@@ -18,3 +18,7 @@ final class ProfileError extends ProfileState {
 
   ProfileError(this.message);
 }
+
+final class ProfileSignOutLoading extends ProfileState {}
+
+final class ProfileSignOutLoaded extends ProfileState {}
