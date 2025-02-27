@@ -1,3 +1,8 @@
+import 'dart:developer';
+
+import 'package:easy_learn/core/services/database/cache_helper.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 import 'core/constants/apis.dart';
 import 'core/router/app_router.dart';
 import 'core/router/routes.dart';
@@ -9,6 +14,7 @@ import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await CacheHelper.init();
   await Supabase.initialize(
     url: baseUrl,
     anonKey: apiKey,
@@ -16,21 +22,39 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
   runApp(MyApp(
     appRouter: AppRouter(),
   ));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key, required this.appRouter});
   final AppRouter appRouter;
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    FirebaseAuth.instance.authStateChanges().listen((user) {
+      if (user == null) {
+        log('User is currently signed out!');
+      } else {
+        log('User is signed in!');
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       initialRoute: Routes.splash,
-      onGenerateRoute: appRouter.onGenerateRoute,
+      onGenerateRoute: widget.appRouter.onGenerateRoute,
     );
   }
 }

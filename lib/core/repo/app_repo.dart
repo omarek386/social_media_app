@@ -1,10 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:easy_learn/core/constants/cach_keys.dart';
+import 'package:easy_learn/core/services/database/cache_helper.dart';
 import '../../../core/services/Locatoin/geolocation.dart';
-import '../../Authentication/data/user_model.dart';
-import '../data/profile_model.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 
-class ProfileRepo {
+import '../../features/Authentication/data/user_model.dart';
+import '../../features/Profile/data/profile_model.dart';
+
+class AppRepo {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   Future<String> getDocId() async {
     try {
@@ -31,6 +35,12 @@ class ProfileRepo {
       UserModel user = UserModel.fromMap(userSnapshot.data()!);
       String address =
           await Geolocation.getCountryAndCity(user.latitude, user.longitude);
+      CacheHelper.saveData(key: addressKey, value: address);
+      CacheHelper.saveData(key: imageUrlKey, value: user.profileImage);
+      CacheHelper.saveData(key: phoneKey, value: user.phoneNumber);
+      CacheHelper.saveData(key: emailKey, value: user.email);
+      CacheHelper.saveData(key: nameKey, value: user.name);
+
       return ProfileModel(
         name: user.name,
         email: user.email,
