@@ -1,6 +1,6 @@
-import 'package:easy_learn/core/constants/apis.dart';
-import 'package:easy_learn/core/router/app_router.dart';
-import 'package:easy_learn/core/router/routes.dart';
+import 'core/constants/apis.dart';
+import 'core/router/app_router.dart';
+import 'core/router/routes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';

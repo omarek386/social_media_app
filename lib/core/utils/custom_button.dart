@@ -1,4 +1,4 @@
-import 'package:easy_learn/core/utils/utils.dart';
+import 'utils.dart';
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {

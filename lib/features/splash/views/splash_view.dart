@@ -1,6 +1,8 @@
 import 'package:animated_splash_screen/animated_splash_screen.dart';
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/splash/views/onboarding_view.dart';
+import '../../../core/utils/utils.dart';
+import '../../Home/presentation/views/home.dart';
+import 'onboarding_view.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
@@ -13,7 +15,9 @@ class SplashView extends StatelessWidget {
       backgroundColor: kBGColor,
       splash: kLogoIcon,
       splashIconSize: ScreenSize.width / 2,
-      nextScreen: const OnboardingView(),
+      nextScreen: FirebaseAuth.instance.currentUser == null
+          ? const OnboardingView()
+          : Home(),
       splashTransition: SplashTransition.fadeTransition,
       duration: 3000,
       pageTransitionType: PageTransitionType.bottomToTop,

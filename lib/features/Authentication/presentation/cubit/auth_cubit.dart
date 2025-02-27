@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
-import 'package:easy_learn/features/Authentication/data/user_model.dart';
-import 'package:easy_learn/features/Authentication/repository/auth_repo.dart';
+import '../../data/user_model.dart';
+import '../../repository/auth_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
