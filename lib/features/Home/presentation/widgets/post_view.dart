@@ -1,11 +1,12 @@
 import 'package:easy_learn/core/utils/utils.dart';
+import 'package:easy_learn/features/Home/data/post_model.dart';
 import 'package:easy_learn/features/Home/presentation/widgets/like_and_comment_w_idget.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class PostView extends StatelessWidget {
-  const PostView({
-    super.key,
-  });
+  const PostView({super.key, required this.postModel});
+  final PostModel postModel;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,7 @@ class PostView extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: ScreenSize.width / 15,
-                  backgroundImage: AssetImage(kLogoIcon),
+                  backgroundImage: NetworkImage(postModel.userImageUrl),
                 ),
               ],
             ),
@@ -34,7 +35,7 @@ class PostView extends StatelessWidget {
                   text: TextSpan(
                     children: [
                       TextSpan(
-                        text: 'User Name ',
+                        text: '${postModel.userName} ',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: ScreenSize.width / 20,
@@ -42,17 +43,17 @@ class PostView extends StatelessWidget {
                         ),
                       ),
                       TextSpan(
-                        text: 'Role',
+                        text: postModel.userRole,
                         style: TextStyle(
                           color: Colors.grey.shade300,
-                          fontSize: ScreenSize.width / 25,
+                          fontSize: ScreenSize.width / 30,
                         ),
                       ),
                     ],
                   ),
                 ),
                 Text(
-                  'Posted on 12/12/2021',
+                  'Posted on ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
                   style: TextStyle(
                     color: Colors.grey.shade300,
                     fontSize: ScreenSize.width / 25,
@@ -64,7 +65,7 @@ class PostView extends StatelessWidget {
                 SizedBox(
                   width: ScreenSize.width / 1.5,
                   child: Text(
-                    'Post Description this is a post description : this is a post description asfasf asfadgsdgsdfsdg sdgf sdg sdfs dg sdf sdf sd f',
+                    postModel.content,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: ScreenSize.width / 25,
@@ -74,15 +75,19 @@ class PostView extends StatelessWidget {
                 SizedBox(
                   height: ScreenSize.height / 120,
                 ),
-                Image.network(
-                  'https://buffer.com/resources/content/images/2025/01/Best-Time-To-post-on-Instagram-cover.png',
-                  width: ScreenSize.width / 1.5,
-                  fit: BoxFit.cover,
-                ),
+                if (postModel.imageUrl != '')
+                  Image.network(
+                    postModel.imageUrl,
+                    width: ScreenSize.width / 1.5,
+                    fit: BoxFit.cover,
+                  ),
                 SizedBox(
                   height: ScreenSize.height / 120,
                 ),
-                LikeAndCommentWIdget(),
+                LikeAndCommentWIdget(
+                  likeCount: postModel.likes,
+                  commentCount: postModel.comments,
+                ),
               ],
             ),
           ],

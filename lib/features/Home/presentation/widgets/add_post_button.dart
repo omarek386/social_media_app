@@ -1,4 +1,5 @@
 import 'package:easy_learn/core/constants/cach_keys.dart';
+import 'package:easy_learn/core/router/routes.dart';
 import 'package:easy_learn/core/services/database/cache_helper.dart';
 import 'package:easy_learn/core/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,9 @@ class AddPostButton extends StatelessWidget {
             right: ScreenSize.width / 20,
             bottom: -ScreenSize.width / 20,
             child: GestureDetector(
-              onTap: () {},
+              onTap: () {
+                Navigator.of(context).pushNamed(Routes.addPost);
+              },
               child: Container(
                 width: ScreenSize.width / 1.5,
                 height: ScreenSize.height / 15,

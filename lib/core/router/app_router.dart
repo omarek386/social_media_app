@@ -1,3 +1,6 @@
+import 'package:easy_learn/features/Home/presentation/cubit/post_cubit.dart';
+
+import '../../features/Home/presentation/views/add_post_screen.dart';
 import 'routes.dart';
 import '../../features/Authentication/presentation/cubit/auth_cubit.dart';
 import '../../features/Home/presentation/views/home.dart';
@@ -31,6 +34,12 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => SplashView());
       case Routes.onBoarding:
         return MaterialPageRoute(builder: (_) => OnboardingView());
+      case Routes.addPost:
+        return MaterialPageRoute(
+            builder: (_) => BlocProvider(
+                  create: (context) => PostCubit(),
+                  child: AddPostScreen(),
+                ));
       default:
         return MaterialPageRoute(
             builder: (_) => Scaffold(

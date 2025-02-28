@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 class LikeAndCommentWIdget extends StatelessWidget {
   const LikeAndCommentWIdget({
     super.key,
+    required this.likeCount,
+    required this.commentCount,
   });
+  final int likeCount;
+  final int commentCount;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +22,7 @@ class LikeAndCommentWIdget extends StatelessWidget {
           width: ScreenSize.width / 60,
         ),
         Text(
-          '12',
+          likeCount.toString(),
           style: TextStyle(
             color: Colors.white,
             fontSize: ScreenSize.width / 25,
@@ -35,7 +39,7 @@ class LikeAndCommentWIdget extends StatelessWidget {
           width: ScreenSize.width / 60,
         ),
         Text(
-          '12',
+          commentCount.toString(),
           style: TextStyle(
             color: Colors.white,
             fontSize: ScreenSize.width / 25,

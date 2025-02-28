@@ -40,6 +40,7 @@ class AppRepo {
       CacheHelper.saveData(key: phoneKey, value: user.phoneNumber);
       CacheHelper.saveData(key: emailKey, value: user.email);
       CacheHelper.saveData(key: nameKey, value: user.name);
+      CacheHelper.saveData(key: roleKey, value: user.userType);
 
       return ProfileModel(
         name: user.name,

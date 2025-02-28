@@ -1,6 +1,10 @@
+import 'package:easy_learn/features/Home/presentation/cubit/post_cubit.dart';
 import 'package:easy_learn/features/Home/presentation/widgets/add_post_button.dart';
 import 'package:easy_learn/features/Home/presentation/widgets/post_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/repo/app_repo.dart';
+import '../../../../core/router/routes.dart';
 import '../../../../core/utils/utils.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -86,26 +90,57 @@ class HomeScreen extends StatelessWidget {
                   fontSize: ScreenSize.width / 20,
                 ),
               ),
-              onTap: () async {},
+              onTap: () async {
+                await AppRepo().signOut();
+                if (context.mounted) {
+                  Navigator.of(context).pushReplacementNamed(Routes.login);
+                }
+              },
             ),
           ],
         ),
       ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: ScreenSize.width / 30,
-          vertical: ScreenSize.height / 80,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            AddPostButton(),
-            SizedBox(
-              height: ScreenSize.height / 20,
-            ),
-            Divider(),
-            PostView(),
-          ],
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: ScreenSize.width / 30,
+            vertical: ScreenSize.height / 80,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              AddPostButton(),
+              SizedBox(
+                height: ScreenSize.height / 20,
+              ),
+              Divider(),
+              StreamBuilder(
+                stream: context.read<PostCubit>().getPostList(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  } else if (snapshot.hasError) {
+                    return Center(
+                      child: Text('Error: ${snapshot.error}'),
+                    );
+                  } else {
+                    return ListView.builder(
+                      physics: NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: snapshot.data!.length,
+                      itemBuilder: (context, index) {
+                        return PostView(
+                          postModel: snapshot.data![index],
+                        );
+                      },
+                    );
+                  }
+                },
+              )
+            ],
+          ),
         ),
       ),
     );
