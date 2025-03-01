@@ -25,7 +25,7 @@ class AuthRepo {
         email: email,
         password: password,
       );
-      AppRepo().getUserData();
+      await AppRepo().getUserData();
       return left(null);
     } on FirebaseAuthException catch (e) {
       log(e.toString());

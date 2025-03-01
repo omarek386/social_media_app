@@ -58,6 +58,19 @@ class AddPostScreenState extends State<AddPostScreen> {
                 key: context.read<PostCubit>().formKey,
                 child: Column(
                   children: [
+                    context.read<PostCubit>().postImage != null
+                        ? Container(
+                            height: ScreenSize.height / 3,
+                            width: ScreenSize.width,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: FileImage(
+                                    context.read<PostCubit>().postImage!),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          )
+                        : SizedBox(),
                     // Content Field
                     TextFormField(
                       controller: context.read<PostCubit>().contentController,

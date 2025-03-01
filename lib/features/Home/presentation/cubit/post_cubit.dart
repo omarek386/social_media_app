@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_learn/features/Home/repository/post_repo.dart';
 import 'package:flutter/material.dart';
@@ -23,10 +25,13 @@ class PostCubit extends Cubit<PostState> {
     }
   }
 
+  File? postImage;
+
   void imagePick() async {
     try {
       emit(PostUploadLoading());
       await _postRepo.imagePick();
+      postImage = _postRepo.postImage;
       emit(PostImagePicked());
     } catch (e) {
       emit(PostImageError(e.toString()));
@@ -36,7 +41,7 @@ class PostCubit extends Cubit<PostState> {
   Stream<List<PostModel>> getPostList() async* {
     await for (var snapshot in FirebaseFirestore.instance
         .collection('posts')
-        .orderBy('createdAt')
+        .orderBy('createdAt', descending: true)
         .snapshots()) {
       yield snapshot.docs.map((e) => PostModel.fromMap(e.data())).toList();
     }
