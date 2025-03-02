@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: kBGColor,
       appBar: AppBar(
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
         centerTitle: true,
         backgroundColor: kBGColor,
         title: Text(
@@ -51,7 +51,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             ListTile(
-              leading: Icon(
+              leading: const Icon(
                 Icons.edit,
                 color: Colors.black,
               ),
@@ -65,7 +65,7 @@ class HomeScreen extends StatelessWidget {
               onTap: () {},
             ),
             ListTile(
-              leading: Icon(
+              leading: const Icon(
                 Icons.style,
                 color: Colors.black,
               ),
@@ -79,7 +79,7 @@ class HomeScreen extends StatelessWidget {
               onTap: () {},
             ),
             ListTile(
-              leading: Icon(
+              leading: const Icon(
                 Icons.logout,
                 color: Colors.black,
               ),
@@ -109,16 +109,16 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              AddPostButton(),
+              const AddPostButton(),
               SizedBox(
                 height: ScreenSize.height / 20,
               ),
-              Divider(),
+              const Divider(),
               StreamBuilder(
                 stream: context.read<PostCubit>().getPostList(),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Center(
+                    return const Center(
                       child: CircularProgressIndicator(),
                     );
                   } else if (snapshot.hasError) {
@@ -127,7 +127,7 @@ class HomeScreen extends StatelessWidget {
                     );
                   } else {
                     return ListView.builder(
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
                       itemCount: snapshot.data!.length,
                       itemBuilder: (context, index) {

@@ -14,7 +14,7 @@ class LikeAndCommentWIdget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(
+        const Icon(
           Icons.favorite_border_outlined,
           color: Colors.white,
         ),
@@ -31,7 +31,7 @@ class LikeAndCommentWIdget extends StatelessWidget {
         SizedBox(
           width: ScreenSize.width / 10,
         ),
-        Icon(
+        const Icon(
           Icons.comment,
           color: Colors.white,
         ),

@@ -15,9 +15,10 @@ class SplashView extends StatelessWidget {
       backgroundColor: kBGColor,
       splash: kLogoIcon,
       splashIconSize: ScreenSize.width / 2,
-      nextScreen: FirebaseAuth.instance.currentUser == null
+      nextScreen: FirebaseAuth.instance.currentUser == null ||
+              FirebaseAuth.instance.currentUser?.emailVerified == false
           ? const OnboardingView()
-          : Home(),
+          : const Home(),
       splashTransition: SplashTransition.fadeTransition,
       duration: 3000,
       pageTransitionType: PageTransitionType.bottomToTop,

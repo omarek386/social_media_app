@@ -28,14 +28,14 @@ class AddPostScreenState extends State<AddPostScreen> {
           ),
         ),
         centerTitle: true,
-        iconTheme: IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: BlocConsumer<PostCubit, PostState>(
         listener: (context, state) {
           if (state is PostUploadSuccess) {
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
+              const SnackBar(
                 content: Text('Post uploaded successfully'),
                 backgroundColor: Colors.green,
               ),
@@ -53,7 +53,7 @@ class AddPostScreenState extends State<AddPostScreen> {
           return ModalProgressHUD(
             inAsyncCall: state is PostUploadLoading,
             child: SingleChildScrollView(
-              padding: EdgeInsets.all(16.0),
+              padding: const EdgeInsets.all(16.0),
               child: Form(
                 key: context.read<PostCubit>().formKey,
                 child: Column(
@@ -70,13 +70,13 @@ class AddPostScreenState extends State<AddPostScreen> {
                               ),
                             ),
                           )
-                        : SizedBox(),
+                        : const SizedBox(),
                     // Content Field
                     TextFormField(
                       controller: context.read<PostCubit>().contentController,
                       maxLines: 10,
-                      style: TextStyle(color: Colors.white),
-                      decoration: InputDecoration(
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
                         hintText: 'What\'s on your mind?',
                         hintStyle: TextStyle(color: Colors.grey),
                         border: InputBorder.none,
@@ -89,7 +89,7 @@ class AddPostScreenState extends State<AddPostScreen> {
                         return null;
                       },
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     GestureDetector(
                       onTap: () {
                         context.read<PostCubit>().imagePick();
@@ -98,7 +98,7 @@ class AddPostScreenState extends State<AddPostScreen> {
                         children: [
                           Icon(Icons.image,
                               color: Colors.white, size: ScreenSize.width / 15),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Text('Select Image',
                               style: TextStyle(
                                   color: Colors.white,
@@ -106,7 +106,7 @@ class AddPostScreenState extends State<AddPostScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     CustomButton(
                         text: 'Share',
                         onTap: () {

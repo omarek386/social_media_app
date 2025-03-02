@@ -70,7 +70,7 @@ class _SigninViewState extends State<SigninView> {
       builder: (context, state) {
         return ModalProgressHUD(
           inAsyncCall: state is AuthSignInLoading,
-          progressIndicator: CircularProgressIndicator(
+          progressIndicator: const CircularProgressIndicator(
             color: kPrimaryColor,
           ),
           child: Scaffold(
@@ -120,15 +120,7 @@ class _SigninViewState extends State<SigninView> {
                         label: "Email",
                         type: TextInputType.emailAddress,
                         hint: "Enter your email",
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          if (!value.contains('@')) {
-                            return 'Please enter a valid email';
-                          }
-                          return null;
-                        },
+                        validator: context.read<AuthCubit>().emailValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,
@@ -140,15 +132,7 @@ class _SigninViewState extends State<SigninView> {
                         label: "Password",
                         type: TextInputType.visiblePassword,
                         hint: "Enter your password",
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your password';
-                          }
-                          if (value.length < 8) {
-                            return 'Password must be at least 8 characters';
-                          }
-                          return null;
-                        },
+                        validator: context.read<AuthCubit>().passwordValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,
@@ -169,11 +153,11 @@ class _SigninViewState extends State<SigninView> {
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
-                      SigninWithGoogleButton(),
+                      const SigninWithGoogleButton(),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
-                      SignupFromSignin(),
+                      const SignupFromSignin(),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),

@@ -29,15 +29,15 @@ class _SignupViewState extends State<SignupView> {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.SUCCESS,
-            title: Text('Success'),
-            content: Text('You have successfully signed in'),
+            title: const Text('Success'),
+            content: const Text('You have successfully signed in'),
           ).show();
           Navigator.pushNamed(context, Routes.login);
         } else if (state is AuthSignUpFailed) {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: Text('Error'),
+            title: const Text('Error'),
             content: Text(state.message),
           ).show();
         }
@@ -46,7 +46,7 @@ class _SignupViewState extends State<SignupView> {
         return ModalProgressHUD(
           inAsyncCall:
               state is AuthSignUpLoading || state is AuthPickImageLoading,
-          progressIndicator: CircularProgressIndicator(
+          progressIndicator: const CircularProgressIndicator(
             color: kPrimaryColor,
           ),
           child: Scaffold(
@@ -64,6 +64,7 @@ class _SignupViewState extends State<SignupView> {
                       SizedBox(
                         height: ScreenSize.height / 15,
                       ),
+                      // ignore: prefer_const_constructors
                       SignupImage(),
                       SizedBox(
                         height: ScreenSize.height / 30,
@@ -92,12 +93,7 @@ class _SignupViewState extends State<SignupView> {
                         label: "Name",
                         formKey: context.read<AuthCubit>().nameKey,
                         hint: "Enter your name",
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your name';
-                          }
-                          return null;
-                        },
+                        validator: context.read<AuthCubit>().nameValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,
@@ -109,16 +105,8 @@ class _SignupViewState extends State<SignupView> {
                         label: "Phone Number",
                         formKey: context.read<AuthCubit>().phoneKey,
                         hint: "Enter your phone number",
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your phone number';
-                          }
-                          final phoneRegExp = RegExp(r'^\d{10,15}$');
-                          if (!phoneRegExp.hasMatch(value)) {
-                            return 'Please enter a valid phone number';
-                          }
-                          return null;
-                        },
+                        validator:
+                            context.read<AuthCubit>().phoneNumberValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,
@@ -130,18 +118,7 @@ class _SignupViewState extends State<SignupView> {
                         label: "Email",
                         formKey: context.read<AuthCubit>().emailKey,
                         hint: "Enter your email",
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          final emailRegExp = RegExp(
-                            r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                          );
-                          if (!emailRegExp.hasMatch(value)) {
-                            return 'Please enter a valid email address';
-                          }
-                          return null;
-                        },
+                        validator: context.read<AuthCubit>().emailValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,
@@ -153,15 +130,7 @@ class _SignupViewState extends State<SignupView> {
                         hint: "Enter your password",
                         label: "Password",
                         type: TextInputType.visiblePassword,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter a password';
-                          }
-                          if (value.length < 6) {
-                            return 'Password must be at least 6 characters';
-                          }
-                          return null;
-                        },
+                        validator: context.read<AuthCubit>().passwordValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 15,
@@ -212,7 +181,7 @@ class _SignupViewState extends State<SignupView> {
                             if (context.read<AuthCubit>().userType == null) {
                               // Show error message if no user type is selected
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
+                                const SnackBar(
                                   content: Text('Please select a user type'),
                                   backgroundColor: Colors.red,
                                 ),
@@ -221,7 +190,7 @@ class _SignupViewState extends State<SignupView> {
                               // All validations passed, proceed with signup
                               if (context.read<AuthCubit>().image == null) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
+                                  const SnackBar(
                                     content: Text('Please select an image'),
                                     backgroundColor: Colors.red,
                                   ),
@@ -236,7 +205,7 @@ class _SignupViewState extends State<SignupView> {
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
-                      SigninFromSignup(),
+                      const SigninFromSignup(),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),

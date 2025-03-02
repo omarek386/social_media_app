@@ -22,12 +22,12 @@ class _HomeState extends State<Home> {
   List pages = [
     BlocProvider(
       create: (context) => PostCubit(),
-      child: HomeScreen(),
+      child: const HomeScreen(),
     ),
-    ChatScreen(),
+    const ChatScreen(),
     BlocProvider(
       create: (context) => ProfileCubit(),
-      child: ProfileScreen(),
+      child: const ProfileScreen(),
     ),
   ];
 

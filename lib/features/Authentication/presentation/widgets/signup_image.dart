@@ -15,7 +15,7 @@ class SignupImage extends StatelessWidget {
         CircleAvatar(
           radius: ScreenSize.width / 5,
           backgroundImage: context.read<AuthCubit>().image == null
-              ? AssetImage(
+              ? const AssetImage(
                   "assets/images/avatar.png",
                 )
               : FileImage(context.read<AuthCubit>().image!),
@@ -25,7 +25,7 @@ class SignupImage extends StatelessWidget {
           right: 0,
           child: IconButton(
             style: IconButton.styleFrom(
-                shape: CircleBorder(), backgroundColor: kBGColor),
+                shape: const CircleBorder(), backgroundColor: kBGColor),
             icon: Icon(
               Icons.camera_alt,
               color: kPrimaryColor,

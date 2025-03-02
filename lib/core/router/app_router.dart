@@ -17,28 +17,28 @@ class AppRouter {
     AuthCubit authCubit = AuthCubit();
     switch (settings.name) {
       case Routes.home:
-        return MaterialPageRoute(builder: (_) => Home());
+        return MaterialPageRoute(builder: (_) => const Home());
       case Routes.login:
         return MaterialPageRoute(
             builder: (_) => BlocProvider(
                   create: (context) => authCubit,
-                  child: SigninView(),
+                  child: const SigninView(),
                 ));
       case Routes.signup:
         return MaterialPageRoute(
             builder: (_) => BlocProvider(
                   create: (context) => authCubit,
-                  child: SignupView(),
+                  child: const SignupView(),
                 ));
       case Routes.splash:
-        return MaterialPageRoute(builder: (_) => SplashView());
+        return MaterialPageRoute(builder: (_) => const SplashView());
       case Routes.onBoarding:
-        return MaterialPageRoute(builder: (_) => OnboardingView());
+        return MaterialPageRoute(builder: (_) => const OnboardingView());
       case Routes.addPost:
         return MaterialPageRoute(
             builder: (_) => BlocProvider(
                   create: (context) => PostCubit(),
-                  child: AddPostScreen(),
+                  child: const AddPostScreen(),
                 ));
       default:
         return MaterialPageRoute(
