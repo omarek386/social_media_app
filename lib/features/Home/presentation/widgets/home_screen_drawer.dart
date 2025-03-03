@@ -1,0 +1,87 @@
+import '../../../../core/repo/app_repo.dart';
+import '../../../../core/router/routes.dart';
+import '../../../../core/utils/utils.dart';
+import 'package:flutter/material.dart';
+
+class HomeScreenDrawer extends StatelessWidget {
+  const HomeScreenDrawer({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      backgroundColor: kPrimaryColor,
+      child: ListView(
+        children: [
+          DrawerHeader(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  kLogoIcon,
+                  height: ScreenSize.height / 10,
+                ),
+                Text(
+                  'User Name',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: ScreenSize.width / 20,
+                    fontFamily: kHeaderfont,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          ListTile(
+            leading: const Icon(
+              Icons.edit,
+              color: Colors.black,
+            ),
+            title: Text(
+              'Edit Profile',
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: ScreenSize.width / 20,
+              ),
+            ),
+            onTap: () {},
+          ),
+          ListTile(
+            leading: const Icon(
+              Icons.style,
+              color: Colors.black,
+            ),
+            title: Text(
+              'change Theme',
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: ScreenSize.width / 20,
+              ),
+            ),
+            onTap: () {},
+          ),
+          ListTile(
+            leading: const Icon(
+              Icons.logout,
+              color: Colors.black,
+            ),
+            title: Text(
+              'Logout',
+              style: TextStyle(
+                color: Colors.black,
+                fontSize: ScreenSize.width / 20,
+              ),
+            ),
+            onTap: () async {
+              await AppRepo().signOut();
+              if (context.mounted) {
+                Navigator.of(context).pushReplacementNamed(Routes.login);
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}

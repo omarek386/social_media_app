@@ -1,4 +1,4 @@
-import 'package:easy_learn/core/repo/app_repo.dart';
+import '../../../../core/repo/app_repo.dart';
 
 import '../../data/profile_model.dart';
 import 'package:flutter/material.dart';

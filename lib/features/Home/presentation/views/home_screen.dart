@@ -1,10 +1,9 @@
-import 'package:easy_learn/features/Home/presentation/cubit/post_cubit.dart';
-import 'package:easy_learn/features/Home/presentation/widgets/add_post_button.dart';
-import 'package:easy_learn/features/Home/presentation/widgets/post_view.dart';
+import '../cubit/post_cubit.dart';
+import '../widgets/add_post_button.dart';
+import '../widgets/home_screen_drawer.dart';
+import '../widgets/post_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/repo/app_repo.dart';
-import '../../../../core/router/routes.dart';
 import '../../../../core/utils/utils.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -27,79 +26,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-      drawer: Drawer(
-        backgroundColor: kPrimaryColor,
-        child: ListView(
-          children: [
-            DrawerHeader(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    kLogoIcon,
-                    height: ScreenSize.height / 10,
-                  ),
-                  Text(
-                    'User Name',
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: ScreenSize.width / 20,
-                      fontFamily: kHeaderfont,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.edit,
-                color: Colors.black,
-              ),
-              title: Text(
-                'Edit Profile',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: ScreenSize.width / 20,
-                ),
-              ),
-              onTap: () {},
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.style,
-                color: Colors.black,
-              ),
-              title: Text(
-                'change Theme',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: ScreenSize.width / 20,
-                ),
-              ),
-              onTap: () {},
-            ),
-            ListTile(
-              leading: const Icon(
-                Icons.logout,
-                color: Colors.black,
-              ),
-              title: Text(
-                'Logout',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: ScreenSize.width / 20,
-                ),
-              ),
-              onTap: () async {
-                await AppRepo().signOut();
-                if (context.mounted) {
-                  Navigator.of(context).pushReplacementNamed(Routes.login);
-                }
-              },
-            ),
-          ],
-        ),
-      ),
+      drawer: const HomeScreenDrawer(),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(

@@ -1,4 +1,4 @@
-import 'package:easy_learn/features/Home/presentation/cubit/post_cubit.dart';
+import '../../features/Home/presentation/cubit/post_cubit.dart';
 
 import '../../features/Home/presentation/views/add_post_screen.dart';
 import 'routes.dart';

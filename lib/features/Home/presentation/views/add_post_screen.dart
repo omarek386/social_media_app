@@ -1,6 +1,9 @@
-import 'package:easy_learn/core/utils/custom_button.dart';
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Home/presentation/cubit/post_cubit.dart';
+import '../../../../core/utils/custom_button.dart';
+import '../../../../core/utils/utils.dart';
+import '../cubit/post_cubit.dart';
+import '../widgets/add_image_button_to_post.dart';
+import '../widgets/add_post_field.dart';
+import '../widgets/show_post_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -59,53 +62,13 @@ class AddPostScreenState extends State<AddPostScreen> {
                 child: Column(
                   children: [
                     context.read<PostCubit>().postImage != null
-                        ? Container(
-                            height: ScreenSize.height / 3,
-                            width: ScreenSize.width,
-                            decoration: BoxDecoration(
-                              image: DecorationImage(
-                                image: FileImage(
-                                    context.read<PostCubit>().postImage!),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          )
+                        // ignore: prefer_const_constructors
+                        ? ShowPostImage()
                         : const SizedBox(),
                     // Content Field
-                    TextFormField(
-                      controller: context.read<PostCubit>().contentController,
-                      maxLines: 10,
-                      style: const TextStyle(color: Colors.white),
-                      decoration: const InputDecoration(
-                        hintText: 'What\'s on your mind?',
-                        hintStyle: TextStyle(color: Colors.grey),
-                        border: InputBorder.none,
-                        alignLabelWithHint: true,
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter some content';
-                        }
-                        return null;
-                      },
-                    ),
+                    const AddPostField(),
                     const SizedBox(height: 20),
-                    GestureDetector(
-                      onTap: () {
-                        context.read<PostCubit>().imagePick();
-                      },
-                      child: Row(
-                        children: [
-                          Icon(Icons.image,
-                              color: Colors.white, size: ScreenSize.width / 15),
-                          const SizedBox(width: 10),
-                          Text('Select Image',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: ScreenSize.width / 23)),
-                        ],
-                      ),
-                    ),
+                    const AddImageButtonToPost(),
                     const SizedBox(height: 20),
                     CustomButton(
                         text: 'Share',

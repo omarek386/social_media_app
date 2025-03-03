@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:easy_learn/core/services/database/cache_helper.dart';
+import 'core/services/database/cache_helper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'core/constants/apis.dart';

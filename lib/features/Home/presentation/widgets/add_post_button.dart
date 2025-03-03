@@ -1,7 +1,7 @@
-import 'package:easy_learn/core/constants/cach_keys.dart';
-import 'package:easy_learn/core/router/routes.dart';
-import 'package:easy_learn/core/services/database/cache_helper.dart';
-import 'package:easy_learn/core/utils/utils.dart';
+import '../../../../core/constants/cach_keys.dart';
+import '../../../../core/router/routes.dart';
+import '../../../../core/services/database/cache_helper.dart';
+import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
 
 class AddPostButton extends StatelessWidget {

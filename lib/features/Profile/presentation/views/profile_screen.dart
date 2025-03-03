@@ -1,4 +1,4 @@
-import 'package:easy_learn/core/router/routes.dart';
+import '../../../../core/router/routes.dart';
 
 import '../../../../core/utils/utils.dart';
 import '../cubit/profile_cubit.dart';

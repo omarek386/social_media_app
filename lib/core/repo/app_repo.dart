@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:easy_learn/core/constants/cach_keys.dart';
-import 'package:easy_learn/core/services/database/cache_helper.dart';
+import '../constants/cach_keys.dart';
+import '../services/database/cache_helper.dart';
 import '../../../core/services/Locatoin/geolocation.dart';
 
 import 'package:firebase_auth/firebase_auth.dart';

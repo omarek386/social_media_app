@@ -1,6 +1,6 @@
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Home/data/post_model.dart';
-import 'package:easy_learn/features/Home/presentation/widgets/like_and_comment_w_idget.dart';
+import '../../../../core/utils/utils.dart';
+import '../../data/post_model.dart';
+import 'like_and_comment_w_idget.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 

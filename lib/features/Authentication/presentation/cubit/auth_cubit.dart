@@ -1,11 +1,13 @@
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
-import '../../data/user_model.dart';
-import '../../repository/auth_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+
+import '../../data/user_model.dart';
+import '../../repository/auth_repo.dart';
+
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
