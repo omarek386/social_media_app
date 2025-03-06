@@ -14,6 +14,9 @@ class PostRepo {
   final CollectionReference<Map<String, dynamic>> _firebaseStore =
       FirebaseFirestore.instance.collection('posts');
 
+  final CollectionReference<Map<String, dynamic>> _firebaseStoreUsers =
+      FirebaseFirestore.instance.collection('users');
+
   Future<void> addPost({required String content}) async {
     try {
       await uploadImage();
@@ -94,11 +97,74 @@ class PostRepo {
   //     throw Exception(e.toString());
   //   }
   // }
+  Future<String> getUserDocId() async {
+    return _firebaseStoreUsers
+        .where('email', isEqualTo: CacheHelper.getData(key: emailKey))
+        .get()
+        .then((value) => value.docs.first.id);
+  }
+
+  Future addLikeToUser(String postId) async {
+    try {
+      await getUserDocId().then((userId) async {
+        await _firebaseStoreUsers
+            .doc(userId)
+            .collection('likesPosts')
+            .add({'postId': postId});
+      });
+    } on FirebaseException catch (e) {
+      throw Exception(e.message);
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
 
   Future<void> likePost({required String postId, required int likes}) async {
     try {
       await getPostDocId(postId).then((value) async {
         await _firebaseStore.doc(value).update({'likes': likes});
+        await addLikeToUser(postId);
+      });
+    } on FirebaseException catch (e) {
+      throw Exception(e.message);
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
+
+  Future<bool> isPostLiked(String postId) async {
+    try {
+      return await getUserDocId().then((userId) async {
+        return await _firebaseStoreUsers
+            .doc(userId)
+            .collection('likesPosts')
+            .where('postId', isEqualTo: postId)
+            .get()
+            .then((value) => value.docs.isNotEmpty);
+      });
+    } on FirebaseException catch (e) {
+      throw Exception(e.message);
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
+
+  Future<void> unLikePost(String postId, int likes) async {
+    try {
+      await getPostDocId(postId).then((value) async {
+        await _firebaseStore.doc(value).update({'likes': likes});
+      });
+      await getUserDocId().then((userId) async {
+        await _firebaseStoreUsers
+            .doc(userId)
+            .collection('likesPosts')
+            .where('postId', isEqualTo: postId)
+            .get()
+            .then((value) {
+          for (var element in value.docs) {
+            element.reference.delete();
+          }
+        });
       });
     } on FirebaseException catch (e) {
       throw Exception(e.message);

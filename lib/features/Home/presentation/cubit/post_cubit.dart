@@ -47,9 +47,25 @@ class PostCubit extends Cubit<PostState> {
     }
   }
 
-  addLike({required String postID, required int likes}) async {
+  Future<void> addLike({required String postID, required int likes}) async {
     try {
       await _postRepo.likePost(postId: postID, likes: likes);
+    } catch (e) {
+      emit(PostUploadError(e.toString()));
+    }
+  }
+
+  Future<bool> isPostLiked({required String postID}) async {
+    try {
+      return await _postRepo.isPostLiked(postID);
+    } catch (e) {
+      throw Exception(e.toString());
+    }
+  }
+
+  Future<void> unlikePost({required String postID, required int likes}) async {
+    try {
+      await _postRepo.unLikePost(postID, likes);
     } catch (e) {
       emit(PostUploadError(e.toString()));
     }

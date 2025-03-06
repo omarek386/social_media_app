@@ -22,6 +22,18 @@ class LikeAndCommentWIdget extends StatefulWidget {
 
 class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
   bool isLiked = false;
+  isPostLiked() async {
+    isLiked = await BlocProvider.of<PostCubit>(context).isPostLiked(
+      postID: widget.postID,
+    );
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    isPostLiked();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,12 +46,14 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
               isLiked = !isLiked;
               if (isLiked) {
                 likeCount++;
+                BlocProvider.of<PostCubit>(context)
+                    .addLike(postID: widget.postID, likes: likeCount);
               } else {
                 likeCount--;
+                BlocProvider.of<PostCubit>(context)
+                    .unlikePost(postID: widget.postID, likes: likeCount);
               }
             });
-            BlocProvider.of<PostCubit>(context)
-                .addLike(postID: widget.postID, likes: likeCount);
           },
           icon: Icon(
             isLiked ? Icons.favorite : Icons.favorite_border,
