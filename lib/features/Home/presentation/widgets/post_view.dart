@@ -87,6 +87,7 @@ class PostView extends StatelessWidget {
                 LikeAndCommentWIdget(
                   likeCount: postModel.likes,
                   commentCount: postModel.comments,
+                  postID: postModel.postID,
                 ),
               ],
             ),

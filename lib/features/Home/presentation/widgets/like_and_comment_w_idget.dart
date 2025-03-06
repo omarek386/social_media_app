@@ -1,22 +1,50 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
 
-class LikeAndCommentWIdget extends StatelessWidget {
+import '../cubit/post_cubit.dart';
+
+class LikeAndCommentWIdget extends StatefulWidget {
   const LikeAndCommentWIdget({
     super.key,
     required this.likeCount,
     required this.commentCount,
+    required this.postID,
   });
   final int likeCount;
   final int commentCount;
+  final String postID;
+
+  @override
+  State<LikeAndCommentWIdget> createState() => _LikeAndCommentWIdgetState();
+}
+
+class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
+  bool isLiked = false;
 
   @override
   Widget build(BuildContext context) {
+    int likeCount = widget.likeCount;
     return Row(
       children: [
-        const Icon(
-          Icons.favorite_border_outlined,
-          color: Colors.white,
+        IconButton(
+          onPressed: () {
+            setState(() {
+              isLiked = !isLiked;
+              if (isLiked) {
+                likeCount++;
+              } else {
+                likeCount--;
+              }
+            });
+            BlocProvider.of<PostCubit>(context)
+                .addLike(postID: widget.postID, likes: likeCount);
+          },
+          icon: Icon(
+            isLiked ? Icons.favorite : Icons.favorite_border,
+            color: isLiked ? Colors.red : Colors.white,
+          ),
         ),
         SizedBox(
           width: ScreenSize.width / 60,
@@ -39,7 +67,7 @@ class LikeAndCommentWIdget extends StatelessWidget {
           width: ScreenSize.width / 60,
         ),
         Text(
-          commentCount.toString(),
+          widget.commentCount.toString(),
           style: TextStyle(
             color: Colors.white,
             fontSize: ScreenSize.width / 25,
