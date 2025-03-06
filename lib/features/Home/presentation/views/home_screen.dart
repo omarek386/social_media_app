@@ -50,7 +50,10 @@ class HomeScreen extends StatelessWidget {
                     );
                   } else if (snapshot.hasError) {
                     return Center(
-                      child: Text('Error: ${snapshot.error}'),
+                      child: Text(
+                        'Error: ${snapshot.error}',
+                        style: const TextStyle(color: Colors.white),
+                      ),
                     );
                   } else {
                     return ListView.builder(

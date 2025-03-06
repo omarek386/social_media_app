@@ -46,4 +46,12 @@ class PostCubit extends Cubit<PostState> {
       yield snapshot.docs.map((e) => PostModel.fromMap(e.data())).toList();
     }
   }
+
+  addLike({required String postID, required int likes}) async {
+    try {
+      await _postRepo.likePost(postId: postID, likes: likes);
+    } catch (e) {
+      emit(PostUploadError(e.toString()));
+    }
+  }
 }

@@ -28,8 +28,10 @@ class PostRepo {
         userRole: CacheHelper.getData(key: roleKey),
         likes: 0,
         comments: 0,
+        postID: _firebaseStore.doc().id,
       );
       await _firebaseStore.add(post.toMap());
+      log(await getPostDocId(post.postID));
     } on FirebaseException catch (e) {
       throw Exception(e.message);
     } catch (e) {
@@ -73,6 +75,35 @@ class PostRepo {
       imageUrl = supabaseClient.storage.from('Easy_learn').getPublicUrl(path!);
     } catch (e) {
       log(e.toString());
+    }
+  }
+
+  Future<String> getPostDocId(String postId) async {
+    return await _firebaseStore
+        .where('postID', isEqualTo: postId)
+        .get()
+        .then((value) => value.docs.first.id);
+  }
+
+  // Future<void> deletePost(String docId) async {
+  //   try {
+  //     await _firebaseStore.doc(docId).delete();
+  //   } on FirebaseException catch (e) {
+  //     throw Exception(e.message);
+  //   } catch (e) {
+  //     throw Exception(e.toString());
+  //   }
+  // }
+
+  Future<void> likePost({required String postId, required int likes}) async {
+    try {
+      await getPostDocId(postId).then((value) async {
+        await _firebaseStore.doc(value).update({'likes': likes});
+      });
+    } on FirebaseException catch (e) {
+      throw Exception(e.message);
+    } catch (e) {
+      throw Exception(e.toString());
     }
   }
 }

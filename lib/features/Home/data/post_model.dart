@@ -10,6 +10,7 @@ class PostModel {
   final String userRole;
   final int likes;
   final int comments;
+  final String postID;
 
   PostModel({
     required this.content,
@@ -21,6 +22,7 @@ class PostModel {
     required this.userRole,
     required this.likes,
     required this.comments,
+    required this.postID,
   });
 
   toMap() {
@@ -34,6 +36,7 @@ class PostModel {
       'userRole': userRole,
       'likes': likes,
       'comments': comments,
+      'postID': postID,
     };
   }
 
@@ -48,6 +51,7 @@ class PostModel {
       userRole: map['userRole'],
       likes: map['likes'],
       comments: map['comments'],
+      postID: map['postID'],
     );
   }
 }
