@@ -18,4 +18,24 @@ class ChatCubit extends Cubit<ChatState> {
       throw Exception(e.toString());
     }
   }
+
+  TextEditingController messageController = TextEditingController();
+
+  Future<void> sendMessage(
+      {required String receiverEmail,
+      required String receiverName,
+      required String receiverImage}) async {
+    try {
+      emit(SendingMessage());
+      await chatRepo.sendMessage(
+          message: messageController.text,
+          receiverEmail: receiverEmail,
+          receiverName: receiverName,
+          receiverImage: receiverImage);
+      messageController.clear();
+      emit(MessageSent());
+    } catch (e) {
+      emit(MessageSendError(message: e.toString()));
+    }
+  }
 }

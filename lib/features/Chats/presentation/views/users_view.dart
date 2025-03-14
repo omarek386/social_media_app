@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/router/routes.dart';
+
 class UsersView extends StatelessWidget {
   const UsersView({super.key});
 
@@ -55,7 +57,10 @@ class UsersView extends StatelessWidget {
                         fontFamily: kBodyfont,
                       ),
                     ),
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.pushNamed(context, Routes.userChat,
+                          arguments: snapshot.data![index]);
+                    },
                   );
                 },
               );

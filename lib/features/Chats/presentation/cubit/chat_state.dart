@@ -18,3 +18,13 @@ final class ChatError extends ChatState {
 
   ChatError({required this.message});
 }
+
+final class SendingMessage extends ChatState {}
+
+final class MessageSent extends ChatState {}
+
+final class MessageSendError extends ChatState {
+  final String message;
+
+  MessageSendError({required this.message});
+}
