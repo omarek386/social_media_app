@@ -1,4 +1,5 @@
 import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
+import '../cubit/post_cubit.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../Chats/presentation/views/chate_screen.dart';
 import 'home_screen.dart';
@@ -19,11 +20,14 @@ class _HomeState extends State<Home> {
       NotchBottomBarController();
 
   List pages = [
-    HomeScreen(),
-    ChatScreen(),
+    BlocProvider(
+      create: (context) => PostCubit(),
+      child: const HomeScreen(),
+    ),
+    const ChatScreen(),
     BlocProvider(
       create: (context) => ProfileCubit(),
-      child: ProfileScreen(),
+      child: const ProfileScreen(),
     ),
   ];
 

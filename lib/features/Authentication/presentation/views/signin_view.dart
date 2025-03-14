@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/auth_cubit.dart';
 import '../widgets/normal_textfield.dart';
+import '../widgets/secret_textfield.dart';
 import '../widgets/signin_with_google_button.dart';
 import '../widgets/signup_from_signin.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -19,6 +22,8 @@ class SigninView extends StatefulWidget {
 }
 
 class _SigninViewState extends State<SigninView> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     super.initState();
@@ -35,29 +40,29 @@ class _SigninViewState extends State<SigninView> {
             StylishDialog(
               context: context,
               alertType: StylishDialogType.SUCCESS,
-              title: Text('Success'),
-              content: Text('You have successfully signed in'),
+              title: const Text('Success'),
+              content: const Text('You have successfully signed in'),
             ).show();
           } else {
             StylishDialog(
               context: context,
               alertType: StylishDialogType.INFO,
-              title: Text('oops!'),
-              content: Text('Please verify your email'),
+              title: const Text('oops!'),
+              content: const Text('Please verify your email'),
             ).show();
           }
         } else if (state is AuthSignInFailed) {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: Text('Error'),
+            title: const Text('Error'),
             content: Text(state.message),
           ).show();
         } else if (state is AuthLocationFailed) {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: Text('Error'),
+            title: const Text('Error'),
             content: Text(state.message),
           ).show();
         }
@@ -65,17 +70,19 @@ class _SigninViewState extends State<SigninView> {
       builder: (context, state) {
         return ModalProgressHUD(
           inAsyncCall: state is AuthSignInLoading,
-          progressIndicator: CircularProgressIndicator(
+          progressIndicator: const CircularProgressIndicator(
             color: kPrimaryColor,
           ),
           child: Scaffold(
-              backgroundColor: kBGColor,
-              body: Padding(
-                padding: EdgeInsets.only(
-                  left: ScreenSize.width / 30,
-                  right: ScreenSize.width / 30,
-                ),
-                child: SingleChildScrollView(
+            backgroundColor: kBGColor,
+            body: Padding(
+              padding: EdgeInsets.only(
+                left: ScreenSize.width / 30,
+                right: ScreenSize.width / 30,
+              ),
+              child: SingleChildScrollView(
+                child: Form(
+                  key: _formKey,
                   child: Column(
                     children: [
                       SizedBox(
@@ -108,22 +115,24 @@ class _SigninViewState extends State<SigninView> {
                       ),
                       //* Email Textfield
                       NormalTextfield(
-                        formKey: context.read<AuthCubit>().emailKeyIN,
                         controller: context.read<AuthCubit>().emailIN,
+                        formKey: context.read<AuthCubit>().emailKeyIN,
                         label: "Email",
                         type: TextInputType.emailAddress,
                         hint: "Enter your email",
+                        validator: context.read<AuthCubit>().emailValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
                       //* Password Textfield
-                      NormalTextfield(
-                        formKey: context.read<AuthCubit>().passwordKeyIN,
+                      SecretTextField(
                         controller: context.read<AuthCubit>().passwordIN,
+                        formKey: context.read<AuthCubit>().passwordKeyIN,
                         label: "Password",
                         type: TextInputType.visiblePassword,
                         hint: "Enter your password",
+                        validator: context.read<AuthCubit>().passwordValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,
@@ -132,24 +141,32 @@ class _SigninViewState extends State<SigninView> {
                       CustomButton(
                         text: "Sign In",
                         onTap: () {
-                          context.read<AuthCubit>().signIn();
+                          log("Sign In button pressed"); // Debugging print
+                          if (_formKey.currentState!.validate()) {
+                            log("Form is valid"); // Debugging print
+                            context.read<AuthCubit>().signIn();
+                          } else {
+                            log("Form is invalid"); // Debugging print
+                          }
                         },
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
-                      SigninWithGoogleButton(),
+                      const SigninWithGoogleButton(),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
-                      SignupFromSignin(),
+                      const SignupFromSignin(),
                       SizedBox(
                         height: ScreenSize.height / 20,
                       ),
                     ],
                   ),
                 ),
-              )),
+              ),
+            ),
+          ),
         );
       },
     );

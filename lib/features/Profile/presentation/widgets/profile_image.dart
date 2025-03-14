@@ -13,7 +13,7 @@ class ProfileImage extends StatelessWidget {
     return CircleAvatar(
       radius: ScreenSize.width / 5,
       backgroundImage: imageUrl == null
-          ? AssetImage(
+          ? const AssetImage(
               "assets/images/avatar.png",
             )
           : NetworkImage(imageUrl!),

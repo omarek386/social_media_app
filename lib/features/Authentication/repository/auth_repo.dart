@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
+import '../../../core/repo/app_repo.dart';
 import '../../../core/services/Locatoin/geolocation.dart';
 import '../data/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -24,6 +25,7 @@ class AuthRepo {
         email: email,
         password: password,
       );
+      await AppRepo().getUserData();
       return left(null);
     } on FirebaseAuthException catch (e) {
       log(e.toString());

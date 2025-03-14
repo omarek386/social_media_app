@@ -1,3 +1,11 @@
+import 'package:easy_learn/features/Chats/presentation/cubit/chat_cubit.dart';
+
+import '../../features/Chats/presentation/views/users_view.dart';
+import '../../features/Home/data/post_model.dart';
+import '../../features/Home/presentation/cubit/post_cubit.dart';
+
+import '../../features/Home/presentation/views/add_comment_screen.dart';
+import '../../features/Home/presentation/views/add_post_screen.dart';
 import 'routes.dart';
 import '../../features/Authentication/presentation/cubit/auth_cubit.dart';
 import '../../features/Home/presentation/views/home.dart';
@@ -12,25 +20,47 @@ import '../../features/splash/views/splash_view.dart';
 class AppRouter {
   Route onGenerateRoute(RouteSettings settings) {
     AuthCubit authCubit = AuthCubit();
+    PostCubit postCubit = PostCubit();
+    ChatCubit chatCubit = ChatCubit();
     switch (settings.name) {
       case Routes.home:
-        return MaterialPageRoute(builder: (_) => Home());
+        return MaterialPageRoute(builder: (_) => const Home());
       case Routes.login:
         return MaterialPageRoute(
             builder: (_) => BlocProvider(
                   create: (context) => authCubit,
-                  child: SigninView(),
+                  child: const SigninView(),
                 ));
       case Routes.signup:
         return MaterialPageRoute(
             builder: (_) => BlocProvider(
                   create: (context) => authCubit,
-                  child: SignupView(),
+                  child: const SignupView(),
                 ));
       case Routes.splash:
-        return MaterialPageRoute(builder: (_) => SplashView());
+        return MaterialPageRoute(builder: (_) => const SplashView());
       case Routes.onBoarding:
-        return MaterialPageRoute(builder: (_) => OnboardingView());
+        return MaterialPageRoute(builder: (_) => const OnboardingView());
+      case Routes.addPost:
+        return MaterialPageRoute(
+            builder: (_) => BlocProvider(
+                  create: (context) => postCubit,
+                  child: const AddPostScreen(),
+                ));
+      case Routes.addComment:
+        PostModel postModel = settings.arguments as PostModel;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => postCubit,
+            child: AddCommentScreen(postModel: postModel),
+          ),
+        );
+      case Routes.usersView:
+        return MaterialPageRoute(
+            builder: (_) => BlocProvider(
+                  create: (context) => chatCubit,
+                  child: const UsersView(),
+                ));
       default:
         return MaterialPageRoute(
             builder: (_) => Scaffold(

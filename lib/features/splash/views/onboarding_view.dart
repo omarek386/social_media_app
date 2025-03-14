@@ -30,19 +30,19 @@ class _OnboardingViewState extends State<OnboardingView> {
               });
             },
             children: [
-              OnboardWidget(
+              const OnboardWidget(
                 image: "assets/images/on1.jpg",
                 title: "Learn & Connect with Ease!",
                 subtitle:
                     "Join the Easy Learn Academy community and stay connected with fellow students and experts in fields like Flutter, Full Stack, Cybersecurity, Frontend, Backend, and more.",
               ),
-              OnboardWidget(
+              const OnboardWidget(
                 image: "assets/images/on2.jpg",
                 title: "Share Your Knowledge!",
                 subtitle:
                     "Connect with your peers through posts and chats, and stay updated with the latest news and courses.",
               ),
-              OnboardWidget(
+              const OnboardWidget(
                 image: "assets/images/on3.jpg",
                 title: "Learn from Experts!",
                 subtitle:

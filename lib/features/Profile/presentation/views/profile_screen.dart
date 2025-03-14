@@ -1,4 +1,6 @@
-import 'package:easy_learn/core/router/routes.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/router/routes.dart';
 
 import '../../../../core/utils/utils.dart';
 import '../cubit/profile_cubit.dart';
@@ -33,7 +35,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           'profile',
           style: TextStyle(
             color: Colors.white,
-            fontSize: ScreenSize.width / 15,
+            fontSize: 25.sp,
             fontFamily: kHeaderfont,
           ),
         ),
@@ -56,7 +58,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, state) {
             if (state is ProfileLoading || state is ProfileSignOutLoading) {
-              return Center(
+              return const Center(
                 child: CircularProgressIndicator(),
               );
             } else if (state is ProfileError) {

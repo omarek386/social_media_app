@@ -26,7 +26,7 @@ class OnboardWidget extends StatelessWidget {
           alignment: Alignment.bottomCenter,
           width: ScreenSize.width,
           height: ScreenSize.height / 2,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.bottomCenter,
               end: Alignment.topCenter,
