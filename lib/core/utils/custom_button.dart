@@ -1,3 +1,5 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'utils.dart';
 import 'package:flutter/material.dart';
 
@@ -8,12 +10,10 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialButton(
+      padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w),
       minWidth: ScreenSize.width / 2,
-      height: ScreenSize.height / 15,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          ScreenSize.width / 40,
-        ),
+        borderRadius: BorderRadius.circular(15.r),
       ),
       color: kPrimaryColor,
       onPressed: onTap,
@@ -21,7 +21,8 @@ class CustomButton extends StatelessWidget {
         text,
         style: TextStyle(
           color: kBGColor,
-          fontSize: ScreenSize.width / 15,
+          fontSize:
+              20.sp, // updated font size to be consistent with previous changes
           fontWeight: FontWeight.bold,
           fontFamily: kBodyfont,
         ),

@@ -1,3 +1,5 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/router/routes.dart';
 import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +18,7 @@ class SignupFromSignin extends StatelessWidget {
           "Don't have an account?",
           style: TextStyle(
             color: Colors.white,
-            fontSize: ScreenSize.width / 20,
+            fontSize: 15.sp,
             fontWeight: FontWeight.bold,
             fontFamily: kBodyfont,
           ),
@@ -32,7 +34,7 @@ class SignupFromSignin extends StatelessWidget {
             "Sign Up",
             style: TextStyle(
               color: kPrimaryColor,
-              fontSize: ScreenSize.width / 20,
+              fontSize: 15.sp,
               fontWeight: FontWeight.bold,
               fontFamily: kBodyfont,
             ),

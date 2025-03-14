@@ -35,7 +35,7 @@ class UserModel {
     };
   }
 
-  factory UserModel.fromMap(Map<String, dynamic> map) {
+  factory UserModel.fromMap(map) {
     return UserModel(
       name: map['name'],
       phoneNumber: map['phoneNumber'],

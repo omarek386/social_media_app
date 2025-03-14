@@ -1,3 +1,5 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../cubit/post_cubit.dart';
 import '../widgets/add_post_button.dart';
 import '../widgets/home_screen_drawer.dart';
@@ -21,7 +23,7 @@ class HomeScreen extends StatelessWidget {
           'Home screen',
           style: TextStyle(
             color: Colors.white,
-            fontSize: ScreenSize.width / 15,
+            fontSize: 25.sp,
             fontFamily: kHeaderfont,
           ),
         ),

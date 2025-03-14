@@ -5,4 +5,6 @@ class Routes {
   static const String splash = 'splash';
   static const String onBoarding = 'onboarding';
   static const String addPost = 'add_post';
+  static const String addComment = 'add_comment';
+  static const String usersView = 'users_view';
 }

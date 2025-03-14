@@ -36,3 +36,13 @@ final class PostUploadError extends PostState {
 }
 
 final class PostUploadLoading extends PostState {}
+
+final class PostCommentAdded extends PostState {}
+
+final class PostCommentError extends PostState {
+  final String message;
+
+  PostCommentError(this.message);
+}
+
+final class PostCommentLoading extends PostState {}

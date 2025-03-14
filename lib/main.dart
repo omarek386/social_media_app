@@ -1,5 +1,7 @@
 import 'dart:developer';
 
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'core/services/database/cache_helper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -50,10 +52,17 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      initialRoute: Routes.splash,
-      onGenerateRoute: widget.appRouter.onGenerateRoute,
+    return ScreenUtilInit(
+      designSize: const Size(360, 690),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (_, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          initialRoute: Routes.splash,
+          onGenerateRoute: widget.appRouter.onGenerateRoute,
+        );
+      },
     );
   }
 }

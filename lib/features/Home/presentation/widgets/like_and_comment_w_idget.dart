@@ -1,3 +1,5 @@
+import 'package:easy_learn/core/router/routes.dart';
+import 'package:easy_learn/features/Home/data/post_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/utils/utils.dart';
@@ -8,13 +10,9 @@ import '../cubit/post_cubit.dart';
 class LikeAndCommentWIdget extends StatefulWidget {
   const LikeAndCommentWIdget({
     super.key,
-    required this.likeCount,
-    required this.commentCount,
-    required this.postID,
+    required this.postModel,
   });
-  final int likeCount;
-  final int commentCount;
-  final String postID;
+  final PostModel postModel;
 
   @override
   State<LikeAndCommentWIdget> createState() => _LikeAndCommentWIdgetState();
@@ -24,7 +22,7 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
   bool isLiked = false;
   isPostLiked() async {
     isLiked = await BlocProvider.of<PostCubit>(context).isPostLiked(
-      postID: widget.postID,
+      postID: widget.postModel.postID,
     );
     setState(() {});
   }
@@ -37,7 +35,7 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
 
   @override
   Widget build(BuildContext context) {
-    int likeCount = widget.likeCount;
+    int likeCount = widget.postModel.likes;
     return Row(
       children: [
         IconButton(
@@ -47,11 +45,11 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
               if (isLiked) {
                 likeCount++;
                 BlocProvider.of<PostCubit>(context)
-                    .addLike(postID: widget.postID, likes: likeCount);
+                    .addLike(postID: widget.postModel.postID, likes: likeCount);
               } else {
                 likeCount--;
-                BlocProvider.of<PostCubit>(context)
-                    .unlikePost(postID: widget.postID, likes: likeCount);
+                BlocProvider.of<PostCubit>(context).unlikePost(
+                    postID: widget.postModel.postID, likes: likeCount);
               }
             });
           },
@@ -73,15 +71,24 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
         SizedBox(
           width: ScreenSize.width / 10,
         ),
-        const Icon(
-          Icons.comment,
-          color: Colors.white,
+        IconButton(
+          icon: const Icon(
+            Icons.comment,
+            color: Colors.white,
+          ),
+          onPressed: () {
+            Navigator.pushNamed(
+              context,
+              Routes.addComment,
+              arguments: widget.postModel,
+            );
+          },
         ),
         SizedBox(
           width: ScreenSize.width / 60,
         ),
         Text(
-          widget.commentCount.toString(),
+          widget.postModel.comments.toString(),
           style: TextStyle(
             color: Colors.white,
             fontSize: ScreenSize.width / 25,

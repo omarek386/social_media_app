@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/services/database/cache_helper.dart';
+import '../data/comment_model.dart';
 import '../data/post_model.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
@@ -16,6 +17,8 @@ class PostRepo {
 
   final CollectionReference<Map<String, dynamic>> _firebaseStoreUsers =
       FirebaseFirestore.instance.collection('users');
+
+  // * Add Post
 
   Future<void> addPost({required String content}) async {
     try {
@@ -41,6 +44,8 @@ class PostRepo {
       throw Exception(e.toString());
     }
   }
+
+  // * Image Upload
 
   File? postImage;
 
@@ -81,6 +86,8 @@ class PostRepo {
     }
   }
 
+  // * Ids
+
   Future<String> getPostDocId(String postId) async {
     return await _firebaseStore
         .where('postID', isEqualTo: postId)
@@ -88,6 +95,12 @@ class PostRepo {
         .then((value) => value.docs.first.id);
   }
 
+  Future<String> getUserDocId() async {
+    return _firebaseStoreUsers
+        .where('email', isEqualTo: CacheHelper.getData(key: emailKey))
+        .get()
+        .then((value) => value.docs.first.id);
+  }
   // Future<void> deletePost(String docId) async {
   //   try {
   //     await _firebaseStore.doc(docId).delete();
@@ -97,14 +110,35 @@ class PostRepo {
   //     throw Exception(e.toString());
   //   }
   // }
-  Future<String> getUserDocId() async {
-    return _firebaseStoreUsers
-        .where('email', isEqualTo: CacheHelper.getData(key: emailKey))
-        .get()
-        .then((value) => value.docs.first.id);
+
+  // * Comments
+  Future<void> addCommentToPost(
+      {required String postId, required String commentText}) async {
+    try {
+      String postDocId = await getPostDocId(postId);
+      CommentModel comment = CommentModel(
+        commentText: commentText,
+        commentBy: CacheHelper.getData(key: nameKey),
+        commentByImageUrl: CacheHelper.getData(key: imageUrlKey),
+        commentByRole: CacheHelper.getData(key: roleKey),
+        createdAt: DateTime.now(),
+      );
+      await _firebaseStore
+          .doc(postDocId)
+          .collection('comments')
+          .add(comment.toMap());
+
+      await _firebaseStore
+          .doc(postDocId)
+          .update({'comments': FieldValue.increment(1)});
+    } catch (e) {
+      throw Exception(e.toString());
+    }
   }
 
-  Future addLikeToUser(String postId) async {
+  // * Likes
+
+  Future<void> addLikeToUser(String postId) async {
     try {
       await getUserDocId().then((userId) async {
         await _firebaseStoreUsers

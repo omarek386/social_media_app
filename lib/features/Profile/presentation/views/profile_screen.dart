@@ -1,3 +1,5 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/router/routes.dart';
 
 import '../../../../core/utils/utils.dart';
@@ -33,7 +35,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           'profile',
           style: TextStyle(
             color: Colors.white,
-            fontSize: ScreenSize.width / 15,
+            fontSize: 25.sp,
             fontFamily: kHeaderfont,
           ),
         ),

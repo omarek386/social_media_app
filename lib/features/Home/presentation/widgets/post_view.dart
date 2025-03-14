@@ -42,6 +42,9 @@ class PostView extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
+                      WidgetSpan(
+                        child: SizedBox(width: ScreenSize.width / 3),
+                      ),
                       TextSpan(
                         text: postModel.userRole,
                         style: TextStyle(
@@ -85,9 +88,7 @@ class PostView extends StatelessWidget {
                   height: ScreenSize.height / 120,
                 ),
                 LikeAndCommentWIdget(
-                  likeCount: postModel.likes,
-                  commentCount: postModel.comments,
-                  postID: postModel.postID,
+                  postModel: postModel,
                 ),
               ],
             ),
