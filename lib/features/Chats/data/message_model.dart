@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class MessageModel {
   final String message;
   final String senderName;
@@ -19,7 +21,7 @@ class MessageModel {
     required this.timestamp,
   });
 
-  factory MessageModel.fromJson(Map<String, dynamic> json) {
+  factory MessageModel.fromJson(json) {
     return MessageModel(
       message: json['message'],
       receiverImage: json['receiverImage'],
@@ -28,7 +30,7 @@ class MessageModel {
       senderImage: json['senderImage'],
       receiverName: json['receiverName'],
       receiverEmail: json['receiverEmail'],
-      timestamp: DateTime.parse(json['timestamp']),
+      timestamp: (json['timestamp'] as Timestamp).toDate(),
     );
   }
 
@@ -41,7 +43,7 @@ class MessageModel {
       'senderImage': senderImage,
       'receiverName': receiverName,
       'receiverEmail': receiverEmail,
-      'timestamp': timestamp.toIso8601String(),
+      'timestamp': timestamp,
     };
   }
 }

@@ -1,4 +1,8 @@
+import 'dart:developer';
+import 'package:easy_learn/core/constants/cach_keys.dart';
+import 'package:easy_learn/core/services/database/cache_helper.dart';
 import 'package:easy_learn/features/Authentication/data/user_model.dart';
+import 'package:easy_learn/features/Chats/presentation/widgets/recive_message.dart';
 import 'package:easy_learn/features/Chats/presentation/widgets/send_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,16 +48,58 @@ class UserChatScreen extends StatelessWidget {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Expanded(
-            child: ListView.builder(
-              itemCount: 10,
-              itemBuilder: (context, index) {
-                return SendMessageWidget(
-                  message: 'Hello dfgszdfgsgdsdfsdgfsd dfgdfg dfgdfg',
-                  time: '12:00',
+          StreamBuilder(
+            stream: BlocProvider.of<ChatCubit>(context)
+                .getMessages(receiverEmail: user.email),
+            builder: (BuildContext context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Center(
+                  child: CircularProgressIndicator(
+                    color: kPrimaryColor,
+                  ),
                 );
-              },
-            ),
+              } else if (snapshot.hasError) {
+                log(snapshot.error.toString());
+                return const Center(
+                  child: Text('An error occurred'),
+                );
+              } else if (!snapshot.hasData) {
+                return const Center(
+                  child: Text('No messages'),
+                );
+              } else if (snapshot.hasData) {
+                // List<MessageModel> messages = snapshot.data!.docs
+
+                log(snapshot.data.toString());
+                if (snapshot.data != null) {
+                  return Expanded(
+                    child: ListView.builder(
+                      itemCount: snapshot.data!.length,
+                      itemBuilder: (context, index) {
+                        return snapshot.data![index].senderEmail ==
+                                CacheHelper.getData(key: emailKey)
+                            ? SendMessageWidget(
+                                message: snapshot.data![index].message,
+                                time:
+                                    snapshot.data![index].timestamp.toString())
+                            : ReciveMessageWidget(
+                                message: snapshot.data![index].message,
+                                time:
+                                    snapshot.data![index].timestamp.toString());
+                      },
+                    ),
+                  );
+                } else {
+                  return const Center(
+                    child: Text('No messages'),
+                  );
+                }
+              } else {
+                return const Center(
+                  child: Text('No messages'),
+                );
+              }
+            },
           ),
           SendMessageButton(user: user),
         ],

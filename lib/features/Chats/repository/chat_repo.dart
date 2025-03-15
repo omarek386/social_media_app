@@ -5,6 +5,7 @@ import 'package:easy_learn/features/Authentication/data/user_model.dart';
 import 'package:easy_learn/features/Chats/data/message_model.dart';
 
 class ChatRepository {
+  final _firestore = FirebaseFirestore.instance.collection('chats');
   Future<List<UserModel>> getAllUsers() async {
     QuerySnapshot snapshot = await FirebaseFirestore.instance
         .collection('users')
@@ -30,8 +31,28 @@ class ChatRepository {
       senderImage: CacheHelper.getData(key: imageUrlKey),
       timestamp: DateTime.now(),
     );
-    await FirebaseFirestore.instance
-        .collection('chats')
-        .add(messageModel.toJson());
+    await _firestore.add(messageModel.toJson());
+  }
+
+  Stream<List<MessageModel>> getMessages(
+      {required String receiverEmail}) async* {
+    yield* _firestore
+        .where(Filter.or(
+          Filter.and(
+              Filter('senderEmail', isEqualTo: receiverEmail),
+              Filter('receiverEmail',
+                  isEqualTo: CacheHelper.getData(key: emailKey))),
+          Filter.and(
+            Filter('receiverEmail', isEqualTo: receiverEmail),
+            Filter(
+              'senderEmail',
+              isEqualTo: CacheHelper.getData(key: emailKey),
+            ),
+          ),
+        ))
+        .snapshots()
+        .map((event) =>
+            event.docs.map((doc) => MessageModel.fromJson(doc.data())).toList()
+              ..sort((a, b) => a.timestamp.compareTo(b.timestamp)));
   }
 }

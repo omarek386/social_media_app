@@ -1,3 +1,4 @@
+import 'package:easy_learn/features/Chats/data/message_model.dart';
 import 'package:easy_learn/features/Chats/repository/chat_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,17 +10,17 @@ part 'chat_state.dart';
 class ChatCubit extends Cubit<ChatState> {
   ChatCubit() : super(ChatInitial());
 
-  ChatRepository chatRepo = ChatRepository();
+  final ChatRepository _chatRepository = ChatRepository();
 
   Future<List<UserModel>> getUsers() async {
     try {
-      return await chatRepo.getAllUsers();
+      return await _chatRepository.getAllUsers();
     } catch (e) {
       throw Exception(e.toString());
     }
   }
 
-  TextEditingController messageController = TextEditingController();
+  final TextEditingController messageController = TextEditingController();
 
   Future<void> sendMessage(
       {required String receiverEmail,
@@ -27,7 +28,7 @@ class ChatCubit extends Cubit<ChatState> {
       required String receiverImage}) async {
     try {
       emit(SendingMessage());
-      await chatRepo.sendMessage(
+      await _chatRepository.sendMessage(
           message: messageController.text,
           receiverEmail: receiverEmail,
           receiverName: receiverName,
@@ -37,5 +38,10 @@ class ChatCubit extends Cubit<ChatState> {
     } catch (e) {
       emit(MessageSendError(message: e.toString()));
     }
+  }
+
+  Stream<List<MessageModel>> getMessages(
+      {required String receiverEmail}) async* {
+    yield* _chatRepository.getMessages(receiverEmail: receiverEmail);
   }
 }
