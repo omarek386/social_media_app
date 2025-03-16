@@ -1,4 +1,5 @@
 import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
+import 'package:easy_learn/features/Chats/presentation/cubit/chat_cubit.dart';
 import '../cubit/post_cubit.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../Chats/presentation/views/chate_screen.dart';
@@ -24,7 +25,10 @@ class _HomeState extends State<Home> {
       create: (context) => PostCubit(),
       child: const HomeScreen(),
     ),
-    const ChatScreen(),
+    BlocProvider(
+      create: (context) => ChatCubit(),
+      child: const ChatScreen(),
+    ),
     BlocProvider(
       create: (context) => ProfileCubit(),
       child: const ProfileScreen(),

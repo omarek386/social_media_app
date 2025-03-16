@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import '../../../../core/repo/app_repo.dart';
 
 import '../../data/profile_model.dart';
@@ -16,7 +18,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       ProfileModel profileModel = await _profileRepo.getUserData();
       emit(ProfileLoaded(profileModel));
     } catch (e) {
-      emit(ProfileError(e.toString()));
+      log(e.toString());
     }
   }
 

@@ -20,7 +20,7 @@ class LikeAndCommentWIdget extends StatefulWidget {
 
 class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
   bool isLiked = false;
-  isPostLiked() async {
+  Future<void> isPostLiked() async {
     isLiked = await BlocProvider.of<PostCubit>(context).isPostLiked(
       postID: widget.postModel.postID,
     );
@@ -29,8 +29,8 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
 
   @override
   void initState() {
-    super.initState();
     isPostLiked();
+    super.initState();
   }
 
   @override

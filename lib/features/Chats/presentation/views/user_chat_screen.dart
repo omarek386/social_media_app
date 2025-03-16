@@ -69,13 +69,20 @@ class UserChatScreen extends StatelessWidget {
                 );
               } else if (snapshot.hasData) {
                 // List<MessageModel> messages = snapshot.data!.docs
-
                 log(snapshot.data.toString());
                 if (snapshot.data != null) {
+                  // Call scrollToBottom only once when data changes, not for each list item
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    context.read<ChatCubit>().scrollToBottom();
+                  });
+
                   return Expanded(
                     child: ListView.builder(
+                      physics: const BouncingScrollPhysics(),
+                      controller: context.read<ChatCubit>().scrollController,
                       itemCount: snapshot.data!.length,
                       itemBuilder: (context, index) {
+                        // Remove the WidgetsBinding call from here
                         return snapshot.data![index].senderEmail ==
                                 CacheHelper.getData(key: emailKey)
                             ? SendMessageWidget(
