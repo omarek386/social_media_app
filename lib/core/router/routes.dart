@@ -7,4 +7,5 @@ class Routes {
   static const String addPost = 'add_post';
   static const String addComment = 'add_comment';
   static const String usersView = 'users_view';
+  static const String userChat = 'user_chat';
 }

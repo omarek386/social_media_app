@@ -1,0 +1,55 @@
+import 'package:easy_learn/core/utils/utils.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class SendMessageWidget extends StatelessWidget {
+  const SendMessageWidget(
+      {super.key, required this.message, required this.time});
+  final String message;
+  final String time;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Container(
+        constraints: BoxConstraints(
+          maxWidth: 0.7.sw,
+          minWidth: 0.3.sw,
+        ),
+        margin: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
+        padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
+        decoration: BoxDecoration(
+          color: kPrimaryColor,
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(20.r),
+            topLeft: Radius.circular(20.r),
+            bottomRight: Radius.circular(20.r),
+          ),
+        ),
+        child: Column(
+          spacing: 5.h,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              message,
+              style: TextStyle(
+                fontSize: 15.sp,
+                fontFamily: kBodyfont,
+              ),
+            ),
+            Text(
+              time,
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                color: Colors.grey[600],
+                fontSize: 10.sp,
+                fontFamily: kBodyfont,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
