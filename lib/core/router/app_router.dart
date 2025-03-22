@@ -1,5 +1,7 @@
 import 'package:easy_learn/features/Authentication/data/user_model.dart';
 import 'package:easy_learn/features/Chats/presentation/cubit/chat_cubit.dart';
+import 'package:easy_learn/features/Profile/presentation/cubit/profile_cubit.dart';
+import 'package:easy_learn/features/Profile/presentation/views/update_user_profile.dart';
 
 import '../../features/Chats/presentation/views/user_chat_screen.dart';
 import '../../features/Chats/presentation/views/users_view.dart';
@@ -69,6 +71,12 @@ class AppRouter {
             builder: (_) => BlocProvider(
                   create: (context) => chatCubit,
                   child: UserChatScreen(user: userModel),
+                ));
+      case Routes.editProfile:
+        return MaterialPageRoute(
+            builder: (_) => BlocProvider(
+                  create: (context) => ProfileCubit(),
+                  child: const UpdateUserProfile(),
                 ));
       default:
         return MaterialPageRoute(

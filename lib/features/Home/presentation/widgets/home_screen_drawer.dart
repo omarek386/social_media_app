@@ -45,7 +45,9 @@ class HomeScreenDrawer extends StatelessWidget {
                 fontSize: ScreenSize.width / 20,
               ),
             ),
-            onTap: () {},
+            onTap: () {
+              Navigator.of(context).pushNamed(Routes.editProfile);
+            },
           ),
           ListTile(
             leading: const Icon(

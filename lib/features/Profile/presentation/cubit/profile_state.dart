@@ -22,3 +22,29 @@ final class ProfileError extends ProfileState {
 final class ProfileSignOutLoading extends ProfileState {}
 
 final class ProfileSignOutLoaded extends ProfileState {}
+
+final class ProfileUpdateSuccess extends ProfileState {}
+
+final class ProfileUpdateFailed extends ProfileState {
+  final String message;
+
+  ProfileUpdateFailed(this.message);
+}
+
+final class ProfileUpdateLoading extends ProfileState {}
+
+final class ProfileImagePicked extends ProfileState {
+  final File? image;
+
+  ProfileImagePicked(this.image);
+}
+
+final class AuthPickImageLoading extends ProfileState {}
+
+final class ProfileImageUploaded extends ProfileState {}
+
+final class ProfileImageUploadFailed extends ProfileState {
+  final String message;
+
+  ProfileImageUploadFailed(this.message);
+}

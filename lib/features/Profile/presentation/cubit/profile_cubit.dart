@@ -1,7 +1,7 @@
 import 'dart:developer';
-
+import 'dart:io';
+import 'package:easy_learn/features/Profile/repo/profile_repo.dart';
 import '../../../../core/repo/app_repo.dart';
-
 import '../../data/profile_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,5 +30,96 @@ class ProfileCubit extends Cubit<ProfileState> {
     } catch (e) {
       emit(ProfileError(e.toString()));
     }
+  }
+
+  TextEditingController emailUP = TextEditingController();
+  TextEditingController passwordUP = TextEditingController();
+  TextEditingController nameUP = TextEditingController();
+  TextEditingController phoneUP = TextEditingController();
+  String? userType;
+  GlobalKey<FormState> emailKey = GlobalKey<FormState>();
+  GlobalKey<FormState> passwordKey = GlobalKey<FormState>();
+  GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
+  GlobalKey<FormState> nameKey = GlobalKey<FormState>();
+
+  //*Update profile Data
+  Future<void> updateProfileData() async {
+    emit(ProfileUpdateLoading());
+    try {
+      await ProfileRepo().updaterUserData(
+          email: emailUP.text,
+          name: nameUP.text,
+          password: passwordUP.text,
+          phoneNumber: phoneUP.text,
+          userType: userType!);
+      emit(ProfileUpdateSuccess());
+    } catch (e) {
+      emit(ProfileUpdateFailed(e.toString()));
+    }
+  }
+
+  //* pick image
+
+  File? image;
+
+  Future<void> pickImage() async {
+    emit(AuthPickImageLoading());
+
+    await ProfileRepo().imagePick().then(
+      (value) {
+        value.fold(
+          (image) {
+            this.image = image;
+            emit(ProfileImagePicked(image));
+          },
+          (message) {
+            emit(ProfileImageUploadFailed(message));
+          },
+        );
+      },
+    );
+  }
+
+  //* validators
+
+  String? nameValidator(value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your name';
+    }
+    return null;
+  }
+
+  String? passwordValidator(value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter a password';
+    }
+    if (value.length < 6) {
+      return 'Password must be at least 6 characters';
+    }
+    return null;
+  }
+
+  String? emailValidator(value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your email';
+    }
+    final emailRegExp = RegExp(
+      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+    );
+    if (!emailRegExp.hasMatch(value)) {
+      return 'Please enter a valid email address';
+    }
+    return null;
+  }
+
+  String? phoneNumberValidator(value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your phone number';
+    }
+    final phoneRegExp = RegExp(r'^\d{10,15}$');
+    if (!phoneRegExp.hasMatch(value)) {
+      return 'Please enter a valid phone number';
+    }
+    return null;
   }
 }
