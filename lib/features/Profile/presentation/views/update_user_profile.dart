@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:stylish_dialog/stylish_dialog.dart';
 
+import '../../../../core/router/routes.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../Authentication/presentation/widgets/normal_textfield.dart';
@@ -25,13 +26,13 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
         if (state is ProfileUpdateSuccess) {
+          Navigator.pushReplacementNamed(context, Routes.home);
           StylishDialog(
             context: context,
             alertType: StylishDialogType.SUCCESS,
             title: const Text('Success'),
             content: const Text('You have successfully updated your profile'),
           ).show();
-          Navigator.pop(context);
         } else if (state is ProfileUpdateFailed) {
           StylishDialog(
             context: context,
@@ -113,13 +114,14 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         height: ScreenSize.height / 20,
                       ),
                       //* Email Textfield
-                      NormalTextfield(
-                        controller: context.read<ProfileCubit>().emailUP,
+                      SecretTextField(
+                        controller: context.read<ProfileCubit>().oldPasswordUP,
                         type: TextInputType.emailAddress,
-                        label: "Email",
-                        formKey: context.read<ProfileCubit>().emailKey,
+                        label: "old password",
+                        formKey: context.read<ProfileCubit>().oldPasswordkey,
                         hint: "Enter your email",
-                        validator: context.read<ProfileCubit>().emailValidator,
+                        validator:
+                            context.read<ProfileCubit>().passwordValidator,
                       ),
                       SizedBox(
                         height: ScreenSize.height / 20,

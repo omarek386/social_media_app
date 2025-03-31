@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
+import 'package:easy_learn/core/repo/app_repo.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
@@ -20,6 +21,7 @@ class ProfileRepo {
     try {
       String userId = await getUserDocId();
       await _firebaseStoreUsers.doc(userId).update(userModel.toMap());
+      await AppRepo().getUserData();
     } on FirebaseException catch (e) {
       throw Exception(e.message);
     } catch (e) {
@@ -41,18 +43,18 @@ class ProfileRepo {
   Future<Either<UserModel, String>> updaterUserData({
     required String name,
     required String phoneNumber,
-    required String email,
+    // required String email,
     required String password,
+    required String oldPassword,
     required String userType,
+    required File? image,
   }) async {
     try {
       Position position = await Geolocation.getCurrentPosition();
       String address = await Geolocation.getFullAddress(position);
-
-      await uploadImage();
+      await uploadImage(image);
       await getDownloadUrl();
       UserModel user = UserModel(
-        email: email,
         password: password,
         name: name,
         phoneNumber: phoneNumber,
@@ -60,34 +62,38 @@ class ProfileRepo {
         profileImage: imageUrl ?? '',
         latitude: position.latitude,
         longitude: position.longitude,
+        email: CacheHelper.getData(key: emailKey),
         address: address,
       );
-      log('user model: ${user.toMap()}');
       await FirebaseAuth.instance.currentUser!.updateDisplayName(name);
       await FirebaseAuth.instance.currentUser!.updatePhotoURL(imageUrl);
-      await FirebaseAuth.instance.currentUser!.verifyBeforeUpdateEmail(email);
+      await FirebaseAuth.instance.currentUser!.reauthenticateWithCredential(
+        EmailAuthProvider.credential(
+          email: CacheHelper.getData(key: emailKey),
+          password: oldPassword,
+        ),
+      );
       await FirebaseAuth.instance.currentUser!.updatePassword(password);
       await updateProfileData(user);
       return left(user);
-    } on FirebaseAuthException catch (e) {
-      return right(e.message!);
-    } catch (e) {
+    } on FirebaseAuthException catch (_) {
+      return right('please check your  password');
+    } on FirebaseAuth catch (e) {
       return right(e.toString());
     }
   }
 
   //* image upload /////////////////////////////////////////
 
-  File? profileImage;
-
   Future<Either<File?, String>> imagePick() async {
     try {
       XFile? image = await ImagePicker().pickImage(source: ImageSource.gallery);
       if (image != null) {
-        profileImage = File(image.path);
+        File profileImage = File(image.path);
+        return left(profileImage);
       }
 
-      return left(profileImage);
+      return left(null);
     } on Exception catch (e) {
       return right(e.toString());
     }
@@ -96,13 +102,13 @@ class ProfileRepo {
   SupabaseClient supabaseClient = Supabase.instance.client;
   String? path;
 
-  Future<void> uploadImage() async {
+  Future<void> uploadImage(File? profileImage) async {
     if (profileImage != null) {
       try {
-        path = basename(profileImage!.path);
+        path = basename(profileImage.path);
         await supabaseClient.storage
             .from('Easy_learn')
-            .upload(path!, profileImage!);
+            .upload(path!, profileImage);
       } catch (e) {
         Exception(e.toString());
       }
