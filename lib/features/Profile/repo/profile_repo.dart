@@ -48,8 +48,9 @@ class ProfileRepo {
     try {
       Position position = await Geolocation.getCurrentPosition();
       String address = await Geolocation.getFullAddress(position);
+
       await uploadImage();
-      getDownloadUrl();
+      await getDownloadUrl();
       UserModel user = UserModel(
         email: email,
         password: password,
@@ -61,11 +62,11 @@ class ProfileRepo {
         longitude: position.longitude,
         address: address,
       );
-
-      await FirebaseAuth.instance.currentUser?.updateDisplayName(name);
-      await FirebaseAuth.instance.currentUser?.updatePhotoURL(imageUrl);
-      await FirebaseAuth.instance.currentUser?.verifyBeforeUpdateEmail(email);
-      await FirebaseAuth.instance.currentUser?.updatePassword(password);
+      log('user model: ${user.toMap()}');
+      await FirebaseAuth.instance.currentUser!.updateDisplayName(name);
+      await FirebaseAuth.instance.currentUser!.updatePhotoURL(imageUrl);
+      await FirebaseAuth.instance.currentUser!.verifyBeforeUpdateEmail(email);
+      await FirebaseAuth.instance.currentUser!.updatePassword(password);
       await updateProfileData(user);
       return left(user);
     } on FirebaseAuthException catch (e) {
@@ -103,7 +104,7 @@ class ProfileRepo {
             .from('Easy_learn')
             .upload(path!, profileImage!);
       } catch (e) {
-        log(e.toString());
+        Exception(e.toString());
       }
     }
   }
@@ -114,7 +115,7 @@ class ProfileRepo {
     try {
       imageUrl = supabaseClient.storage.from('Easy_learn').getPublicUrl(path!);
     } catch (e) {
-      log(e.toString());
+      throw Exception(e.toString());
     }
   }
 

@@ -1,17 +1,13 @@
 import 'dart:developer';
-
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import 'core/services/database/cache_helper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-
 import 'core/constants/apis.dart';
 import 'core/router/app_router.dart';
 import 'core/router/routes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
 import 'firebase_options.dart';
 
 Future<void> main() async {

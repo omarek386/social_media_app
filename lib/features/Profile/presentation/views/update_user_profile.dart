@@ -1,4 +1,5 @@
 import 'package:easy_learn/features/Profile/presentation/cubit/profile_cubit.dart';
+import 'package:easy_learn/features/Profile/presentation/widgets/update_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -35,7 +36,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: const Text('Error'),
+            title: Text(state.message),
             content: Text(state.message),
           ).show();
         }
@@ -59,6 +60,8 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                   key: _formKey,
                   child: Column(
                     children: [
+                      // ignore: prefer_const_constructors
+                      UpdateImage(),
                       SizedBox(
                         height: ScreenSize.height / 15,
                       ),
@@ -67,7 +70,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       SizedBox(
                         height: ScreenSize.height / 30,
                       ),
-                      //* Sign Up Text
+                      //* Update Profile Text
                       Row(
                         children: [
                           Text(

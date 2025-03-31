@@ -45,17 +45,24 @@ class ProfileCubit extends Cubit<ProfileState> {
   //*Update profile Data
   Future<void> updateProfileData() async {
     emit(ProfileUpdateLoading());
-    try {
-      await ProfileRepo().updaterUserData(
-          email: emailUP.text,
-          name: nameUP.text,
-          password: passwordUP.text,
-          phoneNumber: phoneUP.text,
-          userType: userType!);
-      emit(ProfileUpdateSuccess());
-    } catch (e) {
-      emit(ProfileUpdateFailed(e.toString()));
-    }
+
+    final response = await ProfileRepo().updaterUserData(
+        email: emailUP.text,
+        name: nameUP.text,
+        password: passwordUP.text,
+        phoneNumber: phoneUP.text,
+        userType: userType!);
+
+    response.fold(
+      (user) {
+        emit(ProfileUpdateSuccess());
+      },
+      (message) {
+        log(message.toString());
+        // throw Exception(message);
+        emit(ProfileUpdateFailed(message));
+      },
+    );
   }
 
   //* pick image
