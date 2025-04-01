@@ -1,6 +1,7 @@
-import 'package:easy_learn/core/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/utils/utils.dart';
 
 class SendMessageWidget extends StatelessWidget {
   const SendMessageWidget(

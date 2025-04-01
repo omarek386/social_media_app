@@ -1,5 +1,6 @@
 import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
-import 'package:easy_learn/features/Chats/presentation/cubit/chat_cubit.dart';
+import '../../../Chats/presentation/cubit/chat_cubit.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../cubit/post_cubit.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../Chats/presentation/views/chate_screen.dart';
@@ -77,8 +78,8 @@ class _HomeState extends State<Home> {
           notchBottomBarController.jumpTo(index);
         });
       },
-      kIconSize: ScreenSize.width / 20,
-      kBottomRadius: ScreenSize.width / 20,
+      kIconSize: ScreenUtil.defaultSize.width / 20,
+      kBottomRadius: ScreenUtil.defaultSize.width / 20,
     );
     return PopScope(
       canPop: false,

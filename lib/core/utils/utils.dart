@@ -8,13 +8,3 @@ const String kHeaderfont = "PermanentMarker";
 const String kBodyfont = "JosefinSans";
 const String kSubfont = "Satisfy";
 const String kLogoIcon = "assets/images/logo.png";
-
-class ScreenSize {
-  static late double width;
-  static late double height;
-
-  static void init(BuildContext context) {
-    width = MediaQuery.of(context).size.width;
-    height = MediaQuery.of(context).size.height;
-  }
-}

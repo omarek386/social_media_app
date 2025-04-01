@@ -1,5 +1,13 @@
 import 'dart:developer';
 
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+import 'package:stylish_dialog/stylish_dialog.dart';
+
+import '../../../../core/router/routes.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/auth_cubit.dart';
@@ -7,13 +15,6 @@ import '../widgets/normal_textfield.dart';
 import '../widgets/secret_textfield.dart';
 import '../widgets/signin_with_google_button.dart';
 import '../widgets/signup_from_signin.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:stylish_dialog/stylish_dialog.dart';
-
-import '../../../../core/router/routes.dart';
 
 class SigninView extends StatefulWidget {
   const SigninView({super.key});
@@ -77,8 +78,8 @@ class _SigninViewState extends State<SigninView> {
             backgroundColor: kBGColor,
             body: Padding(
               padding: EdgeInsets.only(
-                left: ScreenSize.width / 30,
-                right: ScreenSize.width / 30,
+                left: ScreenUtil.defaultSize.width / 30,
+                right: ScreenUtil.defaultSize.width / 30,
               ),
               child: SingleChildScrollView(
                 child: Form(
@@ -86,15 +87,15 @@ class _SigninViewState extends State<SigninView> {
                   child: Column(
                     children: [
                       SizedBox(
-                        height: ScreenSize.height / 15,
+                        height: ScreenUtil.defaultSize.height / 15,
                       ),
                       Image.asset(
                         "assets/images/demo.png",
-                        width: ScreenSize.width / 1.3,
-                        height: ScreenSize.height / 4,
+                        width: ScreenUtil.defaultSize.width / 1.3,
+                        height: ScreenUtil.defaultSize.height / 4,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 30,
+                        height: ScreenUtil.defaultSize.height / 30,
                       ),
                       //* Sign In Text
                       Row(
@@ -103,7 +104,7 @@ class _SigninViewState extends State<SigninView> {
                             "Sign In",
                             style: TextStyle(
                               color: kPrimaryColor,
-                              fontSize: ScreenSize.width / 10,
+                              fontSize: ScreenUtil.defaultSize.width / 10,
                               fontWeight: FontWeight.bold,
                               fontFamily: kHeaderfont,
                             ),
@@ -111,7 +112,7 @@ class _SigninViewState extends State<SigninView> {
                         ],
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Email Textfield
                       NormalTextfield(
@@ -123,7 +124,7 @@ class _SigninViewState extends State<SigninView> {
                         validator: context.read<AuthCubit>().emailValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Password Textfield
                       SecretTextField(
@@ -135,7 +136,7 @@ class _SigninViewState extends State<SigninView> {
                         validator: context.read<AuthCubit>().passwordValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Sign In Button
                       CustomButton(
@@ -151,15 +152,15 @@ class _SigninViewState extends State<SigninView> {
                         },
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       const SigninWithGoogleButton(),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       const SignupFromSignin(),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                     ],
                   ),

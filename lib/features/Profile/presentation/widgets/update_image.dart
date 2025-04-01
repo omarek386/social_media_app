@@ -1,6 +1,7 @@
-import 'package:easy_learn/core/constants/cach_keys.dart';
-import 'package:easy_learn/core/services/database/cache_helper.dart';
-import 'package:easy_learn/features/Profile/presentation/cubit/profile_cubit.dart';
+import '../../../../core/constants/cach_keys.dart';
+import '../../../../core/services/database/cache_helper.dart';
+import '../cubit/profile_cubit.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +17,7 @@ class UpdateImage extends StatelessWidget {
     return Stack(
       children: [
         CircleAvatar(
-          radius: ScreenSize.width / 5,
+          radius: ScreenUtil.defaultSize.width / 5,
           backgroundImage: context.read<ProfileCubit>().image == null
               ? NetworkImage(CacheHelper.getData(key: imageUrlKey))
               : FileImage(context.read<ProfileCubit>().image!),
@@ -30,7 +31,7 @@ class UpdateImage extends StatelessWidget {
             icon: Icon(
               Icons.camera_alt,
               color: kPrimaryColor,
-              size: ScreenSize.width / 15,
+              size: ScreenUtil.defaultSize.width / 15,
             ),
             onPressed: () {
               context.read<ProfileCubit>().pickImage();

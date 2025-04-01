@@ -32,15 +32,15 @@ class HomeScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: ScreenSize.width / 30,
-            vertical: ScreenSize.height / 80,
+            horizontal: ScreenUtil.defaultSize.width / 30,
+            vertical: ScreenUtil.defaultSize.height / 80,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const AddPostButton(),
               SizedBox(
-                height: ScreenSize.height / 20,
+                height: ScreenUtil.defaultSize.height / 20,
               ),
               const Divider(),
               StreamBuilder(

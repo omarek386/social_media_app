@@ -1,14 +1,16 @@
 import 'dart:developer';
-import 'package:easy_learn/core/constants/cach_keys.dart';
-import 'package:easy_learn/core/services/database/cache_helper.dart';
-import 'package:easy_learn/features/Authentication/data/user_model.dart';
-import 'package:easy_learn/features/Chats/presentation/widgets/recive_message.dart';
-import 'package:easy_learn/features/Chats/presentation/widgets/send_message.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/constants/cach_keys.dart';
+import '../../../../core/services/database/cache_helper.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../Authentication/data/user_model.dart';
 import '../cubit/chat_cubit.dart';
+import '../widgets/recive_message.dart';
+import '../widgets/send_message.dart';
 
 class UserChatScreen extends StatelessWidget {
   const UserChatScreen({super.key, required this.user});

@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import '../../data/comment_model.dart';
-import '../../repository/post_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../data/comment_model.dart';
 import '../../data/post_model.dart';
+import '../../repository/post_repo.dart';
 
 part 'post_state.dart';
 

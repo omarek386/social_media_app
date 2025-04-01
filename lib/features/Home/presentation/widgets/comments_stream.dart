@@ -1,8 +1,8 @@
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Home/data/post_model.dart';
-import 'package:easy_learn/features/Home/presentation/cubit/post_cubit.dart';
+import '../../data/post_model.dart';
+import '../cubit/post_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
 class CommentsStream extends StatelessWidget {
@@ -26,7 +26,7 @@ class CommentsStream extends StatelessWidget {
               'write the first comment xD ',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: ScreenSize.width / 25,
+                fontSize: ScreenUtil.defaultSize.width / 25,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -45,14 +45,14 @@ class CommentsStream extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CircleAvatar(
-                      radius: ScreenSize.width / 15,
+                      radius: ScreenUtil.defaultSize.width / 15,
                       backgroundImage:
                           NetworkImage(snapshot.data![index].commentByImageUrl),
                     ),
                   ],
                 ),
                 SizedBox(
-                  width: ScreenSize.width / 60,
+                  width: ScreenUtil.defaultSize.width / 60,
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,18 +64,19 @@ class CommentsStream extends StatelessWidget {
                             text: '${snapshot.data![index].commentBy} ',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: ScreenSize.width / 20,
+                              fontSize: ScreenUtil.defaultSize.width / 20,
                               fontWeight: FontWeight.normal,
                             ),
                           ),
                           WidgetSpan(
-                            child: SizedBox(width: ScreenSize.width / 3),
+                            child: SizedBox(
+                                width: ScreenUtil.defaultSize.width / 3),
                           ),
                           TextSpan(
                             text: snapshot.data![index].commentByRole,
                             style: TextStyle(
                               color: Colors.grey.shade300,
-                              fontSize: ScreenSize.width / 35,
+                              fontSize: ScreenUtil.defaultSize.width / 35,
                             ),
                           ),
                         ],
@@ -85,24 +86,24 @@ class CommentsStream extends StatelessWidget {
                       'added on ${DateFormat('MMM d, yyyy').format(snapshot.data![index].createdAt)}',
                       style: TextStyle(
                         color: Colors.grey.shade300,
-                        fontSize: ScreenSize.width / 25,
+                        fontSize: ScreenUtil.defaultSize.width / 25,
                       ),
                     ),
                     SizedBox(
-                      height: ScreenSize.height / 120,
+                      height: ScreenUtil.defaultSize.height / 120,
                     ),
                     SizedBox(
-                      width: ScreenSize.width / 1.5,
+                      width: ScreenUtil.defaultSize.width / 1.5,
                       child: Text(
                         snapshot.data![index].commentText,
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: ScreenSize.width / 25,
+                          fontSize: ScreenUtil.defaultSize.width / 25,
                         ),
                       ),
                     ),
                     SizedBox(
-                      height: ScreenSize.height / 120,
+                      height: ScreenUtil.defaultSize.height / 120,
                     ),
                   ],
                 ),

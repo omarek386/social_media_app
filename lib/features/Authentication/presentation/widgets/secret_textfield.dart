@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -36,14 +37,14 @@ class _SecretTextFieldState extends State<SecretTextField> {
               widget.label,
               style: TextStyle(
                 color: kPrimaryColor,
-                fontSize: ScreenSize.width / 20,
+                fontSize: ScreenUtil.defaultSize.width / 20,
                 fontFamily: kBodyfont,
               ),
             ),
           ],
         ),
         SizedBox(
-          height: ScreenSize.height / 60,
+          height: ScreenUtil.defaultSize.height / 60,
         ),
         TextFormField(
           obscureText: isObscure,
@@ -57,23 +58,23 @@ class _SecretTextFieldState extends State<SecretTextField> {
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color: kPrimaryColor,
-                width: ScreenSize.width / 250,
+                width: ScreenUtil.defaultSize.width / 250,
               ),
               borderRadius: BorderRadius.circular(
-                ScreenSize.width / 40,
+                ScreenUtil.defaultSize.width / 40,
               ),
             ),
             fillColor: kThirdColor,
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                ScreenSize.width / 40,
+                ScreenUtil.defaultSize.width / 40,
               ),
             ),
             hintText: widget.hint,
             hintStyle: TextStyle(
               color: kBGColor,
-              fontSize: ScreenSize.width / 25,
+              fontSize: ScreenUtil.defaultSize.width / 25,
               fontFamily: kBodyfont,
             ),
             suffixIcon: IconButton(

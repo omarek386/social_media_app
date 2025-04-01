@@ -1,7 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'utils.dart';
-import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({super.key, required this.text, required this.onTap});
@@ -11,7 +11,7 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialButton(
       padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w),
-      minWidth: ScreenSize.width / 2,
+      minWidth: ScreenUtil.defaultSize.width / 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15.r),
       ),

@@ -1,4 +1,4 @@
-import 'package:easy_learn/features/Authentication/data/user_model.dart';
+import '../../Authentication/data/user_model.dart';
 
 class ActiveChatModel {
   final UserModel user;

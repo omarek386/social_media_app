@@ -1,3 +1,5 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/router/routes.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/utils.dart';
@@ -53,8 +55,8 @@ class _SignupViewState extends State<SignupView> {
             backgroundColor: kBGColor,
             body: Padding(
               padding: EdgeInsets.only(
-                left: ScreenSize.width / 30,
-                right: ScreenSize.width / 30,
+                left: ScreenUtil.defaultSize.width / 30,
+                right: ScreenUtil.defaultSize.width / 30,
               ),
               child: SingleChildScrollView(
                 child: Form(
@@ -62,12 +64,12 @@ class _SignupViewState extends State<SignupView> {
                   child: Column(
                     children: [
                       SizedBox(
-                        height: ScreenSize.height / 15,
+                        height: ScreenUtil.defaultSize.height / 15,
                       ),
                       // ignore: prefer_const_constructors
                       SignupImage(),
                       SizedBox(
-                        height: ScreenSize.height / 30,
+                        height: ScreenUtil.defaultSize.height / 30,
                       ),
                       //* Sign Up Text
                       Row(
@@ -76,7 +78,7 @@ class _SignupViewState extends State<SignupView> {
                             "Sign UP",
                             style: TextStyle(
                               color: kPrimaryColor,
-                              fontSize: ScreenSize.width / 10,
+                              fontSize: ScreenUtil.defaultSize.width / 10,
                               fontWeight: FontWeight.bold,
                               fontFamily: kHeaderfont,
                             ),
@@ -84,7 +86,7 @@ class _SignupViewState extends State<SignupView> {
                         ],
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Name Textfield
                       NormalTextfield(
@@ -96,7 +98,7 @@ class _SignupViewState extends State<SignupView> {
                         validator: context.read<AuthCubit>().nameValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Phone Textfield
                       NormalTextfield(
@@ -109,7 +111,7 @@ class _SignupViewState extends State<SignupView> {
                             context.read<AuthCubit>().phoneNumberValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Email Textfield
                       NormalTextfield(
@@ -121,7 +123,7 @@ class _SignupViewState extends State<SignupView> {
                         validator: context.read<AuthCubit>().emailValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Password Textfield
                       SecretTextField(
@@ -133,7 +135,7 @@ class _SignupViewState extends State<SignupView> {
                         validator: context.read<AuthCubit>().passwordValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 15,
+                        height: ScreenUtil.defaultSize.height / 15,
                       ),
                       //* Radio Buttons
                       Row(
@@ -169,7 +171,7 @@ class _SignupViewState extends State<SignupView> {
                         ],
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Sign Up Button
                       CustomButton(
@@ -203,11 +205,11 @@ class _SignupViewState extends State<SignupView> {
                         },
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       const SigninFromSignup(),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                     ],
                   ),

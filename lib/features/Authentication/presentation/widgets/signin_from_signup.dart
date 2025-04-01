@@ -1,8 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/utils/utils.dart';
-import 'package:flutter/material.dart';
 
 class SigninFromSignup extends StatelessWidget {
   const SigninFromSignup({

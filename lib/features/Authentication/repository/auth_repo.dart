@@ -3,14 +3,15 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
-import '../../../core/repo/app_repo.dart';
-import '../../../core/services/Locatoin/geolocation.dart';
-import '../data/user_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/repo/app_repo.dart';
+import '../../../core/services/Locatoin/geolocation.dart';
+import '../data/user_model.dart';
 
 class AuthRepo {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;

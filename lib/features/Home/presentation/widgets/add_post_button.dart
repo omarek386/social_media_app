@@ -1,3 +1,5 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/constants/cach_keys.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/services/database/cache_helper.dart';
@@ -17,34 +19,37 @@ class AddPostButton extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           CircleAvatar(
-            radius: ScreenSize.width / 10,
+            radius: ScreenUtil.defaultSize.width / 10,
             backgroundImage:
                 NetworkImage(CacheHelper.getData(key: imageUrlKey)),
           ),
           Positioned(
-            right: ScreenSize.width / 20,
-            bottom: -ScreenSize.width / 20,
+            right: ScreenUtil.defaultSize.width / 20,
+            bottom: -ScreenUtil.defaultSize.width / 20,
             child: GestureDetector(
               onTap: () {
                 Navigator.of(context).pushNamed(Routes.addPost);
               },
               child: Container(
-                width: ScreenSize.width / 1.5,
-                height: ScreenSize.height / 15,
+                width: ScreenUtil.defaultSize.width / 1.5,
+                height: ScreenUtil.defaultSize.height / 15,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: kSecondaryColor,
                   borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(ScreenSize.width / 20),
-                    bottomRight: Radius.circular(ScreenSize.width / 20),
-                    topRight: Radius.circular(ScreenSize.width / 20),
+                    bottomLeft:
+                        Radius.circular(ScreenUtil.defaultSize.width / 20),
+                    bottomRight:
+                        Radius.circular(ScreenUtil.defaultSize.width / 20),
+                    topRight:
+                        Radius.circular(ScreenUtil.defaultSize.width / 20),
                   ),
                 ),
                 child: Text(
                   'What\'s on your mind?',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: ScreenSize.width / 20,
+                    fontSize: ScreenUtil.defaultSize.width / 20,
                     fontFamily: kBodyfont,
                   ),
                 ),

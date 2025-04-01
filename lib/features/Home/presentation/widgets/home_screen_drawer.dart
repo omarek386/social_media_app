@@ -1,3 +1,5 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/repo/app_repo.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/utils/utils.dart';
@@ -20,13 +22,13 @@ class HomeScreenDrawer extends StatelessWidget {
               children: [
                 Image.asset(
                   kLogoIcon,
-                  height: ScreenSize.height / 10,
+                  height: ScreenUtil.defaultSize.height / 10,
                 ),
                 Text(
                   'User Name',
                   style: TextStyle(
                     color: Colors.black,
-                    fontSize: ScreenSize.width / 20,
+                    fontSize: ScreenUtil.defaultSize.width / 20,
                     fontFamily: kHeaderfont,
                   ),
                 ),
@@ -42,7 +44,7 @@ class HomeScreenDrawer extends StatelessWidget {
               'Edit Profile',
               style: TextStyle(
                 color: Colors.black,
-                fontSize: ScreenSize.width / 20,
+                fontSize: ScreenUtil.defaultSize.width / 20,
               ),
             ),
             onTap: () {
@@ -58,7 +60,7 @@ class HomeScreenDrawer extends StatelessWidget {
               'change Theme',
               style: TextStyle(
                 color: Colors.black,
-                fontSize: ScreenSize.width / 20,
+                fontSize: ScreenUtil.defaultSize.width / 20,
               ),
             ),
             onTap: () {},
@@ -72,7 +74,7 @@ class HomeScreenDrawer extends StatelessWidget {
               'Logout',
               style: TextStyle(
                 color: Colors.black,
-                fontSize: ScreenSize.width / 20,
+                fontSize: ScreenUtil.defaultSize.width / 20,
               ),
             ),
             onTap: () async {

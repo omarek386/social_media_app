@@ -1,7 +1,6 @@
-import 'package:easy_learn/features/Profile/presentation/cubit/profile_cubit.dart';
-import 'package:easy_learn/features/Profile/presentation/widgets/update_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:stylish_dialog/stylish_dialog.dart';
 
@@ -10,6 +9,8 @@ import '../../../../core/utils/utils.dart';
 import '../../../Authentication/presentation/widgets/normal_textfield.dart';
 import '../../../Authentication/presentation/widgets/radio_type.dart';
 import '../../../Authentication/presentation/widgets/secret_textfield.dart';
+import '../cubit/profile_cubit.dart';
+import '../widgets/update_image.dart';
 
 class UpdateUserProfile extends StatefulWidget {
   const UpdateUserProfile({super.key});
@@ -52,8 +53,8 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
             backgroundColor: kBGColor,
             body: Padding(
               padding: EdgeInsets.only(
-                left: ScreenSize.width / 30,
-                right: ScreenSize.width / 30,
+                left: ScreenUtil.defaultSize.width / 30,
+                right: ScreenUtil.defaultSize.width / 30,
               ),
               child: SingleChildScrollView(
                 child: Form(
@@ -63,12 +64,12 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       // ignore: prefer_const_constructors
                       UpdateImage(),
                       SizedBox(
-                        height: ScreenSize.height / 15,
+                        height: ScreenUtil.defaultSize.height / 15,
                       ),
                       // ignore: prefer_const_constructors
                       // SignupImage(),
                       SizedBox(
-                        height: ScreenSize.height / 30,
+                        height: ScreenUtil.defaultSize.height / 30,
                       ),
                       //* Update Profile Text
                       Row(
@@ -77,7 +78,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                             "Update Profile",
                             style: TextStyle(
                               color: kPrimaryColor,
-                              fontSize: ScreenSize.width / 10,
+                              fontSize: ScreenUtil.defaultSize.width / 10,
                               fontWeight: FontWeight.bold,
                               fontFamily: kHeaderfont,
                             ),
@@ -85,7 +86,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         ],
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Name Textfield
                       NormalTextfield(
@@ -97,7 +98,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         validator: context.read<ProfileCubit>().nameValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Phone Textfield
                       NormalTextfield(
@@ -110,7 +111,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                             context.read<ProfileCubit>().phoneNumberValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Email Textfield
                       NormalTextfield(
@@ -122,7 +123,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         validator: context.read<ProfileCubit>().emailValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Password Textfield
                       SecretTextField(
@@ -135,7 +136,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                             context.read<ProfileCubit>().passwordValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 15,
+                        height: ScreenUtil.defaultSize.height / 15,
                       ),
                       //* Radio Buttons
                       Row(
@@ -171,7 +172,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         ],
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: ScreenUtil.defaultSize.height / 20,
                       ),
                       //* Sign Up Button
                       CustomButton(

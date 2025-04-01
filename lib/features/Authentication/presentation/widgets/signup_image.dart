@@ -1,7 +1,9 @@
-import '../../../../core/utils/utils.dart';
-import '../cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/utils/utils.dart';
+import '../cubit/auth_cubit.dart';
 
 class SignupImage extends StatelessWidget {
   const SignupImage({
@@ -13,7 +15,7 @@ class SignupImage extends StatelessWidget {
     return Stack(
       children: [
         CircleAvatar(
-          radius: ScreenSize.width / 5,
+          radius: ScreenUtil.defaultSize.width / 5,
           backgroundImage: context.read<AuthCubit>().image == null
               ? const AssetImage(
                   "assets/images/avatar.png",
@@ -29,7 +31,7 @@ class SignupImage extends StatelessWidget {
             icon: Icon(
               Icons.camera_alt,
               color: kPrimaryColor,
-              size: ScreenSize.width / 15,
+              size: ScreenUtil.defaultSize.width / 15,
             ),
             onPressed: () {
               context.read<AuthCubit>().pickImage();

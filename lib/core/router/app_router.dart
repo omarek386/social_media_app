@@ -1,7 +1,7 @@
-import 'package:easy_learn/features/Authentication/data/user_model.dart';
-import 'package:easy_learn/features/Chats/presentation/cubit/chat_cubit.dart';
-import 'package:easy_learn/features/Profile/presentation/cubit/profile_cubit.dart';
-import 'package:easy_learn/features/Profile/presentation/views/update_user_profile.dart';
+import '../../features/Authentication/data/user_model.dart';
+import '../../features/Chats/presentation/cubit/chat_cubit.dart';
+import '../../features/Profile/presentation/cubit/profile_cubit.dart';
+import '../../features/Profile/presentation/views/update_user_profile.dart';
 
 import '../../features/Chats/presentation/views/user_chat_screen.dart';
 import '../../features/Chats/presentation/views/users_view.dart';

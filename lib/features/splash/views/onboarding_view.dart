@@ -1,9 +1,11 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
 import '../../../core/router/routes.dart';
 import '../../../core/utils/custom_button.dart';
 import '../../../core/utils/utils.dart';
 import '../widgets/onboard_widget.dart';
-import 'package:flutter/material.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnboardingView extends StatefulWidget {
   const OnboardingView({super.key});
@@ -51,22 +53,22 @@ class _OnboardingViewState extends State<OnboardingView> {
             ],
           ),
           Positioned(
-            bottom: ScreenSize.height / 5,
+            bottom: ScreenUtil.defaultSize.height / 5,
             child: AnimatedSmoothIndicator(
               activeIndex: index,
               count: 3,
               effect: WormEffect(
                 dotColor: Colors.grey,
                 activeDotColor: kPrimaryColor,
-                dotHeight: ScreenSize.height / 50,
-                dotWidth: ScreenSize.width / 15,
-                spacing: ScreenSize.width / 15,
+                dotHeight: ScreenUtil.defaultSize.height / 50,
+                dotWidth: ScreenUtil.defaultSize.width / 15,
+                spacing: ScreenUtil.defaultSize.width / 15,
                 type: WormType.thin,
               ),
             ),
           ),
           Positioned(
-            bottom: ScreenSize.height / 15,
+            bottom: ScreenUtil.defaultSize.height / 15,
             child: CustomButton(
               text: index == 2 ? "Get Started" : "Next",
               onTap: () {

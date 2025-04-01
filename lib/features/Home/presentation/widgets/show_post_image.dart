@@ -1,4 +1,5 @@
-import '../../../../core/utils/utils.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../cubit/post_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,8 +12,8 @@ class ShowPostImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: ScreenSize.height / 3,
-      width: ScreenSize.width,
+      height: ScreenUtil.defaultSize.height / 3,
+      width: ScreenUtil.defaultSize.width,
       decoration: BoxDecoration(
         image: DecorationImage(
           image: FileImage(context.read<PostCubit>().postImage!),

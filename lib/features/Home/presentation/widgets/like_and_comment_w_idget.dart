@@ -1,8 +1,8 @@
-import 'package:easy_learn/core/router/routes.dart';
-import 'package:easy_learn/features/Home/data/post_model.dart';
+import '../../../../core/router/routes.dart';
+import '../../data/post_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
 
 import '../cubit/post_cubit.dart';
@@ -59,17 +59,17 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
           ),
         ),
         SizedBox(
-          width: ScreenSize.width / 60,
+          width: ScreenUtil.defaultSize.width / 60,
         ),
         Text(
           likeCount.toString(),
           style: TextStyle(
             color: Colors.white,
-            fontSize: ScreenSize.width / 25,
+            fontSize: ScreenUtil.defaultSize.width / 25,
           ),
         ),
         SizedBox(
-          width: ScreenSize.width / 10,
+          width: ScreenUtil.defaultSize.width / 10,
         ),
         IconButton(
           icon: const Icon(
@@ -85,13 +85,13 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
           },
         ),
         SizedBox(
-          width: ScreenSize.width / 60,
+          width: ScreenUtil.defaultSize.width / 60,
         ),
         Text(
           widget.postModel.comments.toString(),
           style: TextStyle(
             color: Colors.white,
-            fontSize: ScreenSize.width / 25,
+            fontSize: ScreenUtil.defaultSize.width / 25,
           ),
         ),
       ],

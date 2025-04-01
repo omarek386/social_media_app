@@ -1,10 +1,10 @@
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Chats/presentation/cubit/chat_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/utils/utils.dart';
+import '../cubit/chat_cubit.dart';
 
 class UsersView extends StatelessWidget {
   const UsersView({super.key});

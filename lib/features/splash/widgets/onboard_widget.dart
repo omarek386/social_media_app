@@ -1,3 +1,5 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
 
@@ -20,12 +22,12 @@ class OnboardWidget extends StatelessWidget {
           image,
           fit: BoxFit.cover,
           width: double.infinity,
-          height: ScreenSize.height / 2,
+          height: ScreenUtil.defaultSize.height / 2,
         ),
         Container(
           alignment: Alignment.bottomCenter,
-          width: ScreenSize.width,
-          height: ScreenSize.height / 2,
+          width: ScreenUtil.defaultSize.width,
+          height: ScreenUtil.defaultSize.height / 2,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.bottomCenter,
@@ -38,34 +40,34 @@ class OnboardWidget extends StatelessWidget {
           ),
         ),
         Positioned(
-          top: ScreenSize.height / 15,
+          top: ScreenUtil.defaultSize.height / 15,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(
-                width: ScreenSize.width,
+                width: ScreenUtil.defaultSize.width,
               ),
               SizedBox(
-                height: ScreenSize.height / 2.2,
+                height: ScreenUtil.defaultSize.height / 2.2,
               ),
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: ScreenSize.width / 18,
+                  fontSize: ScreenUtil.defaultSize.width / 18,
                   color: Colors.white,
                   fontFamily: kHeaderfont,
                 ),
               ),
               SizedBox(
-                height: ScreenSize.height / 15,
+                height: ScreenUtil.defaultSize.height / 15,
               ),
               SizedBox(
-                width: ScreenSize.width / 1.2,
+                width: ScreenUtil.defaultSize.width / 1.2,
                 child: Text(
                   subtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: ScreenSize.width / 25,
+                    fontSize: ScreenUtil.defaultSize.width / 25,
                     color: Colors.white,
                     fontFamily: kBodyfont,
                   ),

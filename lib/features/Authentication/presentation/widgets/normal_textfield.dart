@@ -1,5 +1,7 @@
-import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/utils/utils.dart';
 
 class NormalTextfield extends StatelessWidget {
   const NormalTextfield({
@@ -27,14 +29,14 @@ class NormalTextfield extends StatelessWidget {
               label,
               style: TextStyle(
                 color: kPrimaryColor,
-                fontSize: ScreenSize.width / 20,
+                fontSize: ScreenUtil.defaultSize.width / 20,
                 fontFamily: kBodyfont,
               ),
             ),
           ],
         ),
         SizedBox(
-          height: ScreenSize.height / 60,
+          height: ScreenUtil.defaultSize.height / 60,
         ),
         TextFormField(
           cursorColor: kPrimaryColor,
@@ -47,10 +49,10 @@ class NormalTextfield extends StatelessWidget {
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color: kPrimaryColor,
-                width: ScreenSize.width / 250,
+                width: ScreenUtil.defaultSize.width / 250,
               ),
               borderRadius: BorderRadius.circular(
-                ScreenSize.width / 40,
+                ScreenUtil.defaultSize.width / 40,
               ),
             ),
             focusColor: kPrimaryColor,
@@ -58,13 +60,13 @@ class NormalTextfield extends StatelessWidget {
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                ScreenSize.width / 40,
+                ScreenUtil.defaultSize.width / 40,
               ),
             ),
             hintText: hint,
             hintStyle: TextStyle(
               color: kBGColor,
-              fontSize: ScreenSize.width / 25,
+              fontSize: ScreenUtil.defaultSize.width / 25,
               fontFamily: kBodyfont,
             ),
           ),

@@ -1,13 +1,12 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
-
 import '../../../../core/utils/utils.dart';
 import '../cubit/profile_cubit.dart';
 import '../widgets/data_box.dart';
 import '../widgets/profile_image.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -48,13 +47,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
             icon: Icon(
               Icons.exit_to_app,
               color: Colors.white,
-              size: ScreenSize.width / 15,
+              size: ScreenUtil.defaultSize.width / 15,
             ),
           ),
         ],
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: ScreenSize.width / 20),
+        padding:
+            EdgeInsets.symmetric(horizontal: ScreenUtil.defaultSize.width / 20),
         child: BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, state) {
             if (state is ProfileLoading || state is ProfileSignOutLoading) {
