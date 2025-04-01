@@ -1,10 +1,12 @@
 import 'dart:developer';
 import 'dart:io';
-import '../../repo/profile_repo.dart';
-import '../../../../core/repo/app_repo.dart';
-import '../../data/profile_model.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/repo/app_repo.dart';
+import '../../data/profile_model.dart';
+import '../../repository/profile_repo.dart';
 
 part 'profile_state.dart';
 
@@ -32,8 +34,8 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  TextEditingController emailUP = TextEditingController();
   TextEditingController passwordUP = TextEditingController();
+  TextEditingController oldPasswordUP = TextEditingController();
   TextEditingController nameUP = TextEditingController();
   TextEditingController phoneUP = TextEditingController();
   String? userType;
@@ -41,16 +43,18 @@ class ProfileCubit extends Cubit<ProfileState> {
   GlobalKey<FormState> passwordKey = GlobalKey<FormState>();
   GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
   GlobalKey<FormState> nameKey = GlobalKey<FormState>();
+  GlobalKey<FormState> oldPasswordkey = GlobalKey<FormState>();
 
   //*Update profile Data
   Future<void> updateProfileData() async {
     emit(ProfileUpdateLoading());
 
     final response = await ProfileRepo().updaterUserData(
-        email: emailUP.text,
+        oldPassword: oldPasswordUP.text,
         name: nameUP.text,
         password: passwordUP.text,
         phoneNumber: phoneUP.text,
+        image: image,
         userType: userType!);
 
     response.fold(
