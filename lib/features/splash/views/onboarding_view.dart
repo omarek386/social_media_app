@@ -3,13 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../core/router/routes.dart';
+import '../../../core/themes/theme_class.dart';
 import '../../../core/utils/custom_button.dart';
-import '../../../core/utils/utils.dart';
 import '../widgets/onboard_widget.dart';
 
 class OnboardingView extends StatefulWidget {
-  const OnboardingView({super.key});
-
+  const OnboardingView({super.key, required this.theme});
+  final ThemeClass theme;
   @override
   State<OnboardingView> createState() => _OnboardingViewState();
 }
@@ -20,7 +20,7 @@ class _OnboardingViewState extends State<OnboardingView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: widget.theme.kBGColor,
       body: Stack(
         alignment: Alignment.center,
         children: [
@@ -32,19 +32,22 @@ class _OnboardingViewState extends State<OnboardingView> {
               });
             },
             children: [
-              const OnboardWidget(
+              OnboardWidget(
+                theme: widget.theme,
                 image: "assets/images/on1.jpg",
                 title: "Learn & Connect with Ease!",
                 subtitle:
                     "Join the Easy Learn Academy community and stay connected with fellow students and experts in fields like Flutter, Full Stack, Cybersecurity, Frontend, Backend, and more.",
               ),
-              const OnboardWidget(
+              OnboardWidget(
+                theme: widget.theme,
                 image: "assets/images/on2.jpg",
                 title: "Share Your Knowledge!",
                 subtitle:
                     "Connect with your peers through posts and chats, and stay updated with the latest news and courses.",
               ),
-              const OnboardWidget(
+              OnboardWidget(
+                theme: widget.theme,
                 image: "assets/images/on3.jpg",
                 title: "Learn from Experts!",
                 subtitle:
@@ -59,7 +62,7 @@ class _OnboardingViewState extends State<OnboardingView> {
               count: 3,
               effect: WormEffect(
                 dotColor: Colors.grey,
-                activeDotColor: kPrimaryColor,
+                activeDotColor: widget.theme.kPrimaryColor,
                 dotHeight: ScreenUtil.defaultSize.height / 50,
                 dotWidth: ScreenUtil.defaultSize.width / 15,
                 spacing: ScreenUtil.defaultSize.width / 15,
@@ -70,6 +73,7 @@ class _OnboardingViewState extends State<OnboardingView> {
           Positioned(
             bottom: ScreenUtil.defaultSize.height / 15,
             child: CustomButton(
+              theme: widget.theme,
               text: index == 2 ? "Get Started" : "Next",
               onTap: () {
                 if (index == 2) {

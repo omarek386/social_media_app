@@ -1,19 +1,22 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/repo/app_repo.dart';
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
-import 'package:flutter/material.dart';
 
 class HomeScreenDrawer extends StatelessWidget {
   const HomeScreenDrawer({
     super.key,
+    required this.theme,
   });
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: kPrimaryColor,
+      backgroundColor: theme.kPrimaryColor,
       child: ListView(
         children: [
           DrawerHeader(

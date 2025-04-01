@@ -1,13 +1,16 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
-import 'package:flutter/material.dart';
 
 class SignupFromSignin extends StatelessWidget {
   const SignupFromSignin({
     super.key,
+    required this.theme,
   });
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +36,7 @@ class SignupFromSignin extends StatelessWidget {
           child: Text(
             "Sign Up",
             style: TextStyle(
-              color: kPrimaryColor,
+              color: theme.kPrimaryColor,
               fontSize: 15.sp,
               fontWeight: FontWeight.bold,
               fontFamily: kBodyfont,

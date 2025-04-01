@@ -6,23 +6,26 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/cach_keys.dart';
 import '../../../../core/services/database/cache_helper.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../Authentication/data/user_model.dart';
 import '../cubit/chat_cubit.dart';
 import '../widgets/recive_message.dart';
 import '../widgets/send_message.dart';
+import '../widgets/send_message_button.dart';
 
 class UserChatScreen extends StatelessWidget {
-  const UserChatScreen({super.key, required this.user});
+  const UserChatScreen({super.key, required this.user, required this.theme});
   final UserModel user;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: theme.kBGColor,
       appBar: AppBar(
         iconTheme: const IconThemeData(color: Colors.white),
-        backgroundColor: kBGColor,
+        backgroundColor: theme.kBGColor,
         centerTitle: true,
         title: Row(
           spacing: 10.w,
@@ -55,9 +58,9 @@ class UserChatScreen extends StatelessWidget {
                 .getMessages(receiverEmail: user.email),
             builder: (BuildContext context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
+                return Center(
                   child: CircularProgressIndicator(
-                    color: kPrimaryColor,
+                    color: theme.kPrimaryColor,
                   ),
                 );
               } else if (snapshot.hasError) {
@@ -77,7 +80,6 @@ class UserChatScreen extends StatelessWidget {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     context.read<ChatCubit>().scrollToBottom();
                   });
-
                   return Expanded(
                     child: ListView.builder(
                       physics: const BouncingScrollPhysics(),
@@ -88,10 +90,12 @@ class UserChatScreen extends StatelessWidget {
                         return snapshot.data![index].senderEmail ==
                                 CacheHelper.getData(key: emailKey)
                             ? SendMessageWidget(
+                                theme: theme,
                                 message: snapshot.data![index].message,
                                 time:
                                     snapshot.data![index].timestamp.toString())
                             : ReciveMessageWidget(
+                                theme: theme,
                                 message: snapshot.data![index].message,
                                 time:
                                     snapshot.data![index].timestamp.toString());
@@ -110,79 +114,9 @@ class UserChatScreen extends StatelessWidget {
               }
             },
           ),
-          SendMessageButton(user: user),
-        ],
-      ),
-    );
-  }
-}
-
-class SendMessageButton extends StatelessWidget {
-  const SendMessageButton({
-    super.key,
-    required this.user,
-  });
-  final UserModel user;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 10.w,
-        vertical: 10.h,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: TextFormField(
-              controller: context.read<ChatCubit>().messageController,
-              cursorColor: kPrimaryColor,
-              style: const TextStyle(
-                color: Colors.white,
-              ),
-              decoration: InputDecoration(
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: kPrimaryColor,
-                    width: 2.w,
-                  ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: kPrimaryColor,
-                    width: 2.w,
-                  ),
-                ),
-                hintText: 'Type a message',
-                hintStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: 15.sp,
-                  fontFamily: kBodyfont,
-                ),
-              ),
-            ),
-          ),
-          SizedBox(
-            width: 10.w,
-          ),
-          CircleAvatar(
-            radius: 20.r,
-            backgroundColor: kPrimaryColor,
-            child: IconButton(
-              onPressed: () {
-                final chatCubit = context.read<ChatCubit>();
-                chatCubit.sendMessage(
-                  receiverEmail: user.email,
-                  receiverName: user.name,
-                  receiverImage: user.profileImage,
-                );
-                chatCubit.messageController.clear();
-              },
-              icon: const Icon(
-                Icons.send,
-                color: Colors.black,
-              ),
-            ),
+          SendMessageButton(
+            user: user,
+            theme: theme,
           ),
         ],
       ),

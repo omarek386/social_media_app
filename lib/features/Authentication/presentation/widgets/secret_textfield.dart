@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
-import 'package:flutter/material.dart';
 
 class SecretTextField extends StatefulWidget {
   const SecretTextField({
@@ -12,11 +13,13 @@ class SecretTextField extends StatefulWidget {
     required this.hint,
     required this.label,
     required this.type,
+    required this.theme,
     this.validator,
   });
   final TextEditingController controller;
   final GlobalKey<FormState> formKey;
   final String hint;
+  final ThemeClass theme;
   final String label;
   final TextInputType type;
   final String? Function(String?)? validator;
@@ -36,7 +39,7 @@ class _SecretTextFieldState extends State<SecretTextField> {
             Text(
               widget.label,
               style: TextStyle(
-                color: kPrimaryColor,
+                color: widget.theme.kPrimaryColor,
                 fontSize: ScreenUtil.defaultSize.width / 20,
                 fontFamily: kBodyfont,
               ),
@@ -48,7 +51,7 @@ class _SecretTextFieldState extends State<SecretTextField> {
         ),
         TextFormField(
           obscureText: isObscure,
-          cursorColor: kPrimaryColor,
+          cursorColor: widget.theme.kPrimaryColor,
           style: const TextStyle(
             color: Colors.white,
           ),
@@ -57,14 +60,14 @@ class _SecretTextFieldState extends State<SecretTextField> {
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
-                color: kPrimaryColor,
+                color: widget.theme.kPrimaryColor,
                 width: ScreenUtil.defaultSize.width / 250,
               ),
               borderRadius: BorderRadius.circular(
                 ScreenUtil.defaultSize.width / 40,
               ),
             ),
-            fillColor: kThirdColor,
+            fillColor: widget.theme.kThirdColor,
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
@@ -73,14 +76,14 @@ class _SecretTextFieldState extends State<SecretTextField> {
             ),
             hintText: widget.hint,
             hintStyle: TextStyle(
-              color: kBGColor,
+              color: widget.theme.kBGColor,
               fontSize: ScreenUtil.defaultSize.width / 25,
               fontFamily: kBodyfont,
             ),
             suffixIcon: IconButton(
               icon: Icon(
                 isObscure ? Icons.visibility_off : Icons.visibility,
-                color: kPrimaryColor,
+                color: widget.theme.kPrimaryColor,
               ),
               onPressed: () {
                 setState(() {

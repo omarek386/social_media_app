@@ -8,6 +8,7 @@ import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:stylish_dialog/stylish_dialog.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/auth_cubit.dart';
@@ -17,7 +18,9 @@ import '../widgets/signin_with_google_button.dart';
 import '../widgets/signup_from_signin.dart';
 
 class SigninView extends StatefulWidget {
-  const SigninView({super.key});
+  const SigninView({super.key, required this.theme});
+
+  final ThemeClass theme;
   @override
   State<SigninView> createState() => _SigninViewState();
 }
@@ -71,11 +74,11 @@ class _SigninViewState extends State<SigninView> {
       builder: (context, state) {
         return ModalProgressHUD(
           inAsyncCall: state is AuthSignInLoading,
-          progressIndicator: const CircularProgressIndicator(
-            color: kPrimaryColor,
+          progressIndicator: CircularProgressIndicator(
+            color: widget.theme.kPrimaryColor,
           ),
           child: Scaffold(
-            backgroundColor: kBGColor,
+            backgroundColor: widget.theme.kBGColor,
             body: Padding(
               padding: EdgeInsets.only(
                 left: ScreenUtil.defaultSize.width / 30,
@@ -103,7 +106,7 @@ class _SigninViewState extends State<SigninView> {
                           Text(
                             "Sign In",
                             style: TextStyle(
-                              color: kPrimaryColor,
+                              color: widget.theme.kPrimaryColor,
                               fontSize: ScreenUtil.defaultSize.width / 10,
                               fontWeight: FontWeight.bold,
                               fontFamily: kHeaderfont,
@@ -116,6 +119,7 @@ class _SigninViewState extends State<SigninView> {
                       ),
                       //* Email Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().emailIN,
                         formKey: context.read<AuthCubit>().emailKeyIN,
                         label: "Email",
@@ -128,6 +132,7 @@ class _SigninViewState extends State<SigninView> {
                       ),
                       //* Password Textfield
                       SecretTextField(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().passwordIN,
                         formKey: context.read<AuthCubit>().passwordKeyIN,
                         label: "Password",
@@ -150,15 +155,20 @@ class _SigninViewState extends State<SigninView> {
                             log("Form is invalid"); // Debugging print
                           }
                         },
+                        theme: widget.theme,
                       ),
                       SizedBox(
                         height: ScreenUtil.defaultSize.height / 20,
                       ),
-                      const SigninWithGoogleButton(),
+                      SigninWithGoogleButton(
+                        theme: widget.theme,
+                      ),
                       SizedBox(
                         height: ScreenUtil.defaultSize.height / 20,
                       ),
-                      const SignupFromSignin(),
+                      SignupFromSignin(
+                        theme: widget.theme,
+                      ),
                       SizedBox(
                         height: ScreenUtil.defaultSize.height / 20,
                       ),

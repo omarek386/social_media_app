@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
 
 class NormalTextfield extends StatelessWidget {
@@ -11,6 +12,7 @@ class NormalTextfield extends StatelessWidget {
     required this.hint,
     required this.label,
     required this.type,
+    required this.theme,
     this.validator,
   });
   final TextEditingController controller;
@@ -19,6 +21,8 @@ class NormalTextfield extends StatelessWidget {
   final String label;
   final TextInputType type;
   final String? Function(String?)? validator;
+  final ThemeClass theme;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -28,7 +32,7 @@ class NormalTextfield extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: kPrimaryColor,
+                color: theme.kPrimaryColor,
                 fontSize: ScreenUtil.defaultSize.width / 20,
                 fontFamily: kBodyfont,
               ),
@@ -39,7 +43,7 @@ class NormalTextfield extends StatelessWidget {
           height: ScreenUtil.defaultSize.height / 60,
         ),
         TextFormField(
-          cursorColor: kPrimaryColor,
+          cursorColor: theme.kPrimaryColor,
           style: const TextStyle(
             color: Colors.white,
           ),
@@ -48,15 +52,15 @@ class NormalTextfield extends StatelessWidget {
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
-                color: kPrimaryColor,
+                color: theme.kPrimaryColor,
                 width: ScreenUtil.defaultSize.width / 250,
               ),
               borderRadius: BorderRadius.circular(
                 ScreenUtil.defaultSize.width / 40,
               ),
             ),
-            focusColor: kPrimaryColor,
-            fillColor: kThirdColor,
+            focusColor: theme.kPrimaryColor,
+            fillColor: theme.kThirdColor,
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
@@ -65,7 +69,7 @@ class NormalTextfield extends StatelessWidget {
             ),
             hintText: hint,
             hintStyle: TextStyle(
-              color: kBGColor,
+              color: theme.kBGColor,
               fontSize: ScreenUtil.defaultSize.width / 25,
               fontFamily: kBodyfont,
             ),

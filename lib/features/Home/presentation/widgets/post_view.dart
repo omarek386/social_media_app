@@ -1,9 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 
 import '../../data/post_model.dart';
 import 'like_and_comment_w_idget.dart';
-import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 class PostView extends StatelessWidget {
   const PostView({super.key, required this.postModel});

@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/utils/utils.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../cubit/auth_cubit.dart';
 
 class SignupImage extends StatelessWidget {
   const SignupImage({
     super.key,
+    required this.theme,
   });
+
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -27,10 +30,10 @@ class SignupImage extends StatelessWidget {
           right: 0,
           child: IconButton(
             style: IconButton.styleFrom(
-                shape: const CircleBorder(), backgroundColor: kBGColor),
+                shape: const CircleBorder(), backgroundColor: theme.kBGColor),
             icon: Icon(
               Icons.camera_alt,
-              color: kPrimaryColor,
+              color: theme.kPrimaryColor,
               size: ScreenUtil.defaultSize.width / 15,
             ),
             onPressed: () {

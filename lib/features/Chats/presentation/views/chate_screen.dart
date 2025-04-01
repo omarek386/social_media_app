@@ -3,18 +3,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/chat_cubit.dart';
 
 class ChatScreen extends StatelessWidget {
-  const ChatScreen({super.key});
+  const ChatScreen({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: theme.kBGColor,
       appBar: AppBar(
-        backgroundColor: kBGColor,
+        backgroundColor: theme.kBGColor,
         automaticallyImplyLeading: false,
         title: Text(
           'Chats',
@@ -30,7 +32,7 @@ class ChatScreen extends StatelessWidget {
         onPressed: () {
           Navigator.pushNamed(context, Routes.usersView);
         },
-        backgroundColor: kPrimaryColor,
+        backgroundColor: theme.kPrimaryColor,
         child: const Icon(
           Icons.message,
           color: Colors.black,

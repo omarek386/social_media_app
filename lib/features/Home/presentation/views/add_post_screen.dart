@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/post_cubit.dart';
@@ -11,7 +12,8 @@ import '../widgets/add_post_field.dart';
 import '../widgets/show_post_image.dart';
 
 class AddPostScreen extends StatefulWidget {
-  const AddPostScreen({super.key});
+  const AddPostScreen({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   AddPostScreenState createState() => AddPostScreenState();
@@ -21,9 +23,9 @@ class AddPostScreenState extends State<AddPostScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: widget.theme.kBGColor,
       appBar: AppBar(
-        backgroundColor: kBGColor,
+        backgroundColor: widget.theme.kBGColor,
         title: Text(
           'Create New Post',
           style: TextStyle(
@@ -73,6 +75,7 @@ class AddPostScreenState extends State<AddPostScreen> {
                     const AddImageButtonToPost(),
                     const SizedBox(height: 20),
                     CustomButton(
+                        theme: widget.theme,
                         text: 'Share',
                         onTap: () {
                           context.read<PostCubit>().addPost();

@@ -3,18 +3,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/chat_cubit.dart';
 
 class UsersView extends StatelessWidget {
-  const UsersView({super.key});
+  const UsersView({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: kBGColor,
+        backgroundColor: theme.kBGColor,
         appBar: AppBar(
-          backgroundColor: kBGColor,
+          backgroundColor: theme.kBGColor,
           iconTheme: const IconThemeData(color: Colors.white),
           title: Text('Users',
               style: TextStyle(

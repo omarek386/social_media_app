@@ -1,17 +1,20 @@
-import '../../../../core/utils/utils.dart';
-import '../../data/post_model.dart';
-import '../cubit/post_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/themes/theme_class.dart';
+import '../../data/post_model.dart';
+import '../cubit/post_cubit.dart';
 
 class AddCommentSectionWidget extends StatelessWidget {
   const AddCommentSectionWidget({
     super.key,
     required this.postModel,
+    required this.theme,
   });
 
   final PostModel postModel;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class AddCommentSectionWidget extends StatelessWidget {
             color: Colors.white,
             fontSize: ScreenUtil.defaultSize.width / 25,
           ),
-          cursorColor: kPrimaryColor,
+          cursorColor: theme.kPrimaryColor,
           decoration: InputDecoration(
             hintText: 'Add a comment',
             hintStyle: TextStyle(
@@ -47,9 +50,9 @@ class AddCommentSectionWidget extends StatelessWidget {
             contentPadding: EdgeInsets.symmetric(
                 vertical: ScreenUtil.defaultSize.height / 80),
             suffixIcon: IconButton(
-              icon: const Icon(
+              icon: Icon(
                 Icons.send,
-                color: kPrimaryColor,
+                color: theme.kPrimaryColor,
               ),
               onPressed: () {
                 context.read<PostCubit>().addComment(

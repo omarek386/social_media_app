@@ -1,16 +1,18 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/cach_keys.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/services/database/cache_helper.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
-import 'package:flutter/material.dart';
 
 class AddPostButton extends StatelessWidget {
   const AddPostButton({
     super.key,
+    required this.theme,
   });
-
+  final ThemeClass theme;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -35,7 +37,7 @@ class AddPostButton extends StatelessWidget {
                 height: ScreenUtil.defaultSize.height / 15,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: kSecondaryColor,
+                  color: theme.kSecondaryColor,
                   borderRadius: BorderRadius.only(
                     bottomLeft:
                         Radius.circular(ScreenUtil.defaultSize.width / 20),

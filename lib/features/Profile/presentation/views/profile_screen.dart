@@ -3,13 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/profile_cubit.dart';
 import '../widgets/data_box.dart';
 import '../widgets/profile_image.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -25,11 +27,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: widget.theme.kBGColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         centerTitle: true,
-        backgroundColor: kBGColor,
+        backgroundColor: widget.theme.kBGColor,
         title: Text(
           'profile',
           style: TextStyle(
@@ -71,10 +73,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   ProfileImage(imageUrl: state.profileModel.imageUrl),
-                  DataBox(text: state.profileModel.name),
-                  DataBox(text: state.profileModel.email),
-                  DataBox(text: state.profileModel.phone),
-                  DataBox(text: state.profileModel.address),
+                  DataBox(
+                    text: state.profileModel.name,
+                    theme: widget.theme,
+                  ),
+                  DataBox(
+                    text: state.profileModel.email,
+                    theme: widget.theme,
+                  ),
+                  DataBox(
+                    text: state.profileModel.phone,
+                    theme: widget.theme,
+                  ),
+                  DataBox(
+                    text: state.profileModel.address,
+                    theme: widget.theme,
+                  ),
                 ],
               );
             } else {

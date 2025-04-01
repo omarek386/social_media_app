@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
 
 class ReciveMessageWidget extends StatelessWidget {
   const ReciveMessageWidget(
-      {super.key, required this.message, required this.time});
+      {super.key,
+      required this.message,
+      required this.time,
+      required this.theme});
   final String message;
   final String time;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +26,7 @@ class ReciveMessageWidget extends StatelessWidget {
         margin: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
         padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
         decoration: BoxDecoration(
-          color: kSecondaryColor,
+          color: theme.kSecondaryColor,
           borderRadius: BorderRadius.only(
             bottomLeft: Radius.circular(20.r),
             topRight: Radius.circular(20.r),

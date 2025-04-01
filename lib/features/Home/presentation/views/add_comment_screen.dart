@@ -1,18 +1,21 @@
-import '../cubit/post_cubit.dart';
-import '../widgets/add_comment_section_widget.dart';
-import '../widgets/comments_stream.dart';
-import '../widgets/view_post.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
 import '../../data/post_model.dart';
+import '../cubit/post_cubit.dart';
+import '../widgets/add_comment_section_widget.dart';
+import '../widgets/comments_stream.dart';
+import '../widgets/view_post.dart';
 
 class AddCommentScreen extends StatelessWidget {
-  const AddCommentScreen({super.key, required this.postModel});
+  const AddCommentScreen(
+      {super.key, required this.postModel, required this.theme});
   final PostModel postModel;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -27,9 +30,9 @@ class AddCommentScreen extends StatelessWidget {
           );
         } else if (state is PostCommentAdded) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Comment added successfully'),
-              backgroundColor: kPrimaryColor,
+            SnackBar(
+              content: const Text('Comment added successfully'),
+              backgroundColor: theme.kPrimaryColor,
             ),
           );
         }
@@ -37,11 +40,11 @@ class AddCommentScreen extends StatelessWidget {
       child: ModalProgressHUD(
         inAsyncCall: context.watch<PostCubit>().state is PostCommentLoading,
         child: Scaffold(
-          backgroundColor: kBGColor,
+          backgroundColor: theme.kBGColor,
           appBar: AppBar(
             iconTheme: const IconThemeData(color: Colors.white),
             centerTitle: true,
-            backgroundColor: kBGColor,
+            backgroundColor: theme.kBGColor,
             title: Text(
               'Add a comment',
               style: TextStyle(
@@ -61,7 +64,10 @@ class AddCommentScreen extends StatelessWidget {
               child: Column(
                 children: [
                   ViewPost(postModel: postModel),
-                  AddCommentSectionWidget(postModel: postModel),
+                  AddCommentSectionWidget(
+                    postModel: postModel,
+                    theme: theme,
+                  ),
                   CommentsStream(postModel: postModel),
                 ],
               ),

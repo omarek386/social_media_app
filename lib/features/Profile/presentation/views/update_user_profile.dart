@@ -5,6 +5,7 @@ import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:stylish_dialog/stylish_dialog.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../Authentication/presentation/widgets/normal_textfield.dart';
@@ -14,7 +15,8 @@ import '../cubit/profile_cubit.dart';
 import '../widgets/update_image.dart';
 
 class UpdateUserProfile extends StatefulWidget {
-  const UpdateUserProfile({super.key});
+  const UpdateUserProfile({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   State<UpdateUserProfile> createState() => _UpdateUserProfileState();
@@ -47,11 +49,11 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
         return ModalProgressHUD(
           inAsyncCall: state is ProfileUpdateLoading,
           //  || state is AuthPickImageLoading,
-          progressIndicator: const CircularProgressIndicator(
-            color: kPrimaryColor,
+          progressIndicator: CircularProgressIndicator(
+            color: widget.theme.kPrimaryColor,
           ),
           child: Scaffold(
-            backgroundColor: kBGColor,
+            backgroundColor: widget.theme.kBGColor,
             body: Padding(
               padding: EdgeInsets.only(
                 left: ScreenUtil.defaultSize.width / 30,
@@ -63,7 +65,9 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                   child: Column(
                     children: [
                       // ignore: prefer_const_constructors
-                      UpdateImage(),
+                      UpdateImage(
+                        theme: widget.theme,
+                      ),
                       SizedBox(
                         height: ScreenUtil.defaultSize.height / 15,
                       ),
@@ -78,7 +82,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                           Text(
                             "Update Profile",
                             style: TextStyle(
-                              color: kPrimaryColor,
+                              color: widget.theme.kPrimaryColor,
                               fontSize: ScreenUtil.defaultSize.width / 10,
                               fontWeight: FontWeight.bold,
                               fontFamily: kHeaderfont,
@@ -91,6 +95,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       ),
                       //* Name Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<ProfileCubit>().nameUP,
                         type: TextInputType.name,
                         label: "Name",
@@ -103,6 +108,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       ),
                       //* Phone Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<ProfileCubit>().phoneUP,
                         type: TextInputType.phone,
                         label: "Phone Number",
@@ -116,6 +122,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       ),
                       //* Email Textfield
                       SecretTextField(
+                        theme: widget.theme,
                         controller: context.read<ProfileCubit>().oldPasswordUP,
                         type: TextInputType.emailAddress,
                         label: "old password",
@@ -129,6 +136,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       ),
                       //* Password Textfield
                       SecretTextField(
+                        theme: widget.theme,
                         controller: context.read<ProfileCubit>().passwordUP,
                         formKey: context.read<ProfileCubit>().passwordKey,
                         hint: "Enter your password",
@@ -145,6 +153,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           RadioTypeWidget(
+                            theme: widget.theme,
                             title: "Student",
                             userType: context.read<ProfileCubit>().userType,
                             onChange: (value) {
@@ -154,6 +163,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                             },
                           ),
                           RadioTypeWidget(
+                            theme: widget.theme,
                             title: "Instructor",
                             userType: context.read<ProfileCubit>().userType,
                             onChange: (value) {
@@ -163,6 +173,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                             },
                           ),
                           RadioTypeWidget(
+                            theme: widget.theme,
                             title: "Graduated",
                             userType: context.read<ProfileCubit>().userType,
                             onChange: (value) {
@@ -178,6 +189,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       ),
                       //* Sign Up Button
                       CustomButton(
+                        theme: widget.theme,
                         text: "Sign Up",
                         onTap: () {
                           // First validate form fields

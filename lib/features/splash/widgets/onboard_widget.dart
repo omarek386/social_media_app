@@ -1,7 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/themes/theme_class.dart';
 import '../../../core/utils/utils.dart';
-import 'package:flutter/material.dart';
 
 class OnboardWidget extends StatelessWidget {
   const OnboardWidget({
@@ -9,10 +10,12 @@ class OnboardWidget extends StatelessWidget {
     required this.title,
     required this.image,
     required this.subtitle,
+    required this.theme,
   });
   final String title;
   final String image;
   final String subtitle;
+  final ThemeClass theme;
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -28,12 +31,12 @@ class OnboardWidget extends StatelessWidget {
           alignment: Alignment.bottomCenter,
           width: ScreenUtil.defaultSize.width,
           height: ScreenUtil.defaultSize.height / 2,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.bottomCenter,
               end: Alignment.topCenter,
               colors: [
-                kBGColor,
+                theme.kBGColor,
                 Colors.transparent,
               ],
             ),

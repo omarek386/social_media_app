@@ -1,17 +1,19 @@
 import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
-import '../../../Chats/presentation/cubit/chat_cubit.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../cubit/post_cubit.dart';
-import '../../../../core/utils/utils.dart';
-import '../../../Chats/presentation/views/chate_screen.dart';
-import 'home_screen.dart';
-import '../../../Profile/presentation/cubit/profile_cubit.dart';
-import '../../../Profile/presentation/views/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/themes/theme_class.dart';
+import '../../../Chats/presentation/cubit/chat_cubit.dart';
+import '../../../Chats/presentation/views/chate_screen.dart';
+import '../../../Profile/presentation/cubit/profile_cubit.dart';
+import '../../../Profile/presentation/views/profile_screen.dart';
+import '../cubit/post_cubit.dart';
+import 'home_screen.dart';
 
 class Home extends StatefulWidget {
-  const Home({super.key});
+  const Home({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   State<Home> createState() => _HomeState();
@@ -21,25 +23,36 @@ class _HomeState extends State<Home> {
   NotchBottomBarController notchBottomBarController =
       NotchBottomBarController();
 
-  List pages = [
-    BlocProvider(
-      create: (context) => PostCubit(),
-      child: const HomeScreen(),
-    ),
-    BlocProvider(
-      create: (context) => ChatCubit(),
-      child: const ChatScreen(),
-    ),
-    BlocProvider(
-      create: (context) => ProfileCubit(),
-      child: const ProfileScreen(),
-    ),
-  ];
+  late List pages;
+  @override
+  void initState() {
+    super.initState();
+    pages = [
+      BlocProvider(
+        create: (context) => PostCubit(),
+        child: HomeScreen(
+          theme: widget.theme,
+        ),
+      ),
+      BlocProvider(
+        create: (context) => ChatCubit(),
+        child: ChatScreen(
+          theme: widget.theme,
+        ),
+      ),
+      BlocProvider(
+        create: (context) => ProfileCubit(),
+        child: ProfileScreen(
+          theme: widget.theme,
+        ),
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
     var animatedNotchBottomBar = AnimatedNotchBottomBar(
-      color: kPrimaryColor,
+      color: widget.theme.kPrimaryColor,
       notchBottomBarController: notchBottomBarController,
       bottomBarItems: [
         const BottomBarItem(
@@ -84,7 +97,7 @@ class _HomeState extends State<Home> {
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: kBGColor,
+        backgroundColor: widget.theme.kBGColor,
         bottomNavigationBar: animatedNotchBottomBar,
         body: pages[notchBottomBarController.index],
       ),

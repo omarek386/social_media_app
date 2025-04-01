@@ -1,24 +1,26 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/utils.dart';
 import '../cubit/post_cubit.dart';
 import '../widgets/add_post_button.dart';
 import '../widgets/home_screen_drawer.dart';
 import '../widgets/post_view.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/utils/utils.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: theme.kBGColor,
       appBar: AppBar(
         iconTheme: const IconThemeData(color: Colors.white),
         centerTitle: true,
-        backgroundColor: kBGColor,
+        backgroundColor: theme.kBGColor,
         title: Text(
           'Home screen',
           style: TextStyle(
@@ -28,7 +30,9 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-      drawer: const HomeScreenDrawer(),
+      drawer: HomeScreenDrawer(
+        theme: theme,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -38,7 +42,9 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const AddPostButton(),
+              AddPostButton(
+                theme: theme,
+              ),
               SizedBox(
                 height: ScreenUtil.defaultSize.height / 20,
               ),

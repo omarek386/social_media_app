@@ -1,3 +1,4 @@
+import '../../../../core/themes/theme_class.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -7,8 +8,10 @@ class DataBox extends StatelessWidget {
   const DataBox({
     super.key,
     required this.text,
+    required this.theme,
   });
   final String text;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +20,7 @@ class DataBox extends StatelessWidget {
         width: ScreenUtil.defaultSize.width,
         height: ScreenUtil.defaultSize.height / 12,
         decoration: BoxDecoration(
-          color: kThirdColor,
+          color: theme.kThirdColor,
           borderRadius:
               BorderRadius.circular(ScreenUtil.defaultSize.width / 20),
         ),

@@ -1,6 +1,11 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+import 'package:stylish_dialog/stylish_dialog.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/auth_cubit.dart';
@@ -9,13 +14,11 @@ import '../widgets/radio_type.dart';
 import '../widgets/secret_textfield.dart';
 import '../widgets/signin_from_signup.dart';
 import '../widgets/signup_image.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:stylish_dialog/stylish_dialog.dart';
 
 class SignupView extends StatefulWidget {
-  const SignupView({super.key});
+  const SignupView({super.key, required this.theme});
+  final ThemeClass theme;
+
   @override
   State<SignupView> createState() => _SignupViewState();
 }
@@ -48,11 +51,11 @@ class _SignupViewState extends State<SignupView> {
         return ModalProgressHUD(
           inAsyncCall:
               state is AuthSignUpLoading || state is AuthPickImageLoading,
-          progressIndicator: const CircularProgressIndicator(
-            color: kPrimaryColor,
+          progressIndicator: CircularProgressIndicator(
+            color: widget.theme.kPrimaryColor,
           ),
           child: Scaffold(
-            backgroundColor: kBGColor,
+            backgroundColor: widget.theme.kBGColor,
             body: Padding(
               padding: EdgeInsets.only(
                 left: ScreenUtil.defaultSize.width / 30,
@@ -67,7 +70,9 @@ class _SignupViewState extends State<SignupView> {
                         height: ScreenUtil.defaultSize.height / 15,
                       ),
                       // ignore: prefer_const_constructors
-                      SignupImage(),
+                      SignupImage(
+                        theme: widget.theme,
+                      ),
                       SizedBox(
                         height: ScreenUtil.defaultSize.height / 30,
                       ),
@@ -77,7 +82,7 @@ class _SignupViewState extends State<SignupView> {
                           Text(
                             "Sign UP",
                             style: TextStyle(
-                              color: kPrimaryColor,
+                              color: widget.theme.kPrimaryColor,
                               fontSize: ScreenUtil.defaultSize.width / 10,
                               fontWeight: FontWeight.bold,
                               fontFamily: kHeaderfont,
@@ -90,6 +95,7 @@ class _SignupViewState extends State<SignupView> {
                       ),
                       //* Name Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().nameUP,
                         type: TextInputType.name,
                         label: "Name",
@@ -102,6 +108,7 @@ class _SignupViewState extends State<SignupView> {
                       ),
                       //* Phone Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().phoneUP,
                         type: TextInputType.phone,
                         label: "Phone Number",
@@ -115,6 +122,7 @@ class _SignupViewState extends State<SignupView> {
                       ),
                       //* Email Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().emailUP,
                         type: TextInputType.emailAddress,
                         label: "Email",
@@ -127,6 +135,7 @@ class _SignupViewState extends State<SignupView> {
                       ),
                       //* Password Textfield
                       SecretTextField(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().passwordUP,
                         formKey: context.read<AuthCubit>().passwordKey,
                         hint: "Enter your password",
@@ -142,6 +151,7 @@ class _SignupViewState extends State<SignupView> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           RadioTypeWidget(
+                            theme: widget.theme,
                             title: "Student",
                             userType: context.read<AuthCubit>().userType,
                             onChange: (value) {
@@ -151,6 +161,7 @@ class _SignupViewState extends State<SignupView> {
                             },
                           ),
                           RadioTypeWidget(
+                            theme: widget.theme,
                             title: "Instructor",
                             userType: context.read<AuthCubit>().userType,
                             onChange: (value) {
@@ -160,6 +171,7 @@ class _SignupViewState extends State<SignupView> {
                             },
                           ),
                           RadioTypeWidget(
+                            theme: widget.theme,
                             title: "Graduated",
                             userType: context.read<AuthCubit>().userType,
                             onChange: (value) {
@@ -175,6 +187,7 @@ class _SignupViewState extends State<SignupView> {
                       ),
                       //* Sign Up Button
                       CustomButton(
+                        theme: widget.theme,
                         text: "Sign Up",
                         onTap: () {
                           // First validate form fields
@@ -207,7 +220,9 @@ class _SignupViewState extends State<SignupView> {
                       SizedBox(
                         height: ScreenUtil.defaultSize.height / 20,
                       ),
-                      const SigninFromSignup(),
+                      SigninFromSignup(
+                        theme: widget.theme,
+                      ),
                       SizedBox(
                         height: ScreenUtil.defaultSize.height / 20,
                       ),
