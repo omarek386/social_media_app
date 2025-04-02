@@ -42,13 +42,11 @@ class AddCommentScreen extends StatelessWidget {
         child: Scaffold(
           backgroundColor: theme.kBGColor,
           appBar: AppBar(
-            iconTheme: const IconThemeData(color: Colors.white),
             centerTitle: true,
             backgroundColor: theme.kBGColor,
             title: Text(
               'Add a comment',
               style: TextStyle(
-                color: Colors.white,
                 fontSize: ScreenUtil.defaultSize.width / 15,
                 fontFamily: kHeaderfont,
               ),
@@ -63,12 +61,18 @@ class AddCommentScreen extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               child: Column(
                 children: [
-                  ViewPost(postModel: postModel),
+                  ViewPost(
+                    postModel: postModel,
+                    theme: theme,
+                  ),
                   AddCommentSectionWidget(
                     postModel: postModel,
                     theme: theme,
                   ),
-                  CommentsStream(postModel: postModel),
+                  CommentsStream(
+                    postModel: postModel,
+                    theme: theme,
+                  ),
                 ],
               ),
             ),

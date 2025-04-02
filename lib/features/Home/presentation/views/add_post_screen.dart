@@ -29,13 +29,11 @@ class AddPostScreenState extends State<AddPostScreen> {
         title: Text(
           'Create New Post',
           style: TextStyle(
-            color: Colors.white,
             fontFamily: kHeaderfont,
             fontSize: ScreenUtil.defaultSize.width / 15,
           ),
         ),
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: BlocConsumer<PostCubit, PostState>(
         listener: (context, state) {

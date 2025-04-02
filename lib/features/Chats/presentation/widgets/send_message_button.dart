@@ -28,9 +28,6 @@ class SendMessageButton extends StatelessWidget {
             child: TextFormField(
               controller: context.read<ChatCubit>().messageController,
               cursorColor: theme.kPrimaryColor,
-              style: const TextStyle(
-                color: Colors.white,
-              ),
               decoration: InputDecoration(
                 focusedBorder: OutlineInputBorder(
                   borderSide: BorderSide(
@@ -46,7 +43,6 @@ class SendMessageButton extends StatelessWidget {
                 ),
                 hintText: 'Type a message',
                 hintStyle: TextStyle(
-                  color: Colors.white,
                   fontSize: 15.sp,
                   fontFamily: kBodyfont,
                 ),

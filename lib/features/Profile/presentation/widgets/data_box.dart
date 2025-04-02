@@ -27,7 +27,6 @@ class DataBox extends StatelessWidget {
         child: Text(
           text,
           style: TextStyle(
-            color: Colors.white,
             fontFamily: kBodyfont,
             fontSize: ScreenUtil.defaultSize.width / 20,
           ),

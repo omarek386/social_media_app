@@ -1,3 +1,4 @@
+import 'package:easy_learn/core/themes/theme_class.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,8 +10,10 @@ import '../cubit/post_cubit.dart';
 class CommentsStream extends StatelessWidget {
   const CommentsStream({
     super.key,
+    required this.theme,
     required this.postModel,
   });
+  final ThemeClass theme;
 
   final PostModel postModel;
 
@@ -26,7 +29,6 @@ class CommentsStream extends StatelessWidget {
             child: Text(
               'write the first comment xD ',
               style: TextStyle(
-                color: Colors.white,
                 fontSize: ScreenUtil.defaultSize.width / 25,
                 fontWeight: FontWeight.bold,
               ),
@@ -64,9 +66,9 @@ class CommentsStream extends StatelessWidget {
                           TextSpan(
                             text: '${snapshot.data![index].commentBy} ',
                             style: TextStyle(
-                              color: Colors.white,
                               fontSize: ScreenUtil.defaultSize.width / 20,
                               fontWeight: FontWeight.normal,
+                              color: theme.inputTextColor,
                             ),
                           ),
                           WidgetSpan(
@@ -76,7 +78,7 @@ class CommentsStream extends StatelessWidget {
                           TextSpan(
                             text: snapshot.data![index].commentByRole,
                             style: TextStyle(
-                              color: Colors.grey.shade300,
+                              color: theme.hintText,
                               fontSize: ScreenUtil.defaultSize.width / 35,
                             ),
                           ),
@@ -86,7 +88,7 @@ class CommentsStream extends StatelessWidget {
                     Text(
                       'added on ${DateFormat('MMM d, yyyy').format(snapshot.data![index].createdAt)}',
                       style: TextStyle(
-                        color: Colors.grey.shade300,
+                        color: theme.hintText,
                         fontSize: ScreenUtil.defaultSize.width / 25,
                       ),
                     ),
@@ -98,7 +100,6 @@ class CommentsStream extends StatelessWidget {
                       child: Text(
                         snapshot.data![index].commentText,
                         style: TextStyle(
-                          color: Colors.white,
                           fontSize: ScreenUtil.defaultSize.width / 25,
                         ),
                       ),

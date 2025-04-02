@@ -24,7 +24,6 @@ class AddCommentSectionWidget extends StatelessWidget {
         Text(
           'Comments :',
           style: TextStyle(
-            color: Colors.white,
             fontSize: ScreenUtil.defaultSize.width / 20,
             fontWeight: FontWeight.bold,
           ),
@@ -36,14 +35,13 @@ class AddCommentSectionWidget extends StatelessWidget {
           controller: context.read<PostCubit>().commentController,
           maxLines: 2,
           style: TextStyle(
-            color: Colors.white,
             fontSize: ScreenUtil.defaultSize.width / 25,
           ),
           cursorColor: theme.kPrimaryColor,
           decoration: InputDecoration(
             hintText: 'Add a comment',
             hintStyle: TextStyle(
-              color: Colors.grey.shade300,
+              color: theme.hintText,
               fontSize: ScreenUtil.defaultSize.width / 25,
             ),
             border: InputBorder.none,

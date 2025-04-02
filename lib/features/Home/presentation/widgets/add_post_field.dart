@@ -13,7 +13,6 @@ class AddPostField extends StatelessWidget {
     return TextFormField(
       controller: context.read<PostCubit>().contentController,
       maxLines: 10,
-      style: const TextStyle(color: Colors.white),
       decoration: const InputDecoration(
         hintText: 'What\'s on your mind?',
         hintStyle: TextStyle(color: Colors.grey),

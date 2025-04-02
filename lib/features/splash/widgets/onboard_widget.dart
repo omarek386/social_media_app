@@ -57,7 +57,6 @@ class OnboardWidget extends StatelessWidget {
                 title,
                 style: TextStyle(
                   fontSize: ScreenUtil.defaultSize.width / 18,
-                  color: Colors.white,
                   fontFamily: kHeaderfont,
                 ),
               ),
@@ -71,7 +70,6 @@ class OnboardWidget extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: ScreenUtil.defaultSize.width / 25,
-                    color: Colors.white,
                     fontFamily: kBodyfont,
                   ),
                 ),

@@ -32,7 +32,7 @@ class NormalTextfield extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: theme.kPrimaryColor,
+                color: theme.inputTextColor,
                 fontSize: ScreenUtil.defaultSize.width / 20,
                 fontFamily: kBodyfont,
               ),
@@ -43,10 +43,12 @@ class NormalTextfield extends StatelessWidget {
           height: ScreenUtil.defaultSize.height / 60,
         ),
         TextFormField(
-          cursorColor: theme.kPrimaryColor,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: theme.inputTextColor,
+            fontSize: ScreenUtil.defaultSize.width / 25,
+            fontFamily: kBodyfont,
           ),
+          cursorColor: theme.kPrimaryColor,
           keyboardType: type,
           controller: controller,
           decoration: InputDecoration(
@@ -69,7 +71,7 @@ class NormalTextfield extends StatelessWidget {
             ),
             hintText: hint,
             hintStyle: TextStyle(
-              color: theme.kBGColor,
+              color: theme.inputTextColor,
               fontSize: ScreenUtil.defaultSize.width / 25,
               fontFamily: kBodyfont,
             ),

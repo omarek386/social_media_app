@@ -35,7 +35,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: Text(
           'profile',
           style: TextStyle(
-            color: Colors.white,
             fontSize: 25.sp,
             fontFamily: kHeaderfont,
           ),
@@ -48,7 +47,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
             icon: Icon(
               Icons.exit_to_app,
-              color: Colors.white,
               size: ScreenUtil.defaultSize.width / 15,
             ),
           ),

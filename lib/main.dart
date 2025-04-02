@@ -56,6 +56,9 @@ class _MyAppState extends State<MyApp> {
       splitScreenMode: true,
       builder: (_, child) {
         return MaterialApp(
+          theme: ThemeData(
+            brightness: Brightness.light,
+          ),
           debugShowCheckedModeBanner: false,
           initialRoute: Routes.splash,
           onGenerateRoute: widget.appRouter.onGenerateRoute,

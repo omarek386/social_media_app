@@ -21,7 +21,6 @@ class ChatScreen extends StatelessWidget {
         title: Text(
           'Chats',
           style: TextStyle(
-            color: Colors.white,
             fontSize: 25.sp,
             fontFamily: kHeaderfont,
           ),
@@ -53,7 +52,6 @@ class ChatScreen extends StatelessWidget {
                   title: Text(
                     snapshot.data![index].user.name,
                     style: TextStyle(
-                      color: Colors.white,
                       fontSize: 20.sp,
                       fontFamily: kBodyfont,
                     ),
@@ -61,7 +59,6 @@ class ChatScreen extends StatelessWidget {
                   subtitle: Text(
                     snapshot.data![index].lastMessage,
                     style: TextStyle(
-                      color: Colors.white,
                       fontSize: 15.sp,
                       fontFamily: kBodyfont,
                     ),

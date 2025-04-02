@@ -24,7 +24,6 @@ class UserChatScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: theme.kBGColor,
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
         backgroundColor: theme.kBGColor,
         centerTitle: true,
         title: Row(
@@ -42,7 +41,6 @@ class UserChatScreen extends StatelessWidget {
             Text(
               user.name,
               style: TextStyle(
-                color: Colors.white,
                 fontSize: 25.sp,
                 fontFamily: kHeaderfont,
               ),

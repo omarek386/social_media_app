@@ -40,7 +40,6 @@ class ReciveMessageWidget extends StatelessWidget {
             Text(
               message,
               style: TextStyle(
-                color: Colors.white,
                 fontSize: 15.sp,
                 fontFamily: kBodyfont,
               ),
@@ -49,7 +48,6 @@ class ReciveMessageWidget extends StatelessWidget {
               time,
               textAlign: TextAlign.right,
               style: TextStyle(
-                color: Colors.grey[400],
                 fontSize: 10.sp,
                 fontFamily: kBodyfont,
               ),

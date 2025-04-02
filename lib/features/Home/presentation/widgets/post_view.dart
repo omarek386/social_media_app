@@ -1,3 +1,4 @@
+import 'package:easy_learn/core/themes/theme_class.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -6,8 +7,9 @@ import '../../data/post_model.dart';
 import 'like_and_comment_w_idget.dart';
 
 class PostView extends StatelessWidget {
-  const PostView({super.key, required this.postModel});
+  const PostView({super.key, required this.postModel, required this.theme});
   final PostModel postModel;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +40,9 @@ class PostView extends StatelessWidget {
                       TextSpan(
                         text: '${postModel.userName} ',
                         style: TextStyle(
-                          color: Colors.white,
                           fontSize: ScreenUtil.defaultSize.width / 20,
                           fontWeight: FontWeight.bold,
+                          color: theme.inputTextColor,
                         ),
                       ),
                       WidgetSpan(
@@ -50,7 +52,7 @@ class PostView extends StatelessWidget {
                       TextSpan(
                         text: postModel.userRole,
                         style: TextStyle(
-                          color: Colors.grey.shade300,
+                          color: theme.hintText,
                           fontSize: ScreenUtil.defaultSize.width / 30,
                         ),
                       ),
@@ -60,7 +62,7 @@ class PostView extends StatelessWidget {
                 Text(
                   'Posted on ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
                   style: TextStyle(
-                    color: Colors.grey.shade300,
+                    color: theme.hintText,
                     fontSize: ScreenUtil.defaultSize.width / 25,
                   ),
                 ),
@@ -72,7 +74,6 @@ class PostView extends StatelessWidget {
                   child: Text(
                     postModel.content,
                     style: TextStyle(
-                      color: Colors.white,
                       fontSize: ScreenUtil.defaultSize.width / 25,
                     ),
                   ),

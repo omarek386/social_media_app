@@ -20,7 +20,6 @@ class SigninFromSignup extends StatelessWidget {
         Text(
           "Already have an account? ",
           style: TextStyle(
-            color: Colors.white,
             fontSize: 15.sp,
             fontFamily: kBodyfont,
           ),

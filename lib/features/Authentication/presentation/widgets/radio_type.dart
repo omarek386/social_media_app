@@ -30,7 +30,6 @@ class RadioTypeWidget extends StatelessWidget {
         Text(
           title,
           style: TextStyle(
-            color: Colors.white,
             fontSize: ScreenUtil.defaultSize.width / 30,
             fontFamily: kBodyfont,
           ),

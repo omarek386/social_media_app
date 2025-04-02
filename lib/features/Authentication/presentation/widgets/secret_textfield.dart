@@ -39,7 +39,7 @@ class _SecretTextFieldState extends State<SecretTextField> {
             Text(
               widget.label,
               style: TextStyle(
-                color: widget.theme.kPrimaryColor,
+                color: widget.theme.inputTextColor,
                 fontSize: ScreenUtil.defaultSize.width / 20,
                 fontFamily: kBodyfont,
               ),
@@ -50,11 +50,13 @@ class _SecretTextFieldState extends State<SecretTextField> {
           height: ScreenUtil.defaultSize.height / 60,
         ),
         TextFormField(
+          style: TextStyle(
+            color: widget.theme.inputTextColor,
+            fontSize: ScreenUtil.defaultSize.width / 25,
+            fontFamily: kBodyfont,
+          ),
           obscureText: isObscure,
           cursorColor: widget.theme.kPrimaryColor,
-          style: const TextStyle(
-            color: Colors.white,
-          ),
           keyboardType: widget.type,
           controller: widget.controller,
           decoration: InputDecoration(
@@ -76,7 +78,7 @@ class _SecretTextFieldState extends State<SecretTextField> {
             ),
             hintText: widget.hint,
             hintStyle: TextStyle(
-              color: widget.theme.kBGColor,
+              color: widget.theme.inputTextColor,
               fontSize: ScreenUtil.defaultSize.width / 25,
               fontFamily: kBodyfont,
             ),

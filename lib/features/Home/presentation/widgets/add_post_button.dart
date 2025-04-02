@@ -50,7 +50,6 @@ class AddPostButton extends StatelessWidget {
                 child: Text(
                   'What\'s on your mind?',
                   style: TextStyle(
-                    color: Colors.white,
                     fontSize: ScreenUtil.defaultSize.width / 20,
                     fontFamily: kBodyfont,
                   ),

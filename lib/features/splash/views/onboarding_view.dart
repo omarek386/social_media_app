@@ -61,7 +61,7 @@ class _OnboardingViewState extends State<OnboardingView> {
               activeIndex: index,
               count: 3,
               effect: WormEffect(
-                dotColor: Colors.grey,
+                dotColor: widget.theme.hintText,
                 activeDotColor: widget.theme.kPrimaryColor,
                 dotHeight: ScreenUtil.defaultSize.height / 50,
                 dotWidth: ScreenUtil.defaultSize.width / 15,

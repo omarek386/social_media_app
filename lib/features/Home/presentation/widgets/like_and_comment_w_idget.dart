@@ -54,7 +54,7 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
           },
           icon: Icon(
             isLiked ? Icons.favorite : Icons.favorite_border,
-            color: isLiked ? Colors.red : Colors.white,
+            color: isLiked ? Colors.red : null,
           ),
         ),
         SizedBox(
@@ -63,7 +63,6 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
         Text(
           likeCount.toString(),
           style: TextStyle(
-            color: Colors.white,
             fontSize: ScreenUtil.defaultSize.width / 25,
           ),
         ),
@@ -73,7 +72,6 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
         IconButton(
           icon: const Icon(
             Icons.comment,
-            color: Colors.white,
           ),
           onPressed: () {
             Navigator.pushNamed(
@@ -89,7 +87,6 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
         Text(
           widget.postModel.comments.toString(),
           style: TextStyle(
-            color: Colors.white,
             fontSize: ScreenUtil.defaultSize.width / 25,
           ),
         ),

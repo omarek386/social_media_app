@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/themes/theme_class.dart';
 import '../../data/post_model.dart';
 
 class ViewPost extends StatelessWidget {
   const ViewPost({
     super.key,
     required this.postModel,
+    required this.theme,
   });
 
   final PostModel postModel;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +42,6 @@ class ViewPost extends StatelessWidget {
                   TextSpan(
                     text: '${postModel.userName} ',
                     style: TextStyle(
-                      color: Colors.white,
                       fontSize: ScreenUtil.defaultSize.width / 20,
                       fontWeight: FontWeight.bold,
                     ),
@@ -50,7 +52,7 @@ class ViewPost extends StatelessWidget {
                   TextSpan(
                     text: postModel.userRole,
                     style: TextStyle(
-                      color: Colors.grey.shade300,
+                      color: theme.hintText,
                       fontSize: ScreenUtil.defaultSize.width / 30,
                     ),
                   ),
@@ -60,7 +62,7 @@ class ViewPost extends StatelessWidget {
             Text(
               'Posted on ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
               style: TextStyle(
-                color: Colors.grey.shade300,
+                color: theme.hintText,
                 fontSize: ScreenUtil.defaultSize.width / 25,
               ),
             ),
@@ -72,7 +74,6 @@ class ViewPost extends StatelessWidget {
               child: Text(
                 postModel.content,
                 style: TextStyle(
-                  color: Colors.white,
                   fontSize: ScreenUtil.defaultSize.width / 25,
                 ),
               ),

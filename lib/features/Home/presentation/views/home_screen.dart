@@ -18,13 +18,11 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: theme.kBGColor,
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
         centerTitle: true,
         backgroundColor: theme.kBGColor,
         title: Text(
           'Home screen',
           style: TextStyle(
-            color: Colors.white,
             fontSize: 25.sp,
             fontFamily: kHeaderfont,
           ),
@@ -60,7 +58,6 @@ class HomeScreen extends StatelessWidget {
                     return Center(
                       child: Text(
                         'Error: ${snapshot.error}',
-                        style: const TextStyle(color: Colors.white),
                       ),
                     );
                   } else {
@@ -70,6 +67,7 @@ class HomeScreen extends StatelessWidget {
                       itemCount: snapshot.data!.length,
                       itemBuilder: (context, index) {
                         return PostView(
+                          theme: theme,
                           postModel: snapshot.data![index],
                         );
                       },

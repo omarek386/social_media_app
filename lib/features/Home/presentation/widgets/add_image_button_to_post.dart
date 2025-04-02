@@ -17,13 +17,10 @@ class AddImageButtonToPost extends StatelessWidget {
       },
       child: Row(
         children: [
-          Icon(Icons.image,
-              color: Colors.white, size: ScreenUtil.defaultSize.width / 15),
+          Icon(Icons.image, size: ScreenUtil.defaultSize.width / 15),
           const SizedBox(width: 10),
           Text('Select Image',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: ScreenUtil.defaultSize.width / 23)),
+              style: TextStyle(fontSize: ScreenUtil.defaultSize.width / 23)),
         ],
       ),
     );

@@ -17,12 +17,8 @@ class UsersView extends StatelessWidget {
         backgroundColor: theme.kBGColor,
         appBar: AppBar(
           backgroundColor: theme.kBGColor,
-          iconTheme: const IconThemeData(color: Colors.white),
           title: Text('Users',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 25.sp,
-                  fontFamily: kHeaderfont)),
+              style: TextStyle(fontSize: 25.sp, fontFamily: kHeaderfont)),
           centerTitle: true,
         ),
         body: FutureBuilder(
@@ -46,7 +42,6 @@ class UsersView extends StatelessWidget {
                     title: Text(
                       snapshot.data![index].name,
                       style: TextStyle(
-                        color: Colors.white,
                         fontSize: 20.sp,
                         fontFamily: kBodyfont,
                       ),
@@ -54,7 +49,6 @@ class UsersView extends StatelessWidget {
                     subtitle: Text(
                       snapshot.data![index].email,
                       style: TextStyle(
-                        color: Colors.white,
                         fontSize: 15.sp,
                         fontFamily: kBodyfont,
                       ),

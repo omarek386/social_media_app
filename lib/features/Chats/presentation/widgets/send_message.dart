@@ -48,7 +48,7 @@ class SendMessageWidget extends StatelessWidget {
               time,
               textAlign: TextAlign.right,
               style: TextStyle(
-                color: Colors.grey[600],
+                color: theme.hintText,
                 fontSize: 10.sp,
                 fontFamily: kBodyfont,
               ),
