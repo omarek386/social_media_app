@@ -1,6 +1,6 @@
+import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../data/post_model.dart';
@@ -58,16 +58,16 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
           ),
         ),
         SizedBox(
-          width: ScreenUtil.defaultSize.width / 60,
+          width: context.screenWidth / 60,
         ),
         Text(
           likeCount.toString(),
           style: TextStyle(
-            fontSize: ScreenUtil.defaultSize.width / 25,
+            fontSize: context.screenWidth / 25,
           ),
         ),
         SizedBox(
-          width: ScreenUtil.defaultSize.width / 10,
+          width: context.screenWidth / 10,
         ),
         IconButton(
           icon: const Icon(
@@ -82,12 +82,12 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
           },
         ),
         SizedBox(
-          width: ScreenUtil.defaultSize.width / 60,
+          width: context.screenWidth / 60,
         ),
         Text(
           widget.postModel.comments.toString(),
           style: TextStyle(
-            fontSize: ScreenUtil.defaultSize.width / 25,
+            fontSize: context.screenWidth / 25,
           ),
         ),
       ],

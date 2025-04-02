@@ -1,3 +1,4 @@
+import 'media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,7 +18,7 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialButton(
       padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 20.w),
-      minWidth: ScreenUtil.defaultSize.width / 2,
+      minWidth: context.screenWidth / 2,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15.r),
       ),

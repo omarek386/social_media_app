@@ -1,6 +1,6 @@
+import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 import '../../../../core/themes/theme_class.dart';
@@ -30,7 +30,7 @@ class AddPostScreenState extends State<AddPostScreen> {
           'Create New Post',
           style: TextStyle(
             fontFamily: kHeaderfont,
-            fontSize: ScreenUtil.defaultSize.width / 15,
+            fontSize: context.screenWidth / 15,
           ),
         ),
         centerTitle: true,

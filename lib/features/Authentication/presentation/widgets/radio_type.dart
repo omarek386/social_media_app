@@ -1,5 +1,5 @@
+import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
@@ -30,7 +30,7 @@ class RadioTypeWidget extends StatelessWidget {
         Text(
           title,
           style: TextStyle(
-            fontSize: ScreenUtil.defaultSize.width / 30,
+            fontSize: context.screenWidth / 30,
             fontFamily: kBodyfont,
           ),
         ),

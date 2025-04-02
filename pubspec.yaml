@@ -53,6 +53,7 @@ dependencies:
   stylish_dialog: ^1.0.2
   intl: ^0.20.2
   flutter_screenutil: ^5.9.3
+  toggle_switch: ^2.3.0
 
 dev_dependencies:
   flutter_test:

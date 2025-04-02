@@ -1,6 +1,6 @@
+import '../../../../core/utils/media_query.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
@@ -40,19 +40,19 @@ class _SecretTextFieldState extends State<SecretTextField> {
               widget.label,
               style: TextStyle(
                 color: widget.theme.inputTextColor,
-                fontSize: ScreenUtil.defaultSize.width / 20,
+                fontSize: context.screenWidth / 20,
                 fontFamily: kBodyfont,
               ),
             ),
           ],
         ),
         SizedBox(
-          height: ScreenUtil.defaultSize.height / 60,
+          height: context.screenHeight / 60,
         ),
         TextFormField(
           style: TextStyle(
             color: widget.theme.inputTextColor,
-            fontSize: ScreenUtil.defaultSize.width / 25,
+            fontSize: context.screenWidth / 25,
             fontFamily: kBodyfont,
           ),
           obscureText: isObscure,
@@ -63,23 +63,23 @@ class _SecretTextFieldState extends State<SecretTextField> {
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color: widget.theme.kPrimaryColor,
-                width: ScreenUtil.defaultSize.width / 250,
+                width: context.screenWidth / 250,
               ),
               borderRadius: BorderRadius.circular(
-                ScreenUtil.defaultSize.width / 40,
+                context.screenWidth / 40,
               ),
             ),
             fillColor: widget.theme.kThirdColor,
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                ScreenUtil.defaultSize.width / 40,
+                context.screenWidth / 40,
               ),
             ),
             hintText: widget.hint,
             hintStyle: TextStyle(
               color: widget.theme.inputTextColor,
-              fontSize: ScreenUtil.defaultSize.width / 25,
+              fontSize: context.screenWidth / 25,
               fontFamily: kBodyfont,
             ),
             suffixIcon: IconButton(

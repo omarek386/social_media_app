@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/constants/apis.dart';
+import 'core/constants/cach_keys.dart';
 import 'core/router/app_router.dart';
 import 'core/router/routes.dart';
 import 'core/services/database/cache_helper.dart';
@@ -50,6 +51,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    bool? isDarkTheme = CacheHelper.getData(key: isDarkModeKey);
     return ScreenUtilInit(
       designSize: const Size(360, 690),
       minTextAdapt: true,
@@ -57,7 +59,8 @@ class _MyAppState extends State<MyApp> {
       builder: (_, child) {
         return MaterialApp(
           theme: ThemeData(
-            brightness: Brightness.light,
+            brightness:
+                isDarkTheme ?? true ? Brightness.dark : Brightness.light,
           ),
           debugShowCheckedModeBanner: false,
           initialRoute: Routes.splash,

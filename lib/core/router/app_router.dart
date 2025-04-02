@@ -1,4 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:easy_learn/core/constants/cach_keys.dart';
+import 'package:easy_learn/core/services/database/cache_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -26,7 +28,12 @@ class AppRouter {
     AuthCubit authCubit = AuthCubit();
     PostCubit postCubit = PostCubit();
     ChatCubit chatCubit = ChatCubit();
-    ThemeClass theme = ThemeClass.light;
+    bool? isDarkMode = CacheHelper.getData(key: isDarkModeKey);
+
+    // if (CacheHelper.getData(key: isDarkModeKey) == null) {
+    //   ThemeClass theme = ThemeClass.light;
+    // }
+    ThemeClass theme = isDarkMode ?? true ? ThemeClass.dark : ThemeClass.light;
     switch (settings.name) {
       case Routes.home:
         return MaterialPageRoute(

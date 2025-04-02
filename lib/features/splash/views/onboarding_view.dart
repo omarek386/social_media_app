@@ -1,5 +1,5 @@
+import '../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../core/router/routes.dart';
@@ -56,22 +56,22 @@ class _OnboardingViewState extends State<OnboardingView> {
             ],
           ),
           Positioned(
-            bottom: ScreenUtil.defaultSize.height / 5,
+            bottom: context.screenHeight / 5,
             child: AnimatedSmoothIndicator(
               activeIndex: index,
               count: 3,
               effect: WormEffect(
                 dotColor: widget.theme.hintText,
                 activeDotColor: widget.theme.kPrimaryColor,
-                dotHeight: ScreenUtil.defaultSize.height / 50,
-                dotWidth: ScreenUtil.defaultSize.width / 15,
-                spacing: ScreenUtil.defaultSize.width / 15,
+                dotHeight: context.screenHeight / 50,
+                dotWidth: context.screenWidth / 15,
+                spacing: context.screenWidth / 15,
                 type: WormType.thin,
               ),
             ),
           ),
           Positioned(
-            bottom: ScreenUtil.defaultSize.height / 15,
+            bottom: context.screenHeight / 15,
             child: CustomButton(
               theme: widget.theme,
               text: index == 2 ? "Get Started" : "Next",

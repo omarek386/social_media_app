@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/themes/theme_class.dart';
+import '../../../core/utils/media_query.dart';
 import '../../../core/utils/utils.dart';
 
 class OnboardWidget extends StatelessWidget {
@@ -25,12 +25,12 @@ class OnboardWidget extends StatelessWidget {
           image,
           fit: BoxFit.cover,
           width: double.infinity,
-          height: ScreenUtil.defaultSize.height / 2,
+          height: context.screenHeight / 2,
         ),
         Container(
           alignment: Alignment.bottomCenter,
-          width: ScreenUtil.defaultSize.width,
-          height: ScreenUtil.defaultSize.height / 2,
+          width: context.screenWidth,
+          height: context.screenHeight / 2,
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.bottomCenter,
@@ -43,33 +43,35 @@ class OnboardWidget extends StatelessWidget {
           ),
         ),
         Positioned(
-          top: ScreenUtil.defaultSize.height / 15,
+          top: context.screenHeight / 15,
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SizedBox(
-                width: ScreenUtil.defaultSize.width,
+                width: context.screenWidth,
               ),
               SizedBox(
-                height: ScreenUtil.defaultSize.height / 2.2,
+                height: context.screenHeight / 2.2,
               ),
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: ScreenUtil.defaultSize.width / 18,
+                  fontSize: context.screenWidth / 18,
                   fontFamily: kHeaderfont,
                 ),
               ),
               SizedBox(
-                height: ScreenUtil.defaultSize.height / 15,
+                height: context.screenHeight / 15,
               ),
               SizedBox(
-                width: ScreenUtil.defaultSize.width / 1.2,
+                width: context.screenWidth / 1.2,
                 child: Text(
                   subtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: ScreenUtil.defaultSize.width / 25,
+                    fontSize: context.screenWidth / 25,
                     fontFamily: kBodyfont,
                   ),
                 ),

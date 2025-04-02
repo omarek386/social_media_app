@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/constants/cach_keys.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/services/database/cache_helper.dart';
 import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
 
 class AddPostButton extends StatelessWidget {
@@ -21,36 +21,33 @@ class AddPostButton extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           CircleAvatar(
-            radius: ScreenUtil.defaultSize.width / 10,
+            radius: context.screenWidth / 10,
             backgroundImage:
                 NetworkImage(CacheHelper.getData(key: imageUrlKey)),
           ),
           Positioned(
-            right: ScreenUtil.defaultSize.width / 20,
-            bottom: -ScreenUtil.defaultSize.width / 20,
+            right: context.screenWidth / 20,
+            bottom: -context.screenWidth / 20,
             child: GestureDetector(
               onTap: () {
                 Navigator.of(context).pushNamed(Routes.addPost);
               },
               child: Container(
-                width: ScreenUtil.defaultSize.width / 1.5,
-                height: ScreenUtil.defaultSize.height / 15,
+                width: context.screenWidth / 1.5,
+                height: context.screenHeight / 15,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: theme.kSecondaryColor,
                   borderRadius: BorderRadius.only(
-                    bottomLeft:
-                        Radius.circular(ScreenUtil.defaultSize.width / 20),
-                    bottomRight:
-                        Radius.circular(ScreenUtil.defaultSize.width / 20),
-                    topRight:
-                        Radius.circular(ScreenUtil.defaultSize.width / 20),
+                    bottomLeft: Radius.circular(context.screenWidth / 20),
+                    bottomRight: Radius.circular(context.screenWidth / 20),
+                    topRight: Radius.circular(context.screenWidth / 20),
                   ),
                 ),
                 child: Text(
                   'What\'s on your mind?',
                   style: TextStyle(
-                    fontSize: ScreenUtil.defaultSize.width / 20,
+                    fontSize: context.screenWidth / 20,
                     fontFamily: kBodyfont,
                   ),
                 ),

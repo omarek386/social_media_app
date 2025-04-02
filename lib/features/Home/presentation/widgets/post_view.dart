@@ -1,6 +1,7 @@
-import 'package:easy_learn/core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
+
+import '../../../../core/themes/theme_class.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 
 import '../../data/post_model.dart';
@@ -23,13 +24,13 @@ class PostView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircleAvatar(
-                  radius: ScreenUtil.defaultSize.width / 15,
+                  radius: context.screenWidth / 15,
                   backgroundImage: NetworkImage(postModel.userImageUrl),
                 ),
               ],
             ),
             SizedBox(
-              width: ScreenUtil.defaultSize.width / 60,
+              width: context.screenWidth / 60,
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,20 +41,19 @@ class PostView extends StatelessWidget {
                       TextSpan(
                         text: '${postModel.userName} ',
                         style: TextStyle(
-                          fontSize: ScreenUtil.defaultSize.width / 20,
+                          fontSize: context.screenWidth / 20,
                           fontWeight: FontWeight.bold,
                           color: theme.inputTextColor,
                         ),
                       ),
                       WidgetSpan(
-                        child:
-                            SizedBox(width: ScreenUtil.defaultSize.width / 3),
+                        child: SizedBox(width: context.screenWidth / 3),
                       ),
                       TextSpan(
                         text: postModel.userRole,
                         style: TextStyle(
                           color: theme.hintText,
-                          fontSize: ScreenUtil.defaultSize.width / 30,
+                          fontSize: context.screenWidth / 30,
                         ),
                       ),
                     ],
@@ -63,32 +63,32 @@ class PostView extends StatelessWidget {
                   'Posted on ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
                   style: TextStyle(
                     color: theme.hintText,
-                    fontSize: ScreenUtil.defaultSize.width / 25,
+                    fontSize: context.screenWidth / 25,
                   ),
                 ),
                 SizedBox(
-                  height: ScreenUtil.defaultSize.height / 120,
+                  height: context.screenHeight / 120,
                 ),
                 SizedBox(
-                  width: ScreenUtil.defaultSize.width / 1.5,
+                  width: context.screenWidth / 1.5,
                   child: Text(
                     postModel.content,
                     style: TextStyle(
-                      fontSize: ScreenUtil.defaultSize.width / 25,
+                      fontSize: context.screenWidth / 25,
                     ),
                   ),
                 ),
                 SizedBox(
-                  height: ScreenUtil.defaultSize.height / 120,
+                  height: context.screenHeight / 120,
                 ),
                 if (postModel.imageUrl != '')
                   Image.network(
                     postModel.imageUrl,
-                    width: ScreenUtil.defaultSize.width / 1.5,
+                    width: context.screenWidth / 1.5,
                     fit: BoxFit.cover,
                   ),
                 SizedBox(
-                  height: ScreenUtil.defaultSize.height / 120,
+                  height: context.screenHeight / 120,
                 ),
                 LikeAndCommentWIdget(
                   postModel: postModel,

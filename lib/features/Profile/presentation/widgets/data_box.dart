@@ -1,7 +1,7 @@
-import '../../../../core/themes/theme_class.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
 
 class DataBox extends StatelessWidget {
@@ -17,18 +17,17 @@ class DataBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
         alignment: Alignment.center,
-        width: ScreenUtil.defaultSize.width,
-        height: ScreenUtil.defaultSize.height / 12,
+        width: context.screenWidth,
+        height: context.screenHeight / 12,
         decoration: BoxDecoration(
           color: theme.kThirdColor,
-          borderRadius:
-              BorderRadius.circular(ScreenUtil.defaultSize.width / 20),
+          borderRadius: BorderRadius.circular(context.screenWidth / 20),
         ),
         child: Text(
           text,
           style: TextStyle(
             fontFamily: kBodyfont,
-            fontSize: ScreenUtil.defaultSize.width / 20,
+            fontSize: context.screenWidth / 20,
           ),
         ));
   }

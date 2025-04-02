@@ -1,3 +1,4 @@
+import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -47,14 +48,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
             icon: Icon(
               Icons.exit_to_app,
-              size: ScreenUtil.defaultSize.width / 15,
+              size: context.screenWidth / 15,
             ),
           ),
         ],
       ),
       body: Padding(
-        padding:
-            EdgeInsets.symmetric(horizontal: ScreenUtil.defaultSize.width / 20),
+        padding: EdgeInsets.symmetric(horizontal: context.screenWidth / 20),
         child: BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, state) {
             if (state is ProfileLoading || state is ProfileSignOutLoading) {

@@ -1,9 +1,9 @@
 import 'package:animated_notch_bottom_bar/animated_notch_bottom_bar/animated_notch_bottom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../Chats/presentation/cubit/chat_cubit.dart';
 import '../../../Chats/presentation/views/chate_screen.dart';
 import '../../../Profile/presentation/cubit/profile_cubit.dart';
@@ -91,8 +91,8 @@ class _HomeState extends State<Home> {
           notchBottomBarController.jumpTo(index);
         });
       },
-      kIconSize: ScreenUtil.defaultSize.width / 20,
-      kBottomRadius: ScreenUtil.defaultSize.width / 20,
+      kIconSize: context.screenWidth / 20,
+      kBottomRadius: context.screenWidth / 20,
     );
     return PopScope(
       canPop: false,

@@ -1,6 +1,6 @@
+import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/themes/theme_class.dart';
 import '../../data/post_model.dart';
@@ -24,29 +24,29 @@ class AddCommentSectionWidget extends StatelessWidget {
         Text(
           'Comments :',
           style: TextStyle(
-            fontSize: ScreenUtil.defaultSize.width / 20,
+            fontSize: context.screenWidth / 20,
             fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(
-          height: ScreenUtil.defaultSize.height / 120,
+          height: context.screenHeight / 120,
         ),
         TextField(
           controller: context.read<PostCubit>().commentController,
           maxLines: 2,
           style: TextStyle(
-            fontSize: ScreenUtil.defaultSize.width / 25,
+            fontSize: context.screenWidth / 25,
           ),
           cursorColor: theme.kPrimaryColor,
           decoration: InputDecoration(
             hintText: 'Add a comment',
             hintStyle: TextStyle(
               color: theme.hintText,
-              fontSize: ScreenUtil.defaultSize.width / 25,
+              fontSize: context.screenWidth / 25,
             ),
             border: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(
-                vertical: ScreenUtil.defaultSize.height / 80),
+            contentPadding:
+                EdgeInsets.symmetric(vertical: context.screenHeight / 80),
             suffixIcon: IconButton(
               icon: Icon(
                 Icons.send,

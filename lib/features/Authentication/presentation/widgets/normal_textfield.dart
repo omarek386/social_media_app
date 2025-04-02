@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
 
 class NormalTextfield extends StatelessWidget {
@@ -33,19 +33,19 @@ class NormalTextfield extends StatelessWidget {
               label,
               style: TextStyle(
                 color: theme.inputTextColor,
-                fontSize: ScreenUtil.defaultSize.width / 20,
+                fontSize: context.screenWidth / 20,
                 fontFamily: kBodyfont,
               ),
             ),
           ],
         ),
         SizedBox(
-          height: ScreenUtil.defaultSize.height / 60,
+          height: context.screenHeight / 60,
         ),
         TextFormField(
           style: TextStyle(
             color: theme.inputTextColor,
-            fontSize: ScreenUtil.defaultSize.width / 25,
+            fontSize: context.screenWidth / 25,
             fontFamily: kBodyfont,
           ),
           cursorColor: theme.kPrimaryColor,
@@ -55,10 +55,10 @@ class NormalTextfield extends StatelessWidget {
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color: theme.kPrimaryColor,
-                width: ScreenUtil.defaultSize.width / 250,
+                width: context.screenWidth / 250,
               ),
               borderRadius: BorderRadius.circular(
-                ScreenUtil.defaultSize.width / 40,
+                context.screenWidth / 40,
               ),
             ),
             focusColor: theme.kPrimaryColor,
@@ -66,13 +66,13 @@ class NormalTextfield extends StatelessWidget {
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                ScreenUtil.defaultSize.width / 40,
+                context.screenWidth / 40,
               ),
             ),
             hintText: hint,
             hintStyle: TextStyle(
               color: theme.inputTextColor,
-              fontSize: ScreenUtil.defaultSize.width / 25,
+              fontSize: context.screenWidth / 25,
               fontFamily: kBodyfont,
             ),
           ),

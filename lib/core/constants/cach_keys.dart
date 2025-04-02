@@ -4,3 +4,4 @@ const String emailKey = 'email';
 const String phoneKey = 'phone';
 const String addressKey = 'address';
 const String roleKey = 'role';
+const String isDarkModeKey = 'isDarkMode';

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
 import '../cubit/post_cubit.dart';
 import '../widgets/add_post_button.dart';
@@ -34,8 +35,8 @@ class HomeScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: ScreenUtil.defaultSize.width / 30,
-            vertical: ScreenUtil.defaultSize.height / 80,
+            horizontal: context.screenWidth / 30,
+            vertical: context.screenHeight / 80,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -44,7 +45,7 @@ class HomeScreen extends StatelessWidget {
                 theme: theme,
               ),
               SizedBox(
-                height: ScreenUtil.defaultSize.height / 20,
+                height: context.screenHeight / 20,
               ),
               const Divider(),
               StreamBuilder(
