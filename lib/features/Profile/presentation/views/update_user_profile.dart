@@ -8,6 +8,7 @@ import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 import '../../../Authentication/presentation/widgets/normal_textfield.dart';
 import '../../../Authentication/presentation/widgets/radio_type.dart';
 import '../../../Authentication/presentation/widgets/secret_textfield.dart';
@@ -33,8 +34,8 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.SUCCESS,
-            title: const Text('Success'),
-            content: const Text('You have successfully updated your profile'),
+            title: Text(S.of(context).success),
+            content: Text(S.of(context).updateProfileSuccess),
           ).show();
         } else if (state is ProfileUpdateFailed) {
           StylishDialog(
@@ -83,7 +84,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       Row(
                         children: [
                           Text(
-                            "Update Profile",
+                            S.of(context).updateProfile,
                             style: TextStyle(
                               color: widget.theme.kPrimaryColor,
                               fontSize: context.screenWidth / 10,
@@ -101,9 +102,9 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         theme: widget.theme,
                         controller: context.read<ProfileCubit>().nameUP,
                         type: TextInputType.name,
-                        label: "Name",
+                        label: S.of(context).name,
                         formKey: context.read<ProfileCubit>().nameKey,
-                        hint: "Enter your name",
+                        hint: S.of(context).enterName,
                         validator: context.read<ProfileCubit>().nameValidator,
                       ),
                       SizedBox(
@@ -114,9 +115,9 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         theme: widget.theme,
                         controller: context.read<ProfileCubit>().phoneUP,
                         type: TextInputType.phone,
-                        label: "Phone Number",
+                        label: S.of(context).phoneNumber,
                         formKey: context.read<ProfileCubit>().phoneKey,
-                        hint: "Enter your phone number",
+                        hint: S.of(context).enterPhoneNumber,
                         validator:
                             context.read<ProfileCubit>().phoneNumberValidator,
                       ),
@@ -128,9 +129,9 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         theme: widget.theme,
                         controller: context.read<ProfileCubit>().oldPasswordUP,
                         type: TextInputType.emailAddress,
-                        label: "old password",
+                        label: S.of(context).oldPassword,
                         formKey: context.read<ProfileCubit>().oldPasswordkey,
-                        hint: "Enter your email",
+                        hint: S.of(context).hintOldPassword,
                         validator:
                             context.read<ProfileCubit>().passwordValidator,
                       ),
@@ -142,8 +143,8 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         theme: widget.theme,
                         controller: context.read<ProfileCubit>().passwordUP,
                         formKey: context.read<ProfileCubit>().passwordKey,
-                        hint: "Enter your password",
-                        label: "Password",
+                        hint: S.of(context).hintPassword,
+                        label: S.of(context).password,
                         type: TextInputType.visiblePassword,
                         validator:
                             context.read<ProfileCubit>().passwordValidator,
@@ -157,7 +158,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                         children: [
                           RadioTypeWidget(
                             theme: widget.theme,
-                            title: "Student",
+                            title: S.of(context).student,
                             userType: context.read<ProfileCubit>().userType,
                             onChange: (value) {
                               setState(() {
@@ -167,7 +168,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                           ),
                           RadioTypeWidget(
                             theme: widget.theme,
-                            title: "Instructor",
+                            title: S.of(context).instructor,
                             userType: context.read<ProfileCubit>().userType,
                             onChange: (value) {
                               setState(() {
@@ -177,7 +178,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                           ),
                           RadioTypeWidget(
                             theme: widget.theme,
-                            title: "Graduated",
+                            title: S.of(context).graduated,
                             userType: context.read<ProfileCubit>().userType,
                             onChange: (value) {
                               setState(() {
@@ -193,7 +194,7 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                       //* Sign Up Button
                       CustomButton(
                         theme: widget.theme,
-                        text: "Sign Up",
+                        text: S.of(context).signUp,
                         onTap: () {
                           // First validate form fields
                           if (_formKey.currentState!.validate()) {
@@ -201,8 +202,8 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                             if (context.read<ProfileCubit>().userType == null) {
                               // Show error message if no user type is selected
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Please select a user type'),
+                                SnackBar(
+                                  content: Text(S.of(context).selectUserError),
                                   backgroundColor: Colors.red,
                                 ),
                               );
@@ -210,8 +211,9 @@ class _UpdateUserProfileState extends State<UpdateUserProfile> {
                               // All validations passed, proceed with signup
                               if (context.read<ProfileCubit>().image == null) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Please select an image'),
+                                  SnackBar(
+                                    content:
+                                        Text(S.of(context).selectImageError),
                                     backgroundColor: Colors.red,
                                   ),
                                 );

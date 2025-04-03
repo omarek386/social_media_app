@@ -1,3 +1,5 @@
+import 'package:easy_learn/generated/l10n.dart';
+
 import '../../../../core/utils/media_query.dart';
 
 import '../../../../core/themes/theme_class.dart';
@@ -60,7 +62,7 @@ class PostView extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Posted on ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
+                  '${S.of(context).postedOn} ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
                   style: TextStyle(
                     color: theme.hintText,
                     fontSize: context.screenWidth / 25,

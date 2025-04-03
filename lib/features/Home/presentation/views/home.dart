@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
+import '../../../../generated/l10n.dart';
 import '../../../Chats/presentation/cubit/chat_cubit.dart';
 import '../../../Chats/presentation/views/chate_screen.dart';
 import '../../../Profile/presentation/cubit/profile_cubit.dart';
@@ -55,36 +56,36 @@ class _HomeState extends State<Home> {
       color: widget.theme.kPrimaryColor,
       notchBottomBarController: notchBottomBarController,
       bottomBarItems: [
-        const BottomBarItem(
-            inActiveItem: Icon(
+        BottomBarItem(
+            inActiveItem: const Icon(
               Icons.home_filled,
               color: Colors.blueGrey,
             ),
-            activeItem: Icon(
+            activeItem: const Icon(
               Icons.home_filled,
               color: Colors.blueAccent,
             ),
-            itemLabel: 'Home'),
-        const BottomBarItem(
-            inActiveItem: Icon(
+            itemLabel: S.of(context).home),
+        BottomBarItem(
+            inActiveItem: const Icon(
               Icons.chat_bubble,
               color: Colors.blueGrey,
             ),
-            activeItem: Icon(
+            activeItem: const Icon(
               Icons.chat_bubble,
               color: Colors.blueAccent,
             ),
-            itemLabel: 'chats'),
-        const BottomBarItem(
-            inActiveItem: Icon(
+            itemLabel: S.of(context).chats),
+        BottomBarItem(
+            inActiveItem: const Icon(
               Icons.person,
               color: Colors.blueGrey,
             ),
-            activeItem: Icon(
+            activeItem: const Icon(
               Icons.person,
               color: Colors.blueAccent,
             ),
-            itemLabel: 'profile'),
+            itemLabel: S.of(context).profile),
       ],
       onTap: (index) {
         setState(() {

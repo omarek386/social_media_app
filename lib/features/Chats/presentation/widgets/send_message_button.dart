@@ -1,3 +1,4 @@
+import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -41,7 +42,7 @@ class SendMessageButton extends StatelessWidget {
                     width: 2.w,
                   ),
                 ),
-                hintText: 'Type a message',
+                hintText: S.of(context).typeMessage,
                 hintStyle: TextStyle(
                   fontSize: 15.sp,
                   fontFamily: kBodyfont,

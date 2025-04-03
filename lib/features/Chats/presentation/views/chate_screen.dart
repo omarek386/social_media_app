@@ -1,3 +1,4 @@
+import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,7 +20,7 @@ class ChatScreen extends StatelessWidget {
         backgroundColor: theme.kBGColor,
         automaticallyImplyLeading: false,
         title: Text(
-          'Chats',
+          S.of(context).chats,
           style: TextStyle(
             fontSize: 25.sp,
             fontFamily: kHeaderfont,

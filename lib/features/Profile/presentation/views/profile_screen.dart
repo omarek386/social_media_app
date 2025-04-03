@@ -1,3 +1,5 @@
+import 'package:easy_learn/generated/l10n.dart';
+
 import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,7 +36,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         centerTitle: true,
         backgroundColor: widget.theme.kBGColor,
         title: Text(
-          'profile',
+          S.of(context).profile,
           style: TextStyle(
             fontSize: 25.sp,
             fontFamily: kHeaderfont,

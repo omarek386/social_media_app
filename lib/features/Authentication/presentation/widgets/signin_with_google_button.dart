@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 
 class SigninWithGoogleButton extends StatelessWidget {
   const SigninWithGoogleButton({
@@ -25,7 +26,7 @@ class SigninWithGoogleButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            "Sign In with ",
+            "${S.of(context).signInWith} ",
             style: TextStyle(
               color: theme.kBGColor,
               fontSize: 20.sp,

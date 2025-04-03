@@ -1,3 +1,5 @@
+import 'package:easy_learn/generated/l10n.dart';
+
 import '../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -35,23 +37,20 @@ class _OnboardingViewState extends State<OnboardingView> {
               OnboardWidget(
                 theme: widget.theme,
                 image: "assets/images/on1.jpg",
-                title: "Learn & Connect with Ease!",
-                subtitle:
-                    "Join the Easy Learn Academy community and stay connected with fellow students and experts in fields like Flutter, Full Stack, Cybersecurity, Frontend, Backend, and more.",
+                title: S.of(context).onBoardingTitle1,
+                subtitle: S.of(context).onBoardingDescription1,
               ),
               OnboardWidget(
                 theme: widget.theme,
                 image: "assets/images/on2.jpg",
-                title: "Share Your Knowledge!",
-                subtitle:
-                    "Connect with your peers through posts and chats, and stay updated with the latest news and courses.",
+                title: S.of(context).onBoardingTitle2,
+                subtitle: S.of(context).onBoardingDescription2,
               ),
               OnboardWidget(
                 theme: widget.theme,
                 image: "assets/images/on3.jpg",
-                title: "Learn from Experts!",
-                subtitle:
-                    "Access premium educational content, join courses, and participate in workshops to enhance your skills in the latest technologies.",
+                title: S.of(context).onBoardingTitle3,
+                subtitle: S.of(context).onBoardingDescription3,
               ),
             ],
           ),
@@ -74,7 +73,9 @@ class _OnboardingViewState extends State<OnboardingView> {
             bottom: context.screenHeight / 15,
             child: CustomButton(
               theme: widget.theme,
-              text: index == 2 ? "Get Started" : "Next",
+              text: index == 2
+                  ? S.of(context).onBoardingButton
+                  : S.of(context).next,
               onTap: () {
                 if (index == 2) {
                   Navigator.pushReplacementNamed(context, Routes.login);

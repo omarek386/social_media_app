@@ -1,3 +1,4 @@
+import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:stylish_dialog/stylish_dialog.dart';
 import 'package:toggle_switch/toggle_switch.dart';
@@ -32,7 +33,7 @@ class HomeScreenDrawer extends StatelessWidget {
                   height: context.screenHeight / 10,
                 ),
                 Text(
-                  'User Name',
+                  S.of(context).userName,
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: context.screenWidth / 20,
@@ -48,7 +49,7 @@ class HomeScreenDrawer extends StatelessWidget {
               color: Colors.black,
             ),
             title: Text(
-              'Edit Profile',
+              S.of(context).editProfile,
               style: TextStyle(
                 color: Colors.black,
                 fontSize: context.screenWidth / 20,
@@ -64,7 +65,7 @@ class HomeScreenDrawer extends StatelessWidget {
               color: Colors.black,
             ),
             title: Text(
-              'change Theme',
+              S.of(context).changeTheme,
               style: TextStyle(
                 color: Colors.black,
                 fontSize: context.screenWidth / 20,
@@ -96,18 +97,16 @@ class HomeScreenDrawer extends StatelessWidget {
                   StylishDialog(
                           context: context,
                           alertType: StylishDialogType.INFO,
-                          title: Text('Theme Changed'),
-                          content: Text(
-                              'you need to restart the app for changes to take effect'))
+                          title: Text(S.of(context).themeChanged),
+                          content: Text(S.of(context).needToRestart))
                       .show();
                 } else {
                   CacheHelper.saveData(key: isDarkModeKey, value: true);
                   StylishDialog(
                           context: context,
                           alertType: StylishDialogType.INFO,
-                          title: Text('Theme Changed'),
-                          content: Text(
-                              'you need to restart the app for changes to take effect'))
+                          title: Text(S.of(context).themeChanged),
+                          content: Text(S.of(context).needToRestart))
                       .show();
                 }
               },

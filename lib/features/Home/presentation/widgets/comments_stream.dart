@@ -1,3 +1,4 @@
+import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -27,7 +28,7 @@ class CommentsStream extends StatelessWidget {
         } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
           return Center(
             child: Text(
-              'write the first comment xD ',
+              S.of(context).writeFirstComment,
               style: TextStyle(
                 fontSize: context.screenWidth / 25,
                 fontWeight: FontWeight.bold,
@@ -85,7 +86,7 @@ class CommentsStream extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'added on ${DateFormat('MMM d, yyyy').format(snapshot.data![index].createdAt)}',
+                      '${S.of(context).addedOn} ${DateFormat('MMM d, yyyy').format(snapshot.data![index].createdAt)}',
                       style: TextStyle(
                         color: theme.hintText,
                         fontSize: context.screenWidth / 25,

@@ -1,3 +1,5 @@
+import 'package:easy_learn/generated/l10n.dart';
+
 import '../../../../core/utils/media_query.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -99,10 +101,10 @@ class _SecretTextFieldState extends State<SecretTextField> {
               print("Password validator called with value: $value");
             } // Debugging print
             if (value == null || value.isEmpty) {
-              return 'Please enter your password';
+              return S.of(context).hintConfirmPassword;
             }
             if (value.length < 8) {
-              return 'Password must be at least 8 characters';
+              return S.of(context).passwordError;
             }
             return null;
           },

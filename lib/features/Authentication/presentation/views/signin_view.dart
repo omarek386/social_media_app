@@ -11,6 +11,7 @@ import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 import '../cubit/auth_cubit.dart';
 import '../widgets/normal_textfield.dart';
 import '../widgets/secret_textfield.dart';
@@ -44,29 +45,29 @@ class _SigninViewState extends State<SigninView> {
             StylishDialog(
               context: context,
               alertType: StylishDialogType.SUCCESS,
-              title: const Text('Success'),
-              content: const Text('You have successfully signed in'),
+              title: Text(S.of(context).success),
+              content: Text(S.of(context).signInSuccess),
             ).show();
           } else {
             StylishDialog(
               context: context,
               alertType: StylishDialogType.INFO,
-              title: const Text('oops!'),
-              content: const Text('Please verify your email'),
+              title: Text(S.of(context).oops),
+              content: Text(S.of(context).verifyEmail),
             ).show();
           }
         } else if (state is AuthSignInFailed) {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: const Text('Error'),
+            title: Text(S.of(context).error),
             content: Text(state.message),
           ).show();
         } else if (state is AuthLocationFailed) {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: const Text('Error'),
+            title: Text(S.of(context).error),
             content: Text(state.message),
           ).show();
         }
@@ -104,7 +105,7 @@ class _SigninViewState extends State<SigninView> {
                       Row(
                         children: [
                           Text(
-                            "Sign In",
+                            S.of(context).signIn,
                             style: TextStyle(
                               color: widget.theme.kPrimaryColor,
                               fontSize: context.screenWidth / 10,
@@ -122,9 +123,9 @@ class _SigninViewState extends State<SigninView> {
                         theme: widget.theme,
                         controller: context.read<AuthCubit>().emailIN,
                         formKey: context.read<AuthCubit>().emailKeyIN,
-                        label: "Email",
+                        label: S.of(context).email,
                         type: TextInputType.emailAddress,
-                        hint: "Enter your email",
+                        hint: S.of(context).hintEmail,
                         validator: context.read<AuthCubit>().emailValidator,
                       ),
                       SizedBox(
@@ -135,9 +136,9 @@ class _SigninViewState extends State<SigninView> {
                         theme: widget.theme,
                         controller: context.read<AuthCubit>().passwordIN,
                         formKey: context.read<AuthCubit>().passwordKeyIN,
-                        label: "Password",
+                        label: S.of(context).password,
                         type: TextInputType.visiblePassword,
-                        hint: "Enter your password",
+                        hint: S.of(context).hintPassword,
                         validator: context.read<AuthCubit>().passwordValidator,
                       ),
                       SizedBox(
@@ -145,7 +146,7 @@ class _SigninViewState extends State<SigninView> {
                       ),
                       //* Sign In Button
                       CustomButton(
-                        text: "Sign In",
+                        text: S.of(context).signIn,
                         onTap: () {
                           log("Sign In button pressed"); // Debugging print
                           if (_formKey.currentState!.validate()) {

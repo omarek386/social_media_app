@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 
 class SignupFromSignin extends StatelessWidget {
   const SignupFromSignin({
@@ -18,7 +19,7 @@ class SignupFromSignin extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          "Don't have an account?",
+          S.of(context).alreadyHaveAccount,
           style: TextStyle(
             fontSize: 15.sp,
             fontWeight: FontWeight.bold,
@@ -33,7 +34,7 @@ class SignupFromSignin extends StatelessWidget {
             );
           },
           child: Text(
-            "Sign Up",
+            S.of(context).signUp,
             style: TextStyle(
               color: theme.kPrimaryColor,
               fontSize: 15.sp,

@@ -1,3 +1,4 @@
+import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -60,7 +61,7 @@ class ViewPost extends StatelessWidget {
               ),
             ),
             Text(
-              'Posted on ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
+              '${S.of(context).postedOn} ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
               style: TextStyle(
                 color: theme.hintText,
                 fontSize: context.screenWidth / 25,

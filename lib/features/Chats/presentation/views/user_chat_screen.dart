@@ -8,6 +8,7 @@ import '../../../../core/constants/cach_keys.dart';
 import '../../../../core/services/database/cache_helper.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 import '../../../Authentication/data/user_model.dart';
 import '../cubit/chat_cubit.dart';
 import '../widgets/recive_message.dart';
@@ -63,12 +64,12 @@ class UserChatScreen extends StatelessWidget {
                 );
               } else if (snapshot.hasError) {
                 log(snapshot.error.toString());
-                return const Center(
-                  child: Text('An error occurred'),
+                return Center(
+                  child: Text(S.of(context).somethingWentWrong),
                 );
               } else if (!snapshot.hasData) {
-                return const Center(
-                  child: Text('No messages'),
+                return Center(
+                  child: Text(S.of(context).noMessages),
                 );
               } else if (snapshot.hasData) {
                 // List<MessageModel> messages = snapshot.data!.docs
@@ -101,13 +102,13 @@ class UserChatScreen extends StatelessWidget {
                     ),
                   );
                 } else {
-                  return const Center(
-                    child: Text('No messages'),
+                  return Center(
+                    child: Text(S.of(context).noMessages),
                   );
                 }
               } else {
-                return const Center(
-                  child: Text('No messages'),
+                return Center(
+                  child: Text(S.of(context).noMessages),
                 );
               }
             },

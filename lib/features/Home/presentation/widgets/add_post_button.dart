@@ -1,3 +1,4 @@
+import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/cach_keys.dart';
@@ -45,7 +46,7 @@ class AddPostButton extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  'What\'s on your mind?',
+                  S.of(context).whatIsOnYourMind,
                   style: TextStyle(
                     fontSize: context.screenWidth / 20,
                     fontFamily: kBodyfont,

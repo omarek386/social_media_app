@@ -1,3 +1,4 @@
+import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -31,7 +32,7 @@ class AddCommentScreen extends StatelessWidget {
         } else if (state is PostCommentAdded) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text('Comment added successfully'),
+              content: Text(S.of(context).addCommentSuccess),
               backgroundColor: theme.kPrimaryColor,
             ),
           );
@@ -45,7 +46,7 @@ class AddCommentScreen extends StatelessWidget {
             centerTitle: true,
             backgroundColor: theme.kBGColor,
             title: Text(
-              'Add a comment',
+              S.of(context).addComment,
               style: TextStyle(
                 fontSize: context.screenWidth / 15,
                 fontFamily: kHeaderfont,

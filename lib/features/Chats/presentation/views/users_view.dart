@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 import '../cubit/chat_cubit.dart';
 
 class UsersView extends StatelessWidget {
@@ -17,7 +18,7 @@ class UsersView extends StatelessWidget {
         backgroundColor: theme.kBGColor,
         appBar: AppBar(
           backgroundColor: theme.kBGColor,
-          title: Text('Users',
+          title: Text(S.of(context).users,
               style: TextStyle(fontSize: 25.sp, fontFamily: kHeaderfont)),
           centerTitle: true,
         ),

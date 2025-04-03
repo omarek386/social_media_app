@@ -1,3 +1,5 @@
+import 'package:easy_learn/generated/l10n.dart';
+
 import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +21,7 @@ class AddImageButtonToPost extends StatelessWidget {
         children: [
           Icon(Icons.image, size: context.screenWidth / 15),
           const SizedBox(width: 10),
-          Text('Select Image',
+          Text(S.of(context).selectImage,
               style: TextStyle(fontSize: context.screenWidth / 23)),
         ],
       ),

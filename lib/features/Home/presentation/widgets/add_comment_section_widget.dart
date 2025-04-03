@@ -1,3 +1,5 @@
+import 'package:easy_learn/generated/l10n.dart';
+
 import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,7 +24,7 @@ class AddCommentSectionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Comments :',
+          S.of(context).comments,
           style: TextStyle(
             fontSize: context.screenWidth / 20,
             fontWeight: FontWeight.bold,
@@ -39,7 +41,7 @@ class AddCommentSectionWidget extends StatelessWidget {
           ),
           cursorColor: theme.kPrimaryColor,
           decoration: InputDecoration(
-            hintText: 'Add a comment',
+            hintText: S.of(context).addComment,
             hintStyle: TextStyle(
               color: theme.hintText,
               fontSize: context.screenWidth / 25,

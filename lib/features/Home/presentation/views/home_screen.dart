@@ -1,3 +1,4 @@
+import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,7 +23,7 @@ class HomeScreen extends StatelessWidget {
         centerTitle: true,
         backgroundColor: theme.kBGColor,
         title: Text(
-          'Home screen',
+          S.of(context).homeScreen,
           style: TextStyle(
             fontSize: 25.sp,
             fontFamily: kHeaderfont,

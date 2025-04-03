@@ -1,3 +1,5 @@
+import 'package:easy_learn/generated/l10n.dart';
+
 import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,7 +29,7 @@ class AddPostScreenState extends State<AddPostScreen> {
       appBar: AppBar(
         backgroundColor: widget.theme.kBGColor,
         title: Text(
-          'Create New Post',
+          S.of(context).createNewPost,
           style: TextStyle(
             fontFamily: kHeaderfont,
             fontSize: context.screenWidth / 15,
@@ -40,8 +42,8 @@ class AddPostScreenState extends State<AddPostScreen> {
           if (state is PostUploadSuccess) {
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Post uploaded successfully'),
+              SnackBar(
+                content: Text(S.of(context).uploadedPostSuccess),
                 backgroundColor: Colors.green,
               ),
             );
@@ -74,7 +76,7 @@ class AddPostScreenState extends State<AddPostScreen> {
                     const SizedBox(height: 20),
                     CustomButton(
                         theme: widget.theme,
-                        text: 'Share',
+                        text: S.of(context).share,
                         onTap: () {
                           context.read<PostCubit>().addPost();
                         })
