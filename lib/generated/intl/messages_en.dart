@@ -30,6 +30,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
     ),
+    "changeLanguage": MessageLookupByLibrary.simpleMessage("change Language"),
     "changeTheme": MessageLookupByLibrary.simpleMessage("change Theme"),
     "chats": MessageLookupByLibrary.simpleMessage("Chats"),
     "comments": MessageLookupByLibrary.simpleMessage("Comments :"),
@@ -65,6 +66,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "homeScreen": MessageLookupByLibrary.simpleMessage("Home Screen"),
     "instructor": MessageLookupByLibrary.simpleMessage("Instructor"),
     "labelPhone": MessageLookupByLibrary.simpleMessage("Phone"),
+    "languageChanged": MessageLookupByLibrary.simpleMessage("Language changed"),
+    "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "needToRestart": MessageLookupByLibrary.simpleMessage(
       "you need to restart the app for changes to take effect",

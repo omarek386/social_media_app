@@ -1,12 +1,11 @@
-import 'package:easy_learn/generated/l10n.dart';
-
-import '../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../core/router/routes.dart';
 import '../../../core/themes/theme_class.dart';
 import '../../../core/utils/custom_button.dart';
+import '../../../core/utils/media_query.dart';
+import '../../../generated/l10n.dart';
 import '../widgets/onboard_widget.dart';
 
 class OnboardingView extends StatefulWidget {

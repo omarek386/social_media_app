@@ -1,6 +1,5 @@
 import 'dart:developer';
 
-import 'package:easy_learn/generated/l10n.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +12,9 @@ import 'core/constants/cach_keys.dart';
 import 'core/router/app_router.dart';
 import 'core/router/routes.dart';
 import 'core/services/database/cache_helper.dart';
+import 'core/utils/utils.dart';
 import 'firebase_options.dart';
+import 'generated/l10n.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -60,7 +61,7 @@ class _MyAppState extends State<MyApp> {
       splitScreenMode: true,
       builder: (_, child) {
         return MaterialApp(
-          locale: Locale('en'),
+          locale: isArabic() ? const Locale('ar') : const Locale('en'),
           localizationsDelegates: [
             S.delegate,
             GlobalMaterialLocalizations.delegate,

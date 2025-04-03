@@ -30,6 +30,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "alreadyHaveAccount": MessageLookupByLibrary.simpleMessage(
       "هل لديك حساب بالفعل؟",
     ),
+    "changeLanguage": MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
     "changeTheme": MessageLookupByLibrary.simpleMessage("تغيير المظهر"),
     "chats": MessageLookupByLibrary.simpleMessage("الدردشات"),
     "comments": MessageLookupByLibrary.simpleMessage("التعليقات:"),
@@ -63,6 +64,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "homeScreen": MessageLookupByLibrary.simpleMessage("الشاشة الرئيسية"),
     "instructor": MessageLookupByLibrary.simpleMessage("مدرب"),
     "labelPhone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+    "languageChanged": MessageLookupByLibrary.simpleMessage("تم تغيير اللغة"),
+    "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "name": MessageLookupByLibrary.simpleMessage("الاسم"),
     "needToRestart": MessageLookupByLibrary.simpleMessage(
       "يجب إعادة تشغيل التطبيق لتطبيق التغييرات",

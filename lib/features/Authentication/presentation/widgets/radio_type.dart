@@ -1,7 +1,7 @@
-import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
 
 class RadioTypeWidget extends StatelessWidget {

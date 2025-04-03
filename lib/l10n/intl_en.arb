@@ -66,5 +66,8 @@
   "postedOn": "Posted on",
   "noMessages": "No messages",
   "users": "Users",
-  "typeMessage": "Type a message"
+  "typeMessage": "Type a message",
+  "changeLanguage": "change Language",
+  "logout": "Logout",
+  "languageChanged": "Language changed"
 }

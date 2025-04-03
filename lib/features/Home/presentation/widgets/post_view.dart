@@ -1,7 +1,7 @@
-import 'package:easy_learn/generated/l10n.dart';
+import '../../../../generated/l10n.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/utils/media_query.dart';
-
 import '../../../../core/themes/theme_class.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -37,22 +37,22 @@ class PostView extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                RichText(
-                  text: TextSpan(
+                SizedBox(
+                  height: 20.h,
+                  width: context.screenWidth / 1.3,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      TextSpan(
-                        text: '${postModel.userName} ',
+                      Text(
+                        postModel.userName,
                         style: TextStyle(
                           fontSize: context.screenWidth / 20,
                           fontWeight: FontWeight.bold,
                           color: theme.inputTextColor,
                         ),
                       ),
-                      WidgetSpan(
-                        child: SizedBox(width: context.screenWidth / 3),
-                      ),
-                      TextSpan(
-                        text: postModel.userRole,
+                      Text(
+                        postModel.userRole,
                         style: TextStyle(
                           color: theme.hintText,
                           fontSize: context.screenWidth / 30,

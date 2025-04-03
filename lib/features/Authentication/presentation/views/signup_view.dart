@@ -1,4 +1,3 @@
-import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
@@ -9,6 +8,7 @@ import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/custom_button.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 import '../cubit/auth_cubit.dart';
 import '../widgets/normal_textfield.dart';
 import '../widgets/radio_type.dart';

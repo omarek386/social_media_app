@@ -1,9 +1,8 @@
-import 'package:easy_learn/generated/l10n.dart';
-
-import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/utils/media_query.dart';
+import '../../../../generated/l10n.dart';
 import '../cubit/post_cubit.dart';
 
 class AddImageButtonToPost extends StatelessWidget {

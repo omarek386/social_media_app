@@ -1,13 +1,12 @@
-import 'package:easy_learn/generated/l10n.dart';
-
-import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 import '../cubit/profile_cubit.dart';
 import '../widgets/data_box.dart';
 import '../widgets/profile_image.dart';

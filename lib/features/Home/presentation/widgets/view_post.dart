@@ -1,9 +1,9 @@
-import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
+import '../../../../generated/l10n.dart';
 import '../../data/post_model.dart';
 
 class ViewPost extends StatelessWidget {

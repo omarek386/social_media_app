@@ -1,4 +1,3 @@
-import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/cach_keys.dart';
@@ -7,6 +6,7 @@ import '../../../../core/services/database/cache_helper.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 
 class AddPostButton extends StatelessWidget {
   const AddPostButton({
@@ -27,8 +27,9 @@ class AddPostButton extends StatelessWidget {
                 NetworkImage(CacheHelper.getData(key: imageUrlKey)),
           ),
           Positioned(
-            right: context.screenWidth / 20,
+            right: !isArabic() ? context.screenWidth / 20 : null,
             bottom: -context.screenWidth / 20,
+            left: isArabic() ? context.screenWidth / 20 : null,
             child: GestureDetector(
               onTap: () {
                 Navigator.of(context).pushNamed(Routes.addPost);
@@ -39,11 +40,19 @@ class AddPostButton extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: theme.kSecondaryColor,
-                  borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(context.screenWidth / 20),
-                    bottomRight: Radius.circular(context.screenWidth / 20),
-                    topRight: Radius.circular(context.screenWidth / 20),
-                  ),
+                  borderRadius: !isArabic()
+                      ? BorderRadius.only(
+                          bottomLeft: Radius.circular(context.screenWidth / 20),
+                          bottomRight:
+                              Radius.circular(context.screenWidth / 20),
+                          topRight: Radius.circular(context.screenWidth / 20),
+                        )
+                      : BorderRadius.only(
+                          bottomLeft: Radius.circular(context.screenWidth / 20),
+                          bottomRight:
+                              Radius.circular(context.screenWidth / 20),
+                          topLeft: Radius.circular(context.screenWidth / 20),
+                        ),
                 ),
                 child: Text(
                   S.of(context).whatIsOnYourMind,

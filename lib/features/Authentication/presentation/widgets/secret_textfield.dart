@@ -1,11 +1,10 @@
-import 'package:easy_learn/generated/l10n.dart';
-
-import '../../../../core/utils/media_query.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 
 class SecretTextField extends StatefulWidget {
   const SecretTextField({

@@ -1,8 +1,8 @@
-import 'media_query.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../themes/theme_class.dart';
+import 'media_query.dart';
 import 'utils.dart';
 
 class CustomButton extends StatelessWidget {

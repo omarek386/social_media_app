@@ -1,5 +1,6 @@
-import '../../../../core/utils/media_query.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/utils/media_query.dart';
 
 class ProfileImage extends StatelessWidget {
   const ProfileImage({

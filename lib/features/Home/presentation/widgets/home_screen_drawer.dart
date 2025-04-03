@@ -1,4 +1,3 @@
-import 'package:easy_learn/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:stylish_dialog/stylish_dialog.dart';
 import 'package:toggle_switch/toggle_switch.dart';
@@ -10,6 +9,7 @@ import '../../../../core/services/database/cache_helper.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 
 class HomeScreenDrawer extends StatelessWidget {
   const HomeScreenDrawer({
@@ -59,13 +59,14 @@ class HomeScreenDrawer extends StatelessWidget {
               Navigator.of(context).pushNamed(Routes.editProfile);
             },
           ),
+          ChangeTheme(theme: theme),
           ListTile(
             leading: const Icon(
-              Icons.style,
+              Icons.translate_outlined,
               color: Colors.black,
             ),
             title: Text(
-              S.of(context).changeTheme,
+              S.of(context).changeLanguage,
               style: TextStyle(
                 color: Colors.black,
                 fontSize: context.screenWidth / 20,
@@ -77,35 +78,32 @@ class HomeScreenDrawer extends StatelessWidget {
               // initialLabelIndex: theme.isDarkMode ? 1 : 0,
               totalSwitches: 2,
               // labels: const ['Light', 'Dark'],
-              icons: [
-                Icons.wb_sunny,
-                Icons.nightlight,
-              ],
-              inactiveBgColor: theme.hintText,
 
+              inactiveBgColor: theme.hintText,
+              labels: ['En', 'Ar'],
               activeFgColor: Colors.black,
               activeBgColors: [
                 [theme.kThirdColor],
                 [theme.kThirdColor],
               ],
-              initialLabelIndex: CacheHelper.getData(key: isDarkModeKey) == null
+              initialLabelIndex: CacheHelper.getData(key: isArabicKey) == null
                   ? 0
-                  : (CacheHelper.getData(key: isDarkModeKey) ? 1 : 0),
+                  : (CacheHelper.getData(key: isArabicKey) ? 1 : 0),
               onToggle: (index) {
                 if (index == 0) {
-                  CacheHelper.saveData(key: isDarkModeKey, value: false);
+                  CacheHelper.saveData(key: isArabicKey, value: false);
                   StylishDialog(
                           context: context,
                           alertType: StylishDialogType.INFO,
-                          title: Text(S.of(context).themeChanged),
+                          title: Text(S.of(context).languageChanged),
                           content: Text(S.of(context).needToRestart))
                       .show();
                 } else {
-                  CacheHelper.saveData(key: isDarkModeKey, value: true);
+                  CacheHelper.saveData(key: isArabicKey, value: true);
                   StylishDialog(
                           context: context,
                           alertType: StylishDialogType.INFO,
-                          title: Text(S.of(context).themeChanged),
+                          title: Text(S.of(context).languageChanged),
                           content: Text(S.of(context).needToRestart))
                       .show();
                 }
@@ -119,7 +117,7 @@ class HomeScreenDrawer extends StatelessWidget {
               color: Colors.black,
             ),
             title: Text(
-              'Logout',
+              S.of(context).logout,
               style: TextStyle(
                 color: Colors.black,
                 fontSize: context.screenWidth / 20,
@@ -134,6 +132,73 @@ class HomeScreenDrawer extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class ChangeTheme extends StatelessWidget {
+  const ChangeTheme({
+    super.key,
+    required this.theme,
+  });
+
+  final ThemeClass theme;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: const Icon(
+        Icons.style,
+        color: Colors.black,
+      ),
+      title: Text(
+        S.of(context).changeTheme,
+        style: TextStyle(
+          color: Colors.black,
+          fontSize: context.screenWidth / 20,
+        ),
+      ),
+      trailing: ToggleSwitch(
+        minWidth: context.screenWidth / 10,
+        minHeight: context.screenHeight / 20,
+        // initialLabelIndex: theme.isDarkMode ? 1 : 0,
+        totalSwitches: 2,
+        // labels: const ['Light', 'Dark'],
+        icons: [
+          Icons.wb_sunny,
+          Icons.nightlight,
+        ],
+        inactiveBgColor: theme.hintText,
+
+        activeFgColor: Colors.black,
+        activeBgColors: [
+          [theme.kThirdColor],
+          [theme.kThirdColor],
+        ],
+        initialLabelIndex: CacheHelper.getData(key: isDarkModeKey) == null
+            ? 0
+            : (CacheHelper.getData(key: isDarkModeKey) ? 1 : 0),
+        onToggle: (index) {
+          if (index == 0) {
+            CacheHelper.saveData(key: isDarkModeKey, value: false);
+            StylishDialog(
+                    context: context,
+                    alertType: StylishDialogType.INFO,
+                    title: Text(S.of(context).themeChanged),
+                    content: Text(S.of(context).needToRestart))
+                .show();
+          } else {
+            CacheHelper.saveData(key: isDarkModeKey, value: true);
+            StylishDialog(
+                    context: context,
+                    alertType: StylishDialogType.INFO,
+                    title: Text(S.of(context).themeChanged),
+                    content: Text(S.of(context).needToRestart))
+                .show();
+          }
+        },
+      ),
+      onTap: () {},
     );
   }
 }

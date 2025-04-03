@@ -66,5 +66,8 @@
   "postedOn": "نشر في",
   "noMessages": "لا توجد رسائل",
   "users": "المستخدمون",
-  "typeMessage": "اكتب رسالة"
+  "typeMessage": "اكتب رسالة",
+  "changeLanguage": "تغيير اللغة",
+  "logout": "تسجيل الخروج",
+  "languageChanged": "تم تغيير اللغة"
 }
