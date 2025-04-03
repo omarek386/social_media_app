@@ -44,7 +44,7 @@ class NormalTextfield extends StatelessWidget {
         ),
         TextFormField(
           style: TextStyle(
-            color: theme.inputTextColor,
+            color: const Color(0xffBBE1FA),
             fontSize: context.screenWidth / 25,
             fontFamily: kBodyfont,
           ),
@@ -71,7 +71,7 @@ class NormalTextfield extends StatelessWidget {
             ),
             hintText: hint,
             hintStyle: TextStyle(
-              color: theme.inputTextColor,
+              color: const Color(0xffBBE1FA),
               fontSize: context.screenWidth / 25,
               fontFamily: kBodyfont,
             ),

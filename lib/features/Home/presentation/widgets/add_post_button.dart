@@ -23,8 +23,10 @@ class AddPostButton extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: context.screenWidth / 10,
-            backgroundImage:
-                NetworkImage(CacheHelper.getData(key: imageUrlKey)),
+            backgroundImage: CacheHelper.getData(key: imageUrlKey) == null ||
+                    CacheHelper.getData(key: imageUrlKey) == ''
+                ? const AssetImage('assets/images/avatar.png')
+                : NetworkImage(CacheHelper.getData(key: imageUrlKey)),
           ),
           Positioned(
             right: !isArabic() ? context.screenWidth / 20 : null,
@@ -57,8 +59,10 @@ class AddPostButton extends StatelessWidget {
                 child: Text(
                   S.of(context).whatIsOnYourMind,
                   style: TextStyle(
+                    color: const Color(0xffBBE1FA),
                     fontSize: context.screenWidth / 20,
                     fontFamily: kBodyfont,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),

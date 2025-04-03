@@ -75,7 +75,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "oldPassword": MessageLookupByLibrary.simpleMessage("كلمة المرور القديمة"),
     "onBoardingButton": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
     "onBoardingDescription1": MessageLookupByLibrary.simpleMessage(
-      "انضم إلى مجتمع Easy Learn Academy وابقَ على اتصال مع الطلاب والخبراء في مجالات مثل فلاتر، التطوير الكامل، الأمن السيبراني، الواجهة الأمامية، الخلفية والمزيد.",
+      "انضم إلى مجتمع Khalifa Learn Academy وابقَ على اتصال مع الطلاب والخبراء في مجالات مثل فلاتر، التطوير الكامل، الأمن السيبراني، الواجهة الأمامية، الخلفية والمزيد.",
     ),
     "onBoardingDescription2": MessageLookupByLibrary.simpleMessage(
       "تواصل مع زملائك عبر المنشورات والمحادثات، وابقَ على اطلاع على آخر الأخبار والدورات.",

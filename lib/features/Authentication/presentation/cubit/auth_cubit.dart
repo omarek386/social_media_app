@@ -151,4 +151,17 @@ class AuthCubit extends Cubit<AuthState> {
     }
     return null;
   }
+
+  signInWithGoogle() async {
+    emit(AuthSignInLoading());
+    Either<UserModel, String> response = await authRepo.signInWithGoogle();
+    response.fold(
+      (user) {
+        emit(AuthSignInSuccess());
+      },
+      (message) {
+        emit(AuthSignInFailed(message));
+      },
+    );
+  }
 }

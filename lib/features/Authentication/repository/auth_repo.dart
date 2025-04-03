@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -65,6 +66,47 @@ class AuthRepo {
       await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
+      );
+      await users.add(user.toMap()); //* add user to firestore
+      await _firebaseAuth.currentUser!.sendEmailVerification();
+
+      return left(user);
+    } on FirebaseAuthException catch (e) {
+      log(e.toString());
+      return right(e.message!);
+    } catch (e) {
+      log(e.toString());
+
+      return right(e.toString());
+    }
+  }
+
+  Future<Either<UserModel, String>> signInWithGoogle() async {
+    try {
+      final GoogleSignIn googleSignIn = GoogleSignIn();
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      if (googleUser == null) {
+        return right('Google sign-in aborted');
+      }
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+      final AuthCredential credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+      await _firebaseAuth.signInWithCredential(credential);
+      Position position = await Geolocation.getCurrentPosition();
+      String address = await Geolocation.getFullAddress(position);
+      UserModel user = UserModel(
+        email: googleUser.email,
+        password: '',
+        name: googleUser.displayName ?? '',
+        phoneNumber: '',
+        userType: 'student',
+        profileImage: googleUser.photoUrl ?? '',
+        latitude: position.latitude,
+        longitude: position.longitude,
+        address: address,
       );
       await users.add(user.toMap()); //* add user to firestore
       await _firebaseAuth.currentUser!.sendEmailVerification();

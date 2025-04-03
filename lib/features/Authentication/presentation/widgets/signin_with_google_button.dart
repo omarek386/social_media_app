@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../generated/l10n.dart';
+import '../cubit/auth_cubit.dart';
 
 class SigninWithGoogleButton extends StatelessWidget {
   const SigninWithGoogleButton({
@@ -21,7 +23,9 @@ class SigninWithGoogleButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(15.r),
       ),
       color: theme.kSecondaryColor,
-      onPressed: () {},
+      onPressed: () async {
+        await context.read<AuthCubit>().signInWithGoogle();
+      },
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

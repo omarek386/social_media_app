@@ -40,6 +40,7 @@ class SendMessageWidget extends StatelessWidget {
             Text(
               message,
               style: TextStyle(
+                color: Colors.black,
                 fontSize: 15.sp,
                 fontFamily: kBodyfont,
               ),

@@ -77,7 +77,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "oldPassword": MessageLookupByLibrary.simpleMessage("Old Password"),
     "onBoardingButton": MessageLookupByLibrary.simpleMessage("Get Started"),
     "onBoardingDescription1": MessageLookupByLibrary.simpleMessage(
-      "Join the Easy Learn Academy community and stay connected with fellow students and experts in fields like Flutter, Full Stack, Cybersecurity, Frontend, Backend, and more.",
+      "Join Khalifa Learn Academy community and stay connected with fellow students and experts in fields like Flutter, Full Stack, Cybersecurity, Frontend, Backend, and more.",
     ),
     "onBoardingDescription2": MessageLookupByLibrary.simpleMessage(
       "Connect with your peers through posts and chats, and stay updated with the latest news and courses.",

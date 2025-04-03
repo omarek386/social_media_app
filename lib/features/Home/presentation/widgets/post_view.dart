@@ -27,7 +27,9 @@ class PostView extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: context.screenWidth / 15,
-                  backgroundImage: NetworkImage(postModel.userImageUrl),
+                  backgroundImage: postModel.userImageUrl == ''
+                      ? const AssetImage('assets/images/avatar.png')
+                      : NetworkImage(postModel.userImageUrl),
                 ),
               ],
             ),

@@ -15,7 +15,7 @@ enum ThemeClass {
     kThirdColor: Color(0xff0F4C75),
     inputTextColor: Color(0xffBBE1FA),
     kBGColor: Color(0xff1B262C),
-    hintText: Color.fromARGB(255, 194, 194, 194),
+    hintText: Color.fromARGB(255, 97, 97, 97),
   );
 
   final Color kPrimaryColor;

@@ -1,5 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/cach_keys.dart';
+import '../../../../core/services/database/cache_helper.dart';
 import '../../../../core/utils/media_query.dart';
 
 class ProfileImage extends StatelessWidget {
@@ -11,13 +15,13 @@ class ProfileImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    log('imageUrl: ${CacheHelper.getData(key: imageUrlKey)}');
     return CircleAvatar(
       radius: context.screenWidth / 5,
-      backgroundImage: imageUrl == null
-          ? const AssetImage(
-              "assets/images/avatar.png",
-            )
-          : NetworkImage(imageUrl!),
+      backgroundImage: CacheHelper.getData(key: imageUrlKey) == null ||
+              CacheHelper.getData(key: imageUrlKey) == ''
+          ? const AssetImage('assets/images/avatar.png')
+          : NetworkImage(CacheHelper.getData(key: imageUrlKey)),
     );
   }
 }

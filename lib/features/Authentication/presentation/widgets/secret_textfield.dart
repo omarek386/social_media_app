@@ -52,7 +52,7 @@ class _SecretTextFieldState extends State<SecretTextField> {
         ),
         TextFormField(
           style: TextStyle(
-            color: widget.theme.inputTextColor,
+            color: const Color(0xffBBE1FA),
             fontSize: context.screenWidth / 25,
             fontFamily: kBodyfont,
           ),
@@ -79,7 +79,7 @@ class _SecretTextFieldState extends State<SecretTextField> {
             ),
             hintText: widget.hint,
             hintStyle: TextStyle(
-              color: widget.theme.inputTextColor,
+              color: const Color(0xffBBE1FA),
               fontSize: context.screenWidth / 25,
               fontFamily: kBodyfont,
             ),
