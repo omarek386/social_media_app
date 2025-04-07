@@ -81,6 +81,22 @@ class AuthRepo {
     }
   }
 
+  Future<bool> checkIfEmailExists(String email) async {
+    try {
+      final QuerySnapshot<Map<String, dynamic>> snapshot = await users
+          .where('email', isEqualTo: email)
+          .get(); //* check if email exists in firestore
+      if (snapshot.docs.isNotEmpty) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      log(e.toString());
+      return false;
+    }
+  }
+
   Future<Either<UserModel, String>> signInWithGoogle() async {
     try {
       final GoogleSignIn googleSignIn = GoogleSignIn();
@@ -108,8 +124,20 @@ class AuthRepo {
         longitude: position.longitude,
         address: address,
       );
-      await users.add(user.toMap()); //* add user to firestore
-      await _firebaseAuth.currentUser!.sendEmailVerification();
+
+      if (await checkIfEmailExists(googleUser.email)) {
+        log('Email already exists in Firestore');
+        users.doc(await AppRepo().getDocId()).update({
+          'latitude': position.latitude,
+          'longitude': position.longitude,
+          'address': address,
+          'linkedWithGoogle': true,
+        }); //* update user location in firestore
+        await AppRepo().getUserData();
+      } else {
+        await users.add(user.toMap()); //* add user to firestore
+        await _firebaseAuth.currentUser!.sendEmailVerification();
+      }
 
       return left(user);
     } on FirebaseAuthException catch (e) {
