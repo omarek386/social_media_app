@@ -11,35 +11,36 @@ A comprehensive educational social platform built with Flutter that connects stu
 <table>
   <tr>
     <td align="center">
-      <img src="screenshots/splash_screen.png" width="250" alt="Splash Screen"/><br>
+      <img src="https://github.com/user-attachments/assets/4dc2f0bf-eab1-4af5-8ef6-8091a4dce3a8" width="250" alt="Splash Screen"/><br>
       <b>Splash Screen</b>
     </td>
     <td align="center">
-      <img src="screenshots/login_screen.png" width="250" alt="Login Screen"/><br>
+      <img src="https://github.com/user-attachments/assets/0e4574b7-fa07-4e11-aba9-56a393d3060f" width="250" alt="Login Screen"/><br>
       <b>Login Screen</b>
     </td>
     <td align="center">
-      <img src="screenshots/register_screen.png" width="250" alt="Register Screen"/><br>
+      <img src="https://github.com/user-attachments/assets/bfb32600-0c92-494b-8083-2b744418dd71" width="250" alt="Register Screen"/><br>
       <b>Register Screen</b>
     </td>
   </tr>
 </table>
+
 
 ### 🏠 Main App Screens
 
 <table>
   <tr>
     <td align="center">
-      <img src="screenshots/home_screen.png" width="250" alt="Home Screen"/><br>
+      <img src="https://github.com/user-attachments/assets/4b9b8955-27c3-4adf-a39d-2e069f297741" width="250" alt="Home Screen"/><br>
       <b>Home Feed</b>
     </td>
     <td align="center">
-      <img src="screenshots/profile_screen.png" width="250" alt="Profile Screen"/><br>
-      <b>User Profile</b>
+      <img src="https://github.com/user-attachments/assets/0b58758d-9c1e-4a2e-81ef-698445d47a15" width="250" alt="Chat List"/><br>
+      <b>Chat List</b>
     </td>
     <td align="center">
-      <img src="screenshots/chat_list_screen.png" width="250" alt="Chat List"/><br>
-      <b>Chat List</b>
+      <img src="https://github.com/user-attachments/assets/1dc04c0b-102f-410e-9b09-a6733146aa52" width="250" alt="Profile Screen"/><br>
+      <b>User Profile</b>
     </td>
   </tr>
 </table>
