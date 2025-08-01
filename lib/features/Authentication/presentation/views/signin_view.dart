@@ -1,12 +1,5 @@
 import 'dart:developer';
 
-import '../../../../core/utils/custom_button.dart';
-import '../../../../core/utils/utils.dart';
-import '../cubit/auth_cubit.dart';
-import '../widgets/normal_textfield.dart';
-import '../widgets/secret_textfield.dart';
-import '../widgets/signin_with_google_button.dart';
-import '../widgets/signup_from_signin.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,9 +7,21 @@ import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:stylish_dialog/stylish_dialog.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/custom_button.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
+import '../cubit/auth_cubit.dart';
+import '../widgets/normal_textfield.dart';
+import '../widgets/secret_textfield.dart';
+import '../widgets/signin_with_google_button.dart';
+import '../widgets/signup_from_signin.dart';
 
 class SigninView extends StatefulWidget {
-  const SigninView({super.key});
+  const SigninView({super.key, required this.theme});
+
+  final ThemeClass theme;
   @override
   State<SigninView> createState() => _SigninViewState();
 }
@@ -40,29 +45,29 @@ class _SigninViewState extends State<SigninView> {
             StylishDialog(
               context: context,
               alertType: StylishDialogType.SUCCESS,
-              title: const Text('Success'),
-              content: const Text('You have successfully signed in'),
+              title: Text(S.of(context).success),
+              content: Text(S.of(context).signInSuccess),
             ).show();
           } else {
             StylishDialog(
               context: context,
               alertType: StylishDialogType.INFO,
-              title: const Text('oops!'),
-              content: const Text('Please verify your email'),
+              title: Text(S.of(context).oops),
+              content: Text(S.of(context).verifyEmail),
             ).show();
           }
         } else if (state is AuthSignInFailed) {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: const Text('Error'),
+            title: Text(S.of(context).error),
             content: Text(state.message),
           ).show();
         } else if (state is AuthLocationFailed) {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: const Text('Error'),
+            title: Text(S.of(context).error),
             content: Text(state.message),
           ).show();
         }
@@ -70,15 +75,15 @@ class _SigninViewState extends State<SigninView> {
       builder: (context, state) {
         return ModalProgressHUD(
           inAsyncCall: state is AuthSignInLoading,
-          progressIndicator: const CircularProgressIndicator(
-            color: kPrimaryColor,
+          progressIndicator: CircularProgressIndicator(
+            color: widget.theme.kPrimaryColor,
           ),
           child: Scaffold(
-            backgroundColor: kBGColor,
+            backgroundColor: widget.theme.kBGColor,
             body: Padding(
               padding: EdgeInsets.only(
-                left: ScreenSize.width / 30,
-                right: ScreenSize.width / 30,
+                left: context.screenWidth / 30,
+                right: context.screenWidth / 30,
               ),
               child: SingleChildScrollView(
                 child: Form(
@@ -86,24 +91,24 @@ class _SigninViewState extends State<SigninView> {
                   child: Column(
                     children: [
                       SizedBox(
-                        height: ScreenSize.height / 15,
+                        height: context.screenHeight / 15,
                       ),
                       Image.asset(
                         "assets/images/demo.png",
-                        width: ScreenSize.width / 1.3,
-                        height: ScreenSize.height / 4,
+                        width: context.screenWidth / 1.3,
+                        height: context.screenHeight / 4,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 30,
+                        height: context.screenHeight / 30,
                       ),
                       //* Sign In Text
                       Row(
                         children: [
                           Text(
-                            "Sign In",
+                            S.of(context).signIn,
                             style: TextStyle(
-                              color: kPrimaryColor,
-                              fontSize: ScreenSize.width / 10,
+                              color: widget.theme.kPrimaryColor,
+                              fontSize: context.screenWidth / 10,
                               fontWeight: FontWeight.bold,
                               fontFamily: kHeaderfont,
                             ),
@@ -111,35 +116,37 @@ class _SigninViewState extends State<SigninView> {
                         ],
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                       //* Email Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().emailIN,
                         formKey: context.read<AuthCubit>().emailKeyIN,
-                        label: "Email",
+                        label: S.of(context).email,
                         type: TextInputType.emailAddress,
-                        hint: "Enter your email",
+                        hint: S.of(context).hintEmail,
                         validator: context.read<AuthCubit>().emailValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                       //* Password Textfield
                       SecretTextField(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().passwordIN,
                         formKey: context.read<AuthCubit>().passwordKeyIN,
-                        label: "Password",
+                        label: S.of(context).password,
                         type: TextInputType.visiblePassword,
-                        hint: "Enter your password",
+                        hint: S.of(context).hintPassword,
                         validator: context.read<AuthCubit>().passwordValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                       //* Sign In Button
                       CustomButton(
-                        text: "Sign In",
+                        text: S.of(context).signIn,
                         onTap: () {
                           log("Sign In button pressed"); // Debugging print
                           if (_formKey.currentState!.validate()) {
@@ -149,17 +156,22 @@ class _SigninViewState extends State<SigninView> {
                             log("Form is invalid"); // Debugging print
                           }
                         },
+                        theme: widget.theme,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
-                      const SigninWithGoogleButton(),
-                      SizedBox(
-                        height: ScreenSize.height / 20,
+                      SigninWithGoogleButton(
+                        theme: widget.theme,
                       ),
-                      const SignupFromSignin(),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
+                      ),
+                      SignupFromSignin(
+                        theme: widget.theme,
+                      ),
+                      SizedBox(
+                        height: context.screenHeight / 20,
                       ),
                     ],
                   ),

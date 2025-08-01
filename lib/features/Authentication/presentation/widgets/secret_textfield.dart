@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
-
-import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 
 class SecretTextField extends StatefulWidget {
   const SecretTextField({
@@ -11,11 +14,13 @@ class SecretTextField extends StatefulWidget {
     required this.hint,
     required this.label,
     required this.type,
+    required this.theme,
     this.validator,
   });
   final TextEditingController controller;
   final GlobalKey<FormState> formKey;
   final String hint;
+  final ThemeClass theme;
   final String label;
   final TextInputType type;
   final String? Function(String?)? validator;
@@ -35,51 +40,53 @@ class _SecretTextFieldState extends State<SecretTextField> {
             Text(
               widget.label,
               style: TextStyle(
-                color: kPrimaryColor,
-                fontSize: ScreenSize.width / 20,
+                color: widget.theme.inputTextColor,
+                fontSize: context.screenWidth / 20,
                 fontFamily: kBodyfont,
               ),
             ),
           ],
         ),
         SizedBox(
-          height: ScreenSize.height / 60,
+          height: context.screenHeight / 60,
         ),
         TextFormField(
-          obscureText: isObscure,
-          cursorColor: kPrimaryColor,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: const Color(0xffBBE1FA),
+            fontSize: context.screenWidth / 25,
+            fontFamily: kBodyfont,
           ),
+          obscureText: isObscure,
+          cursorColor: widget.theme.kPrimaryColor,
           keyboardType: widget.type,
           controller: widget.controller,
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
-                color: kPrimaryColor,
-                width: ScreenSize.width / 250,
+                color: widget.theme.kPrimaryColor,
+                width: context.screenWidth / 250,
               ),
               borderRadius: BorderRadius.circular(
-                ScreenSize.width / 40,
+                context.screenWidth / 40,
               ),
             ),
-            fillColor: kThirdColor,
+            fillColor: widget.theme.kThirdColor,
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                ScreenSize.width / 40,
+                context.screenWidth / 40,
               ),
             ),
             hintText: widget.hint,
             hintStyle: TextStyle(
-              color: kBGColor,
-              fontSize: ScreenSize.width / 25,
+              color: const Color(0xffBBE1FA),
+              fontSize: context.screenWidth / 25,
               fontFamily: kBodyfont,
             ),
             suffixIcon: IconButton(
               icon: Icon(
                 isObscure ? Icons.visibility_off : Icons.visibility,
-                color: kPrimaryColor,
+                color: widget.theme.kPrimaryColor,
               ),
               onPressed: () {
                 setState(() {
@@ -93,10 +100,10 @@ class _SecretTextFieldState extends State<SecretTextField> {
               print("Password validator called with value: $value");
             } // Debugging print
             if (value == null || value.isEmpty) {
-              return 'Please enter your password';
+              return S.of(context).hintConfirmPassword;
             }
             if (value.length < 8) {
-              return 'Password must be at least 8 characters';
+              return S.of(context).passwordError;
             }
             return null;
           },

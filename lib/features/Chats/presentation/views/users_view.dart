@@ -1,26 +1,25 @@
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Chats/presentation/cubit/chat_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
+import '../cubit/chat_cubit.dart';
 
 class UsersView extends StatelessWidget {
-  const UsersView({super.key});
+  const UsersView({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: kBGColor,
+        backgroundColor: theme.kBGColor,
         appBar: AppBar(
-          backgroundColor: kBGColor,
-          iconTheme: const IconThemeData(color: Colors.white),
-          title: Text('Users',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 25.sp,
-                  fontFamily: kHeaderfont)),
+          backgroundColor: theme.kBGColor,
+          title: Text(S.of(context).users,
+              style: TextStyle(fontSize: 25.sp, fontFamily: kHeaderfont)),
           centerTitle: true,
         ),
         body: FutureBuilder(
@@ -44,7 +43,6 @@ class UsersView extends StatelessWidget {
                     title: Text(
                       snapshot.data![index].name,
                       style: TextStyle(
-                        color: Colors.white,
                         fontSize: 20.sp,
                         fontFamily: kBodyfont,
                       ),
@@ -52,7 +50,6 @@ class UsersView extends StatelessWidget {
                     subtitle: Text(
                       snapshot.data![index].email,
                       style: TextStyle(
-                        color: Colors.white,
                         fontSize: 15.sp,
                         fontFamily: kBodyfont,
                       ),

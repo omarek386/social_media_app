@@ -1,10 +1,10 @@
-import 'package:easy_learn/features/Chats/data/message_model.dart';
-import 'package:easy_learn/features/Chats/repository/chat_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../Authentication/data/user_model.dart';
 import '../../data/active_chat_model.dart';
+import '../../data/message_model.dart';
+import '../../repository/chat_repo.dart';
 
 part 'chat_state.dart';
 

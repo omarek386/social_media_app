@@ -1,10 +1,9 @@
-import 'package:easy_learn/core/router/routes.dart';
-import 'package:easy_learn/features/Home/data/post_model.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/utils/utils.dart';
-import 'package:flutter/material.dart';
-
+import '../../../../core/router/routes.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../data/post_model.dart';
 import '../cubit/post_cubit.dart';
 
 class LikeAndCommentWIdget extends StatefulWidget {
@@ -55,26 +54,24 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
           },
           icon: Icon(
             isLiked ? Icons.favorite : Icons.favorite_border,
-            color: isLiked ? Colors.red : Colors.white,
+            color: isLiked ? Colors.red : null,
           ),
         ),
         SizedBox(
-          width: ScreenSize.width / 60,
+          width: context.screenWidth / 60,
         ),
         Text(
           likeCount.toString(),
           style: TextStyle(
-            color: Colors.white,
-            fontSize: ScreenSize.width / 25,
+            fontSize: context.screenWidth / 25,
           ),
         ),
         SizedBox(
-          width: ScreenSize.width / 10,
+          width: context.screenWidth / 10,
         ),
         IconButton(
           icon: const Icon(
             Icons.comment,
-            color: Colors.white,
           ),
           onPressed: () {
             Navigator.pushNamed(
@@ -85,13 +82,12 @@ class _LikeAndCommentWIdgetState extends State<LikeAndCommentWIdget> {
           },
         ),
         SizedBox(
-          width: ScreenSize.width / 60,
+          width: context.screenWidth / 60,
         ),
         Text(
           widget.postModel.comments.toString(),
           style: TextStyle(
-            color: Colors.white,
-            fontSize: ScreenSize.width / 25,
+            fontSize: context.screenWidth / 25,
           ),
         ),
       ],

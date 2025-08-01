@@ -1,16 +1,21 @@
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Home/data/post_model.dart';
-import 'package:easy_learn/features/Home/presentation/cubit/post_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../../../generated/l10n.dart';
+import '../../data/post_model.dart';
+import '../cubit/post_cubit.dart';
 
 class AddCommentSectionWidget extends StatelessWidget {
   const AddCommentSectionWidget({
     super.key,
     required this.postModel,
+    required this.theme,
   });
 
   final PostModel postModel;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -18,37 +23,35 @@ class AddCommentSectionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Comments :',
+          S.of(context).comments,
           style: TextStyle(
-            color: Colors.white,
-            fontSize: ScreenSize.width / 20,
+            fontSize: context.screenWidth / 20,
             fontWeight: FontWeight.bold,
           ),
         ),
         SizedBox(
-          height: ScreenSize.height / 120,
+          height: context.screenHeight / 120,
         ),
         TextField(
           controller: context.read<PostCubit>().commentController,
           maxLines: 2,
           style: TextStyle(
-            color: Colors.white,
-            fontSize: ScreenSize.width / 25,
+            fontSize: context.screenWidth / 25,
           ),
-          cursorColor: kPrimaryColor,
+          cursorColor: theme.kPrimaryColor,
           decoration: InputDecoration(
-            hintText: 'Add a comment',
+            hintText: S.of(context).addComment,
             hintStyle: TextStyle(
-              color: Colors.grey.shade300,
-              fontSize: ScreenSize.width / 25,
+              color: theme.hintText,
+              fontSize: context.screenWidth / 25,
             ),
             border: InputBorder.none,
             contentPadding:
-                EdgeInsets.symmetric(vertical: ScreenSize.height / 80),
+                EdgeInsets.symmetric(vertical: context.screenHeight / 80),
             suffixIcon: IconButton(
-              icon: const Icon(
+              icon: Icon(
                 Icons.send,
-                color: kPrimaryColor,
+                color: theme.kPrimaryColor,
               ),
               onPressed: () {
                 context.read<PostCubit>().addComment(

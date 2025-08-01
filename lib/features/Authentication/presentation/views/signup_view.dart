@@ -1,19 +1,25 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
+import 'package:stylish_dialog/stylish_dialog.dart';
+
 import '../../../../core/router/routes.dart';
+import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/custom_button.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 import '../cubit/auth_cubit.dart';
 import '../widgets/normal_textfield.dart';
 import '../widgets/radio_type.dart';
 import '../widgets/secret_textfield.dart';
 import '../widgets/signin_from_signup.dart';
 import '../widgets/signup_image.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
-import 'package:stylish_dialog/stylish_dialog.dart';
 
 class SignupView extends StatefulWidget {
-  const SignupView({super.key});
+  const SignupView({super.key, required this.theme});
+  final ThemeClass theme;
+
   @override
   State<SignupView> createState() => _SignupViewState();
 }
@@ -29,15 +35,15 @@ class _SignupViewState extends State<SignupView> {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.SUCCESS,
-            title: const Text('Success'),
-            content: const Text('You have successfully signed in'),
+            title: Text(S.of(context).success),
+            content: Text(S.of(context).signUpSuccess),
           ).show();
           Navigator.pushNamed(context, Routes.login);
         } else if (state is AuthSignUpFailed) {
           StylishDialog(
             context: context,
             alertType: StylishDialogType.ERROR,
-            title: const Text('Error'),
+            title: Text(S.of(context).error),
             content: Text(state.message),
           ).show();
         }
@@ -46,15 +52,15 @@ class _SignupViewState extends State<SignupView> {
         return ModalProgressHUD(
           inAsyncCall:
               state is AuthSignUpLoading || state is AuthPickImageLoading,
-          progressIndicator: const CircularProgressIndicator(
-            color: kPrimaryColor,
+          progressIndicator: CircularProgressIndicator(
+            color: widget.theme.kPrimaryColor,
           ),
           child: Scaffold(
-            backgroundColor: kBGColor,
+            backgroundColor: widget.theme.kBGColor,
             body: Padding(
               padding: EdgeInsets.only(
-                left: ScreenSize.width / 30,
-                right: ScreenSize.width / 30,
+                left: context.screenWidth / 30,
+                right: context.screenWidth / 30,
               ),
               child: SingleChildScrollView(
                 child: Form(
@@ -62,21 +68,23 @@ class _SignupViewState extends State<SignupView> {
                   child: Column(
                     children: [
                       SizedBox(
-                        height: ScreenSize.height / 15,
+                        height: context.screenHeight / 15,
                       ),
                       // ignore: prefer_const_constructors
-                      SignupImage(),
+                      SignupImage(
+                        theme: widget.theme,
+                      ),
                       SizedBox(
-                        height: ScreenSize.height / 30,
+                        height: context.screenHeight / 30,
                       ),
                       //* Sign Up Text
                       Row(
                         children: [
                           Text(
-                            "Sign UP",
+                            S.of(context).signUp,
                             style: TextStyle(
-                              color: kPrimaryColor,
-                              fontSize: ScreenSize.width / 10,
+                              color: widget.theme.kPrimaryColor,
+                              fontSize: context.screenWidth / 10,
                               fontWeight: FontWeight.bold,
                               fontFamily: kHeaderfont,
                             ),
@@ -84,63 +92,68 @@ class _SignupViewState extends State<SignupView> {
                         ],
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                       //* Name Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().nameUP,
                         type: TextInputType.name,
-                        label: "Name",
+                        label: S.of(context).name,
                         formKey: context.read<AuthCubit>().nameKey,
-                        hint: "Enter your name",
+                        hint: S.of(context).enterName,
                         validator: context.read<AuthCubit>().nameValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                       //* Phone Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().phoneUP,
                         type: TextInputType.phone,
-                        label: "Phone Number",
+                        label: S.of(context).labelPhone,
                         formKey: context.read<AuthCubit>().phoneKey,
-                        hint: "Enter your phone number",
+                        hint: S.of(context).hintPhone,
                         validator:
                             context.read<AuthCubit>().phoneNumberValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                       //* Email Textfield
                       NormalTextfield(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().emailUP,
                         type: TextInputType.emailAddress,
-                        label: "Email",
+                        label: S.of(context).email,
                         formKey: context.read<AuthCubit>().emailKey,
-                        hint: "Enter your email",
+                        hint: S.of(context).hintEmail,
                         validator: context.read<AuthCubit>().emailValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                       //* Password Textfield
                       SecretTextField(
+                        theme: widget.theme,
                         controller: context.read<AuthCubit>().passwordUP,
                         formKey: context.read<AuthCubit>().passwordKey,
-                        hint: "Enter your password",
-                        label: "Password",
+                        hint: S.of(context).hintPassword,
+                        label: S.of(context).password,
                         type: TextInputType.visiblePassword,
                         validator: context.read<AuthCubit>().passwordValidator,
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 15,
+                        height: context.screenHeight / 15,
                       ),
                       //* Radio Buttons
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           RadioTypeWidget(
-                            title: "Student",
+                            theme: widget.theme,
+                            title: S.of(context).student,
                             userType: context.read<AuthCubit>().userType,
                             onChange: (value) {
                               setState(() {
@@ -149,7 +162,8 @@ class _SignupViewState extends State<SignupView> {
                             },
                           ),
                           RadioTypeWidget(
-                            title: "Instructor",
+                            theme: widget.theme,
+                            title: S.of(context).instructor,
                             userType: context.read<AuthCubit>().userType,
                             onChange: (value) {
                               setState(() {
@@ -158,7 +172,8 @@ class _SignupViewState extends State<SignupView> {
                             },
                           ),
                           RadioTypeWidget(
-                            title: "Graduated",
+                            theme: widget.theme,
+                            title: S.of(context).graduated,
                             userType: context.read<AuthCubit>().userType,
                             onChange: (value) {
                               setState(() {
@@ -169,11 +184,12 @@ class _SignupViewState extends State<SignupView> {
                         ],
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                       //* Sign Up Button
                       CustomButton(
-                        text: "Sign Up",
+                        theme: widget.theme,
+                        text: S.of(context).signUp,
                         onTap: () {
                           // First validate form fields
                           if (_formKey.currentState!.validate()) {
@@ -181,8 +197,8 @@ class _SignupViewState extends State<SignupView> {
                             if (context.read<AuthCubit>().userType == null) {
                               // Show error message if no user type is selected
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Please select a user type'),
+                                SnackBar(
+                                  content: Text(S.of(context).selectUserError),
                                   backgroundColor: Colors.red,
                                 ),
                               );
@@ -190,8 +206,9 @@ class _SignupViewState extends State<SignupView> {
                               // All validations passed, proceed with signup
                               if (context.read<AuthCubit>().image == null) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Please select an image'),
+                                  SnackBar(
+                                    content:
+                                        Text(S.of(context).selectImageError),
                                     backgroundColor: Colors.red,
                                   ),
                                 );
@@ -203,11 +220,13 @@ class _SignupViewState extends State<SignupView> {
                         },
                       ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
-                      const SigninFromSignup(),
+                      SigninFromSignup(
+                        theme: widget.theme,
+                      ),
                       SizedBox(
-                        height: ScreenSize.height / 20,
+                        height: context.screenHeight / 20,
                       ),
                     ],
                   ),

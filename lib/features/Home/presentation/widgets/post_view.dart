@@ -1,12 +1,18 @@
-import '../../../../core/utils/utils.dart';
-import '../../data/post_model.dart';
-import 'like_and_comment_w_idget.dart';
+import '../../../../generated/l10n.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/utils/media_query.dart';
+import '../../../../core/themes/theme_class.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../data/post_model.dart';
+import 'like_and_comment_w_idget.dart';
+
 class PostView extends StatelessWidget {
-  const PostView({super.key, required this.postModel});
+  const PostView({super.key, required this.postModel, required this.theme});
   final PostModel postModel;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -20,72 +26,73 @@ class PostView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircleAvatar(
-                  radius: ScreenSize.width / 15,
-                  backgroundImage: NetworkImage(postModel.userImageUrl),
+                  radius: context.screenWidth / 15,
+                  backgroundImage: postModel.userImageUrl == ''
+                      ? const AssetImage('assets/images/avatar.png')
+                      : NetworkImage(postModel.userImageUrl),
                 ),
               ],
             ),
             SizedBox(
-              width: ScreenSize.width / 60,
+              width: context.screenWidth / 60,
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                RichText(
-                  text: TextSpan(
+                SizedBox(
+                  height: 20.h,
+                  width: context.screenWidth / 1.3,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      TextSpan(
-                        text: '${postModel.userName} ',
+                      Text(
+                        postModel.userName,
                         style: TextStyle(
-                          color: Colors.white,
-                          fontSize: ScreenSize.width / 20,
+                          fontSize: context.screenWidth / 20,
                           fontWeight: FontWeight.bold,
+                          color: theme.inputTextColor,
                         ),
                       ),
-                      WidgetSpan(
-                        child: SizedBox(width: ScreenSize.width / 3),
-                      ),
-                      TextSpan(
-                        text: postModel.userRole,
+                      Text(
+                        postModel.userRole,
                         style: TextStyle(
-                          color: Colors.grey.shade300,
-                          fontSize: ScreenSize.width / 30,
+                          color: theme.hintText,
+                          fontSize: context.screenWidth / 30,
                         ),
                       ),
                     ],
                   ),
                 ),
                 Text(
-                  'Posted on ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
+                  '${S.of(context).postedOn} ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
                   style: TextStyle(
-                    color: Colors.grey.shade300,
-                    fontSize: ScreenSize.width / 25,
+                    color: theme.hintText,
+                    fontSize: context.screenWidth / 25,
                   ),
                 ),
                 SizedBox(
-                  height: ScreenSize.height / 120,
+                  height: context.screenHeight / 120,
                 ),
                 SizedBox(
-                  width: ScreenSize.width / 1.5,
+                  width: context.screenWidth / 1.5,
                   child: Text(
                     postModel.content,
                     style: TextStyle(
-                      color: Colors.white,
-                      fontSize: ScreenSize.width / 25,
+                      fontSize: context.screenWidth / 25,
                     ),
                   ),
                 ),
                 SizedBox(
-                  height: ScreenSize.height / 120,
+                  height: context.screenHeight / 120,
                 ),
                 if (postModel.imageUrl != '')
                   Image.network(
                     postModel.imageUrl,
-                    width: ScreenSize.width / 1.5,
+                    width: context.screenWidth / 1.5,
                     fit: BoxFit.cover,
                   ),
                 SizedBox(
-                  height: ScreenSize.height / 120,
+                  height: context.screenHeight / 120,
                 ),
                 LikeAndCommentWIdget(
                   postModel: postModel,

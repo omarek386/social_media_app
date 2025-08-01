@@ -1,14 +1,19 @@
+import 'package:flutter/material.dart';
+
 import '../../../../core/constants/cach_keys.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/services/database/cache_helper.dart';
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
-import 'package:flutter/material.dart';
+import '../../../../generated/l10n.dart';
 
 class AddPostButton extends StatelessWidget {
   const AddPostButton({
     super.key,
+    required this.theme,
   });
-
+  final ThemeClass theme;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -17,35 +22,47 @@ class AddPostButton extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           CircleAvatar(
-            radius: ScreenSize.width / 10,
-            backgroundImage:
-                NetworkImage(CacheHelper.getData(key: imageUrlKey)),
+            radius: context.screenWidth / 10,
+            backgroundImage: CacheHelper.getData(key: imageUrlKey) == null ||
+                    CacheHelper.getData(key: imageUrlKey) == ''
+                ? const AssetImage('assets/images/avatar.png')
+                : NetworkImage(CacheHelper.getData(key: imageUrlKey)),
           ),
           Positioned(
-            right: ScreenSize.width / 20,
-            bottom: -ScreenSize.width / 20,
+            right: !isArabic() ? context.screenWidth / 20 : null,
+            bottom: -context.screenWidth / 20,
+            left: isArabic() ? context.screenWidth / 20 : null,
             child: GestureDetector(
               onTap: () {
                 Navigator.of(context).pushNamed(Routes.addPost);
               },
               child: Container(
-                width: ScreenSize.width / 1.5,
-                height: ScreenSize.height / 15,
+                width: context.screenWidth / 1.5,
+                height: context.screenHeight / 15,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: kSecondaryColor,
-                  borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(ScreenSize.width / 20),
-                    bottomRight: Radius.circular(ScreenSize.width / 20),
-                    topRight: Radius.circular(ScreenSize.width / 20),
-                  ),
+                  color: theme.kSecondaryColor,
+                  borderRadius: !isArabic()
+                      ? BorderRadius.only(
+                          bottomLeft: Radius.circular(context.screenWidth / 20),
+                          bottomRight:
+                              Radius.circular(context.screenWidth / 20),
+                          topRight: Radius.circular(context.screenWidth / 20),
+                        )
+                      : BorderRadius.only(
+                          bottomLeft: Radius.circular(context.screenWidth / 20),
+                          bottomRight:
+                              Radius.circular(context.screenWidth / 20),
+                          topLeft: Radius.circular(context.screenWidth / 20),
+                        ),
                 ),
                 child: Text(
-                  'What\'s on your mind?',
+                  S.of(context).whatIsOnYourMind,
                   style: TextStyle(
-                    color: Colors.white,
-                    fontSize: ScreenSize.width / 20,
+                    color: const Color(0xffBBE1FA),
+                    fontSize: context.screenWidth / 20,
                     fontFamily: kBodyfont,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),

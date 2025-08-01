@@ -1,13 +1,16 @@
-import '../../../core/router/routes.dart';
-import '../../../core/utils/custom_button.dart';
-import '../../../core/utils/utils.dart';
-import '../widgets/onboard_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
-class OnboardingView extends StatefulWidget {
-  const OnboardingView({super.key});
+import '../../../core/router/routes.dart';
+import '../../../core/themes/theme_class.dart';
+import '../../../core/utils/custom_button.dart';
+import '../../../core/utils/media_query.dart';
+import '../../../generated/l10n.dart';
+import '../widgets/onboard_widget.dart';
 
+class OnboardingView extends StatefulWidget {
+  const OnboardingView({super.key, required this.theme});
+  final ThemeClass theme;
   @override
   State<OnboardingView> createState() => _OnboardingViewState();
 }
@@ -18,7 +21,7 @@ class _OnboardingViewState extends State<OnboardingView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: widget.theme.kBGColor,
       body: Stack(
         alignment: Alignment.center,
         children: [
@@ -30,45 +33,48 @@ class _OnboardingViewState extends State<OnboardingView> {
               });
             },
             children: [
-              const OnboardWidget(
+              OnboardWidget(
+                theme: widget.theme,
                 image: "assets/images/on1.jpg",
-                title: "Learn & Connect with Ease!",
-                subtitle:
-                    "Join the Easy Learn Academy community and stay connected with fellow students and experts in fields like Flutter, Full Stack, Cybersecurity, Frontend, Backend, and more.",
+                title: S.of(context).onBoardingTitle1,
+                subtitle: S.of(context).onBoardingDescription1,
               ),
-              const OnboardWidget(
+              OnboardWidget(
+                theme: widget.theme,
                 image: "assets/images/on2.jpg",
-                title: "Share Your Knowledge!",
-                subtitle:
-                    "Connect with your peers through posts and chats, and stay updated with the latest news and courses.",
+                title: S.of(context).onBoardingTitle2,
+                subtitle: S.of(context).onBoardingDescription2,
               ),
-              const OnboardWidget(
+              OnboardWidget(
+                theme: widget.theme,
                 image: "assets/images/on3.jpg",
-                title: "Learn from Experts!",
-                subtitle:
-                    "Access premium educational content, join courses, and participate in workshops to enhance your skills in the latest technologies.",
+                title: S.of(context).onBoardingTitle3,
+                subtitle: S.of(context).onBoardingDescription3,
               ),
             ],
           ),
           Positioned(
-            bottom: ScreenSize.height / 5,
+            bottom: context.screenHeight / 5,
             child: AnimatedSmoothIndicator(
               activeIndex: index,
               count: 3,
               effect: WormEffect(
-                dotColor: Colors.grey,
-                activeDotColor: kPrimaryColor,
-                dotHeight: ScreenSize.height / 50,
-                dotWidth: ScreenSize.width / 15,
-                spacing: ScreenSize.width / 15,
+                dotColor: widget.theme.hintText,
+                activeDotColor: widget.theme.kPrimaryColor,
+                dotHeight: context.screenHeight / 50,
+                dotWidth: context.screenWidth / 15,
+                spacing: context.screenWidth / 15,
                 type: WormType.thin,
               ),
             ),
           ),
           Positioned(
-            bottom: ScreenSize.height / 15,
+            bottom: context.screenHeight / 15,
             child: CustomButton(
-              text: index == 2 ? "Get Started" : "Next",
+              theme: widget.theme,
+              text: index == 2
+                  ? S.of(context).onBoardingButton
+                  : S.of(context).next,
               onTap: () {
                 if (index == 2) {
                   Navigator.pushReplacementNamed(context, Routes.login);

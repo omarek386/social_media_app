@@ -1,9 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:easy_learn/core/constants/cach_keys.dart';
-import 'package:easy_learn/core/services/database/cache_helper.dart';
-import 'package:easy_learn/features/Authentication/data/user_model.dart';
-import 'package:easy_learn/features/Chats/data/active_chat_model.dart';
-import 'package:easy_learn/features/Chats/data/message_model.dart';
+
+import '../../../core/constants/cach_keys.dart';
+import '../../../core/services/database/cache_helper.dart';
+import '../../Authentication/data/user_model.dart';
+import '../data/active_chat_model.dart';
+import '../data/message_model.dart';
 
 class ChatRepository {
   final _firestore = FirebaseFirestore.instance.collection('chats');

@@ -1,7 +1,9 @@
-import '../../../../core/utils/utils.dart';
-import '../cubit/post_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/utils/media_query.dart';
+import '../../../../generated/l10n.dart';
+import '../cubit/post_cubit.dart';
 
 class AddImageButtonToPost extends StatelessWidget {
   const AddImageButtonToPost({
@@ -16,11 +18,10 @@ class AddImageButtonToPost extends StatelessWidget {
       },
       child: Row(
         children: [
-          Icon(Icons.image, color: Colors.white, size: ScreenSize.width / 15),
+          Icon(Icons.image, size: context.screenWidth / 15),
           const SizedBox(width: 10),
-          Text('Select Image',
-              style: TextStyle(
-                  color: Colors.white, fontSize: ScreenSize.width / 23)),
+          Text(S.of(context).selectImage,
+              style: TextStyle(fontSize: context.screenWidth / 23)),
         ],
       ),
     );

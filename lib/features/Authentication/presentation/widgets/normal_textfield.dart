@@ -1,5 +1,8 @@
-import '../../../../core/utils/utils.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../../../core/utils/utils.dart';
 
 class NormalTextfield extends StatelessWidget {
   const NormalTextfield({
@@ -9,6 +12,7 @@ class NormalTextfield extends StatelessWidget {
     required this.hint,
     required this.label,
     required this.type,
+    required this.theme,
     this.validator,
   });
   final TextEditingController controller;
@@ -17,6 +21,8 @@ class NormalTextfield extends StatelessWidget {
   final String label;
   final TextInputType type;
   final String? Function(String?)? validator;
+  final ThemeClass theme;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -26,45 +32,47 @@ class NormalTextfield extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: kPrimaryColor,
-                fontSize: ScreenSize.width / 20,
+                color: theme.inputTextColor,
+                fontSize: context.screenWidth / 20,
                 fontFamily: kBodyfont,
               ),
             ),
           ],
         ),
         SizedBox(
-          height: ScreenSize.height / 60,
+          height: context.screenHeight / 60,
         ),
         TextFormField(
-          cursorColor: kPrimaryColor,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: const Color(0xffBBE1FA),
+            fontSize: context.screenWidth / 25,
+            fontFamily: kBodyfont,
           ),
+          cursorColor: theme.kPrimaryColor,
           keyboardType: type,
           controller: controller,
           decoration: InputDecoration(
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
-                color: kPrimaryColor,
-                width: ScreenSize.width / 250,
+                color: theme.kPrimaryColor,
+                width: context.screenWidth / 250,
               ),
               borderRadius: BorderRadius.circular(
-                ScreenSize.width / 40,
+                context.screenWidth / 40,
               ),
             ),
-            focusColor: kPrimaryColor,
-            fillColor: kThirdColor,
+            focusColor: theme.kPrimaryColor,
+            fillColor: theme.kThirdColor,
             filled: true,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
-                ScreenSize.width / 40,
+                context.screenWidth / 40,
               ),
             ),
             hintText: hint,
             hintStyle: TextStyle(
-              color: kBGColor,
-              fontSize: ScreenSize.width / 25,
+              color: const Color(0xffBBE1FA),
+              fontSize: context.screenWidth / 25,
               fontFamily: kBodyfont,
             ),
           ),

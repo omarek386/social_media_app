@@ -1,18 +1,20 @@
 import 'dart:developer';
 
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import 'core/services/database/cache_helper.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-
-import 'core/constants/apis.dart';
-import 'core/router/app_router.dart';
-import 'core/router/routes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'core/constants/apis.dart';
+import 'core/constants/cach_keys.dart';
+import 'core/router/app_router.dart';
+import 'core/router/routes.dart';
+import 'core/services/database/cache_helper.dart';
+import 'core/utils/utils.dart';
 import 'firebase_options.dart';
+import 'generated/l10n.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,12 +54,25 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    bool? isDarkTheme = CacheHelper.getData(key: isDarkModeKey);
     return ScreenUtilInit(
       designSize: const Size(360, 690),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (_, child) {
         return MaterialApp(
+          locale: isArabic() ? const Locale('ar') : const Locale('en'),
+          localizationsDelegates: [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
+          theme: ThemeData(
+            brightness:
+                isDarkTheme ?? true ? Brightness.dark : Brightness.light,
+          ),
           debugShowCheckedModeBanner: false,
           initialRoute: Routes.splash,
           onGenerateRoute: widget.appRouter.onGenerateRoute,

@@ -1,46 +1,52 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
 import '../cubit/post_cubit.dart';
 import '../widgets/add_post_button.dart';
 import '../widgets/home_screen_drawer.dart';
 import '../widgets/post_view.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/utils/utils.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: theme.kBGColor,
       appBar: AppBar(
-        iconTheme: const IconThemeData(color: Colors.white),
         centerTitle: true,
-        backgroundColor: kBGColor,
+        backgroundColor: theme.kBGColor,
         title: Text(
-          'Home screen',
+          S.of(context).homeScreen,
           style: TextStyle(
-            color: Colors.white,
             fontSize: 25.sp,
             fontFamily: kHeaderfont,
           ),
         ),
       ),
-      drawer: const HomeScreenDrawer(),
+      drawer: HomeScreenDrawer(
+        theme: theme,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: ScreenSize.width / 30,
-            vertical: ScreenSize.height / 80,
+            horizontal: context.screenWidth / 30,
+            vertical: context.screenHeight / 80,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const AddPostButton(),
+              AddPostButton(
+                theme: theme,
+              ),
               SizedBox(
-                height: ScreenSize.height / 20,
+                height: context.screenHeight / 20,
               ),
               const Divider(),
               StreamBuilder(
@@ -54,7 +60,6 @@ class HomeScreen extends StatelessWidget {
                     return Center(
                       child: Text(
                         'Error: ${snapshot.error}',
-                        style: const TextStyle(color: Colors.white),
                       ),
                     );
                   } else {
@@ -64,6 +69,7 @@ class HomeScreen extends StatelessWidget {
                       itemCount: snapshot.data!.length,
                       itemBuilder: (context, index) {
                         return PostView(
+                          theme: theme,
                           postModel: snapshot.data![index],
                         );
                       },

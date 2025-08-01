@@ -1,15 +1,20 @@
-import '../../../../core/utils/custom_button.dart';
-import '../../../../core/utils/utils.dart';
-import '../cubit/post_cubit.dart';
-import '../widgets/add_image_button_to_post.dart';
-import '../widgets/add_post_field.dart';
-import '../widgets/show_post_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/custom_button.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../../../core/utils/utils.dart';
+import '../../../../generated/l10n.dart';
+import '../cubit/post_cubit.dart';
+import '../widgets/add_image_button_to_post.dart';
+import '../widgets/add_post_field.dart';
+import '../widgets/show_post_image.dart';
+
 class AddPostScreen extends StatefulWidget {
-  const AddPostScreen({super.key});
+  const AddPostScreen({super.key, required this.theme});
+  final ThemeClass theme;
 
   @override
   AddPostScreenState createState() => AddPostScreenState();
@@ -19,27 +24,25 @@ class AddPostScreenState extends State<AddPostScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBGColor,
+      backgroundColor: widget.theme.kBGColor,
       appBar: AppBar(
-        backgroundColor: kBGColor,
+        backgroundColor: widget.theme.kBGColor,
         title: Text(
-          'Create New Post',
+          S.of(context).createNewPost,
           style: TextStyle(
-            color: Colors.white,
             fontFamily: kHeaderfont,
-            fontSize: ScreenSize.width / 15,
+            fontSize: context.screenWidth / 15,
           ),
         ),
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: BlocConsumer<PostCubit, PostState>(
         listener: (context, state) {
           if (state is PostUploadSuccess) {
             Navigator.pop(context);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Post uploaded successfully'),
+              SnackBar(
+                content: Text(S.of(context).uploadedPostSuccess),
                 backgroundColor: Colors.green,
               ),
             );
@@ -71,7 +74,8 @@ class AddPostScreenState extends State<AddPostScreen> {
                     const AddImageButtonToPost(),
                     const SizedBox(height: 20),
                     CustomButton(
-                        text: 'Share',
+                        theme: widget.theme,
+                        text: S.of(context).share,
                         onTap: () {
                           context.read<PostCubit>().addPost();
                         })

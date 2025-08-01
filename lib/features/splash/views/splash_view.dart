@@ -3,23 +3,29 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../../core/themes/theme_class.dart';
+import '../../../core/utils/media_query.dart';
 import '../../../core/utils/utils.dart';
 import '../../Home/presentation/views/home.dart';
 import 'onboarding_view.dart';
 
 class SplashView extends StatelessWidget {
-  const SplashView({super.key});
+  const SplashView({super.key, required this.theme});
+  final ThemeClass theme;
   @override
   Widget build(BuildContext context) {
-    ScreenSize.init(context);
     return AnimatedSplashScreen(
-      backgroundColor: kBGColor,
+      backgroundColor: theme.kBGColor,
       splash: kLogoIcon,
-      splashIconSize: ScreenSize.width / 2,
+      splashIconSize: context.screenWidth / 2,
       nextScreen: FirebaseAuth.instance.currentUser == null ||
               FirebaseAuth.instance.currentUser?.emailVerified == false
-          ? const OnboardingView()
-          : const Home(),
+          ? OnboardingView(
+              theme: theme,
+            )
+          : Home(
+              theme: theme,
+            ),
       splashTransition: SplashTransition.fadeTransition,
       duration: 3000,
       pageTransitionType: PageTransitionType.bottomToTop,

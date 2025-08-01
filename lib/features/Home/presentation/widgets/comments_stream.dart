@@ -1,15 +1,20 @@
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Home/data/post_model.dart';
-import 'package:easy_learn/features/Home/presentation/cubit/post_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../../../generated/l10n.dart';
+import '../../data/post_model.dart';
+import '../cubit/post_cubit.dart';
+
 class CommentsStream extends StatelessWidget {
   const CommentsStream({
     super.key,
+    required this.theme,
     required this.postModel,
   });
+  final ThemeClass theme;
 
   final PostModel postModel;
 
@@ -23,10 +28,9 @@ class CommentsStream extends StatelessWidget {
         } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
           return Center(
             child: Text(
-              'write the first comment xD ',
+              S.of(context).writeFirstComment,
               style: TextStyle(
-                color: Colors.white,
-                fontSize: ScreenSize.width / 25,
+                fontSize: context.screenWidth / 25,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -45,14 +49,14 @@ class CommentsStream extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CircleAvatar(
-                      radius: ScreenSize.width / 15,
+                      radius: context.screenWidth / 15,
                       backgroundImage:
                           NetworkImage(snapshot.data![index].commentByImageUrl),
                     ),
                   ],
                 ),
                 SizedBox(
-                  width: ScreenSize.width / 60,
+                  width: context.screenWidth / 60,
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,46 +67,45 @@ class CommentsStream extends StatelessWidget {
                           TextSpan(
                             text: '${snapshot.data![index].commentBy} ',
                             style: TextStyle(
-                              color: Colors.white,
-                              fontSize: ScreenSize.width / 20,
+                              fontSize: context.screenWidth / 20,
                               fontWeight: FontWeight.normal,
+                              color: theme.inputTextColor,
                             ),
                           ),
                           WidgetSpan(
-                            child: SizedBox(width: ScreenSize.width / 3),
+                            child: SizedBox(width: context.screenWidth / 3),
                           ),
                           TextSpan(
                             text: snapshot.data![index].commentByRole,
                             style: TextStyle(
-                              color: Colors.grey.shade300,
-                              fontSize: ScreenSize.width / 35,
+                              color: theme.hintText,
+                              fontSize: context.screenWidth / 35,
                             ),
                           ),
                         ],
                       ),
                     ),
                     Text(
-                      'added on ${DateFormat('MMM d, yyyy').format(snapshot.data![index].createdAt)}',
+                      '${S.of(context).addedOn} ${DateFormat('MMM d, yyyy').format(snapshot.data![index].createdAt)}',
                       style: TextStyle(
-                        color: Colors.grey.shade300,
-                        fontSize: ScreenSize.width / 25,
+                        color: theme.hintText,
+                        fontSize: context.screenWidth / 25,
                       ),
                     ),
                     SizedBox(
-                      height: ScreenSize.height / 120,
+                      height: context.screenHeight / 120,
                     ),
                     SizedBox(
-                      width: ScreenSize.width / 1.5,
+                      width: context.screenWidth / 1.5,
                       child: Text(
                         snapshot.data![index].commentText,
                         style: TextStyle(
-                          color: Colors.white,
-                          fontSize: ScreenSize.width / 25,
+                          fontSize: context.screenWidth / 25,
                         ),
                       ),
                     ),
                     SizedBox(
-                      height: ScreenSize.height / 120,
+                      height: context.screenHeight / 120,
                     ),
                   ],
                 ),

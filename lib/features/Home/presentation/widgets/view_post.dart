@@ -1,15 +1,20 @@
-import 'package:easy_learn/core/utils/utils.dart';
-import 'package:easy_learn/features/Home/data/post_model.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
+import '../../../../core/themes/theme_class.dart';
+import '../../../../core/utils/media_query.dart';
+import '../../../../generated/l10n.dart';
+import '../../data/post_model.dart';
 
 class ViewPost extends StatelessWidget {
   const ViewPost({
     super.key,
     required this.postModel,
+    required this.theme,
   });
 
   final PostModel postModel;
+  final ThemeClass theme;
 
   @override
   Widget build(BuildContext context) {
@@ -21,13 +26,13 @@ class ViewPost extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CircleAvatar(
-              radius: ScreenSize.width / 15,
+              radius: context.screenWidth / 15,
               backgroundImage: NetworkImage(postModel.userImageUrl),
             ),
           ],
         ),
         SizedBox(
-          width: ScreenSize.width / 60,
+          width: context.screenWidth / 60,
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,55 +43,53 @@ class ViewPost extends StatelessWidget {
                   TextSpan(
                     text: '${postModel.userName} ',
                     style: TextStyle(
-                      color: Colors.white,
-                      fontSize: ScreenSize.width / 20,
+                      fontSize: context.screenWidth / 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   WidgetSpan(
-                    child: SizedBox(width: ScreenSize.width / 3),
+                    child: SizedBox(width: context.screenWidth / 3),
                   ),
                   TextSpan(
                     text: postModel.userRole,
                     style: TextStyle(
-                      color: Colors.grey.shade300,
-                      fontSize: ScreenSize.width / 30,
+                      color: theme.hintText,
+                      fontSize: context.screenWidth / 30,
                     ),
                   ),
                 ],
               ),
             ),
             Text(
-              'Posted on ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
+              '${S.of(context).postedOn} ${DateFormat('MMM d, yyyy').format(postModel.createdAt)}',
               style: TextStyle(
-                color: Colors.grey.shade300,
-                fontSize: ScreenSize.width / 25,
+                color: theme.hintText,
+                fontSize: context.screenWidth / 25,
               ),
             ),
             SizedBox(
-              height: ScreenSize.height / 120,
+              height: context.screenHeight / 120,
             ),
             SizedBox(
-              width: ScreenSize.width / 1.5,
+              width: context.screenWidth / 1.5,
               child: Text(
                 postModel.content,
                 style: TextStyle(
-                  color: Colors.white,
-                  fontSize: ScreenSize.width / 25,
+                  fontSize: context.screenWidth / 25,
                 ),
               ),
             ),
             SizedBox(
-              height: ScreenSize.height / 120,
+              height: context.screenHeight / 120,
             ),
             if (postModel.imageUrl != '')
               Image.network(
                 postModel.imageUrl,
-                width: ScreenSize.width / 1.5,
+                width: context.screenWidth / 1.5,
                 fit: BoxFit.cover,
               ),
             SizedBox(
-              height: ScreenSize.height / 120,
+              height: context.screenHeight / 120,
             ),
           ],
         ),
