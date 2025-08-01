@@ -50,53 +50,52 @@ A comprehensive educational social platform built with Flutter that connects stu
 <table>
   <tr>
     <td align="center">
-      <img src="screenshots/post_detail_screen.png" width="250" alt="Post Details"/><br>
+      <img src="https://github.com/user-attachments/assets/320cb34f-8d10-4bd8-a991-21bf4bc44661" width="250" alt="Post Details"/><br>
       <b>Post Details</b>
     </td>
     <td align="center">
-      <img src="screenshots/create_post_screen.png" width="250" alt="Create Post"/><br>
+      <img src="https://github.com/user-attachments/assets/7640418a-611d-4578-a890-c350369c87ef" width="250" alt="Create Post"/><br>
       <b>Create Post</b>
     </td>
     <td align="center">
-      <img src="screenshots/chat_screen.png" width="250" alt="Chat Screen"/><br>
+      <img src="https://github.com/user-attachments/assets/7330a1ad-4eb1-4a34-a15f-ef03d363b9bd" width="250" alt="Chat Screen"/><br>
       <b>Chat Screen</b>
     </td>
   </tr>
 </table>
+
+
 
 ### 🎨 Themes & Settings
 
 <table>
   <tr>
     <td align="center">
-      <img src="screenshots/dark_mode_home.png" width="250" alt="Dark Mode"/><br>
-      <b>Dark Mode</b>
-    </td>
-    <td align="center">
-      <img src="screenshots/settings_screen.png" width="250" alt="Settings"/><br>
+      <img src="https://github.com/user-attachments/assets/71e30f20-0bff-4957-b38b-080caa9ac5de" width="250" alt="Settings"/><br>
       <b>Settings</b>
     </td>
     <td align="center">
-      <img src="screenshots/edit_profile_screen.png" width="250" alt="Edit Profile"/><br>
+      <img src="https://github.com/user-attachments/assets/9f68bd67-3941-42bc-84a7-51d6c19f0368" width="250" alt="Edit Profile"/><br>
       <b>Edit Profile</b>
     </td>
   </tr>
 </table>
+
 
 ### 🌐 Arabic Language Support
 
 <table>
   <tr>
     <td align="center">
-      <img src="screenshots/arabic_home.png" width="250" alt="Arabic Home"/><br>
+      <img src="https://github.com/user-attachments/assets/3bc58310-fbec-492b-9414-7b899f4cc7d9" width="250" alt="Arabic Home"/><br>
       <b>Arabic Home</b>
     </td>
     <td align="center">
-      <img src="screenshots/arabic_profile.png" width="250" alt="Arabic Profile"/><br>
-      <b>Arabic Profile</b>
+      <img src="https://github.com/user-attachments/assets/77f3476e-b5e0-44a1-b006-7efc440f180b" width="250" alt="Arabic Profile"/><br>
+      <b>Arabic Light</b>
     </td>
     <td align="center">
-      <img src="screenshots/language_switch.png" width="250" alt="Language Switch"/><br>
+      <img src="https://github.com/user-attachments/assets/e760ea3a-65b7-412c-8dba-c998fdc335a8" width="250" alt="chate light"/><br>
       <b>Language Switch</b>
     </td>
   </tr>
