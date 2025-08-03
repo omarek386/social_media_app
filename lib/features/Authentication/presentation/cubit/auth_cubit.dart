@@ -1,124 +1,160 @@
 import 'dart:io';
 
-import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 
-import '../../data/user_model.dart';
-import '../../repository/auth_repo.dart';
+import '../../../../core/error/failures.dart';
+import '../../../../core/usecases/usecase.dart';
+import '../../di/auth_dependency_injection.dart';
+import '../../domain/usecases/get_current_location.dart';
+import '../../domain/usecases/pick_image.dart';
+import '../../domain/usecases/signin_with_email_password.dart';
+import '../../domain/usecases/signin_with_google.dart';
+import '../../domain/usecases/signout.dart';
+import '../../domain/usecases/signup_with_email_password.dart';
 
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit() : super(AuthInitial());
-  AuthRepo authRepo = AuthRepo();
+  final SignInWithEmailAndPasswordUseCase _signInWithEmailAndPasswordUseCase;
+  final SignUpWithEmailAndPasswordUseCase _signUpWithEmailAndPasswordUseCase;
+  final SignInWithGoogleUseCase _signInWithGoogleUseCase;
+  final PickImageUseCase _pickImageUseCase;
+  final GetCurrentLocationUseCase _getCurrentLocationUseCase;
+  final SignOutUseCase _signOutUseCase;
 
-  //* Sign Up
+  AuthCubit({
+    SignInWithEmailAndPasswordUseCase? signInWithEmailAndPasswordUseCase,
+    SignUpWithEmailAndPasswordUseCase? signUpWithEmailAndPasswordUseCase,
+    SignInWithGoogleUseCase? signInWithGoogleUseCase,
+    PickImageUseCase? pickImageUseCase,
+    GetCurrentLocationUseCase? getCurrentLocationUseCase,
+    SignOutUseCase? signOutUseCase,
+  })  : _signInWithEmailAndPasswordUseCase =
+            signInWithEmailAndPasswordUseCase ??
+                sl<SignInWithEmailAndPasswordUseCase>(),
+        _signUpWithEmailAndPasswordUseCase =
+            signUpWithEmailAndPasswordUseCase ??
+                sl<SignUpWithEmailAndPasswordUseCase>(),
+        _signInWithGoogleUseCase =
+            signInWithGoogleUseCase ?? sl<SignInWithGoogleUseCase>(),
+        _pickImageUseCase = pickImageUseCase ?? sl<PickImageUseCase>(),
+        _getCurrentLocationUseCase =
+            getCurrentLocationUseCase ?? sl<GetCurrentLocationUseCase>(),
+        _signOutUseCase = signOutUseCase ?? sl<SignOutUseCase>(),
+        super(AuthInitial());
 
-  TextEditingController emailUP = TextEditingController();
-  TextEditingController passwordUP = TextEditingController();
-  TextEditingController nameUP = TextEditingController();
-  TextEditingController phoneUP = TextEditingController();
+  //* Controllers and form keys
+  final TextEditingController emailUP = TextEditingController();
+  final TextEditingController passwordUP = TextEditingController();
+  final TextEditingController nameUP = TextEditingController();
+  final TextEditingController phoneUP = TextEditingController();
+  final TextEditingController emailIN = TextEditingController();
+  final TextEditingController passwordIN = TextEditingController();
+
+  final GlobalKey<FormState> emailKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> passwordKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> nameKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> emailKeyIN = GlobalKey<FormState>();
+  final GlobalKey<FormState> passwordKeyIN = GlobalKey<FormState>();
+
   String? userType;
-  GlobalKey<FormState> emailKey = GlobalKey<FormState>();
-  GlobalKey<FormState> passwordKey = GlobalKey<FormState>();
-  GlobalKey<FormState> phoneKey = GlobalKey<FormState>();
-  GlobalKey<FormState> nameKey = GlobalKey<FormState>();
-
-  Future<void> signUp() async {
-    emit(AuthSignUpLoading());
-    Either<UserModel, String> response =
-        await authRepo.signUpWithEmailAndPassword(
-      name: nameUP.text,
-      phoneNumber: phoneUP.text,
-      email: emailUP.text,
-      password: passwordUP.text,
-      userType: userType ?? '',
-    );
-    response.fold(
-      (user) {
-        emit(AuthSignUpSuccess());
-      },
-      (message) {
-        emit(AuthSignUpFailed(message));
-      },
-    );
-  }
-
-  //* pick image
-
   File? image;
 
-  Future<void> pickImage() async {
-    emit(AuthPickImageLoading());
+  //* Use case methods
+  Future<void> signUp() async {
+    emit(AuthSignUpLoading());
 
-    await authRepo.imagePick().then(
-      (value) {
-        value.fold(
-          (image) {
-            this.image = image;
-            emit(AuthPickImageSuccess());
-          },
-          (message) {
-            emit(AuthPickImageFailed(message));
-          },
-        );
-      },
+    final result = await _signUpWithEmailAndPasswordUseCase(
+      SignUpParams(
+        name: nameUP.text,
+        phoneNumber: phoneUP.text,
+        email: emailUP.text,
+        password: passwordUP.text,
+        userType: userType ?? '',
+      ),
+    );
+
+    result.fold(
+      (failure) => emit(AuthSignUpFailed(_mapFailureToMessage(failure))),
+      (user) => emit(AuthSignUpSuccess()),
     );
   }
-
-//* Sign In
-
-  TextEditingController emailIN = TextEditingController();
-  TextEditingController passwordIN = TextEditingController();
-  GlobalKey<FormState> emailKeyIN = GlobalKey<FormState>();
-  GlobalKey<FormState> passwordKeyIN = GlobalKey<FormState>();
 
   Future<void> signIn() async {
     emit(AuthSignInLoading());
 
-    Either<void, String> response = await authRepo.signInWithEmailAndPassword(
-      emailIN.text,
-      passwordIN.text,
+    final result = await _signInWithEmailAndPasswordUseCase(
+      SignInParams(
+        email: emailIN.text,
+        password: passwordIN.text,
+      ),
     );
-    response.fold(
-      (user) {
-        emit(AuthSignInSuccess());
-      },
-      (message) {
-        emit(AuthSignInFailed(message));
-      },
+
+    result.fold(
+      (failure) => emit(AuthSignInFailed(_mapFailureToMessage(failure))),
+      (_) => emit(AuthSignInSuccess()),
     );
   }
 
-  //* location
+  Future<void> signInWithGoogle() async {
+    emit(AuthSignInLoading());
+
+    final result = await _signInWithGoogleUseCase(const NoParams());
+
+    result.fold(
+      (failure) => emit(AuthSignInFailed(_mapFailureToMessage(failure))),
+      (user) => emit(AuthSignInSuccess()),
+    );
+  }
+
+  Future<void> pickImage() async {
+    emit(AuthPickImageLoading());
+
+    final result = await _pickImageUseCase(const NoParams());
+
+    result.fold(
+      (failure) => emit(AuthPickImageFailed(_mapFailureToMessage(failure))),
+      (pickedImage) {
+        image = pickedImage;
+        emit(AuthPickImageSuccess());
+      },
+    );
+  }
 
   Future<void> getLocation() async {
     emit(AuthLocationLoading());
-    await authRepo.getLocation().then(
-      (value) {
-        value.fold(
-          (position) {
-            emit(AuthLocationSuccess(position));
-            return position;
-          },
-          (message) {
-            emit(AuthLocationFailed(message));
-          },
-        );
-      },
+
+    final result = await _getCurrentLocationUseCase(const NoParams());
+
+    result.fold(
+      (failure) => emit(AuthLocationFailed(_mapFailureToMessage(failure))),
+      (position) => emit(AuthLocationSuccess(position)),
     );
   }
 
-  String? nameValidator(value) {
+  Future<void> signOut() async {
+    emit(AuthSignInLoading());
+
+    final result = await _signOutUseCase(const NoParams());
+
+    result.fold(
+      (failure) => emit(AuthSignInFailed(_mapFailureToMessage(failure))),
+      (_) => emit(AuthSignInSuccess()),
+    );
+  }
+
+  //* Validation methods
+  String? nameValidator(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your name';
     }
     return null;
   }
 
-  String? passwordValidator(value) {
+  String? passwordValidator(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter a password';
     }
@@ -128,7 +164,7 @@ class AuthCubit extends Cubit<AuthState> {
     return null;
   }
 
-  String? emailValidator(value) {
+  String? emailValidator(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your email';
     }
@@ -141,7 +177,7 @@ class AuthCubit extends Cubit<AuthState> {
     return null;
   }
 
-  String? phoneNumberValidator(value) {
+  String? phoneNumberValidator(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your phone number';
     }
@@ -152,16 +188,34 @@ class AuthCubit extends Cubit<AuthState> {
     return null;
   }
 
-  signInWithGoogle() async {
-    emit(AuthSignInLoading());
-    Either<UserModel, String> response = await authRepo.signInWithGoogle();
-    response.fold(
-      (user) {
-        emit(AuthSignInSuccess());
-      },
-      (message) {
-        emit(AuthSignInFailed(message));
-      },
-    );
+  //* Helper methods
+  String _mapFailureToMessage(Failure failure) {
+    switch (failure.runtimeType) {
+      case AuthFailure:
+        return failure.message;
+      case ServerFailure:
+        return 'Server error occurred';
+      case NetworkFailure:
+        return 'Network error occurred';
+      case LocationFailure:
+        return failure.message;
+      case ImageFailure:
+        return failure.message;
+      case ValidationFailure:
+        return failure.message;
+      default:
+        return 'Unexpected error occurred';
+    }
+  }
+
+  @override
+  Future<void> close() {
+    emailUP.dispose();
+    passwordUP.dispose();
+    nameUP.dispose();
+    phoneUP.dispose();
+    emailIN.dispose();
+    passwordIN.dispose();
+    return super.close();
   }
 }

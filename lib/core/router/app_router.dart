@@ -25,7 +25,6 @@ import 'routes.dart';
 
 class AppRouter {
   Route onGenerateRoute(RouteSettings settings) {
-    AuthCubit authCubit = AuthCubit();
     PostCubit postCubit = PostCubit();
     ChatCubit chatCubit = ChatCubit();
     bool? isDarkMode = CacheHelper.getData(key: isDarkModeKey);
@@ -43,7 +42,7 @@ class AppRouter {
       case Routes.login:
         return MaterialPageRoute(
             builder: (_) => BlocProvider(
-                  create: (context) => authCubit,
+                  create: (context) => AuthCubit(),
                   child: SigninView(
                     theme: theme,
                   ),
@@ -51,7 +50,7 @@ class AppRouter {
       case Routes.signup:
         return MaterialPageRoute(
             builder: (_) => BlocProvider(
-                  create: (context) => authCubit,
+                  create: (context) => AuthCubit(),
                   child: SignupView(
                     theme: theme,
                   ),

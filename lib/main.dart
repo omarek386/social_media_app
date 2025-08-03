@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/constants/apis.dart';
 import 'core/constants/cach_keys.dart';
+import 'core/di/dependency_injection.dart';
 import 'core/router/app_router.dart';
 import 'core/router/routes.dart';
 import 'core/services/database/cache_helper.dart';
@@ -26,6 +27,10 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  // Initialize dependency injection
+  await initDependencies();
+
   runApp(MyApp(
     appRouter: AppRouter(),
   ));
