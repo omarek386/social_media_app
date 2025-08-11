@@ -6,12 +6,12 @@ import '../../../../core/themes/theme_class.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../data/post_model.dart';
+import '../../domain/entities/post.dart';
 import 'like_and_comment_w_idget.dart';
 
 class PostView extends StatelessWidget {
   const PostView({super.key, required this.postModel, required this.theme});
-  final PostModel postModel;
+  final Post postModel;
   final ThemeClass theme;
 
   @override

@@ -6,7 +6,7 @@ import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../generated/l10n.dart';
-import '../../data/post_model.dart';
+import '../../domain/entities/post.dart';
 import '../cubit/post_cubit.dart';
 import '../widgets/add_comment_section_widget.dart';
 import '../widgets/comments_stream.dart';
@@ -15,7 +15,7 @@ import '../widgets/view_post.dart';
 class AddCommentScreen extends StatelessWidget {
   const AddCommentScreen(
       {super.key, required this.postModel, required this.theme});
-  final PostModel postModel;
+  final Post postModel;
   final ThemeClass theme;
 
   @override

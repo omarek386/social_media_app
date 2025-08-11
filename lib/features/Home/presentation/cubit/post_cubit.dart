@@ -1,59 +1,83 @@
 import 'dart:io';
-
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../data/comment_model.dart';
-import '../../data/post_model.dart';
-import '../../repository/post_repo.dart';
+import '../../domain/entities/post.dart';
+import '../../domain/entities/comment.dart';
+import '../../domain/usecases/add_post.dart';
+import '../../domain/usecases/pick_image.dart';
+import '../../domain/usecases/like_post.dart';
+import '../../domain/usecases/add_comment.dart';
+import '../../domain/usecases/watch_posts.dart';
+import '../../domain/usecases/watch_comments.dart';
+import '../../di/home_dependency_injection.dart';
 
 part 'post_state.dart';
 
 class PostCubit extends Cubit<PostState> {
-  PostCubit() : super(PostInitial());
+  PostCubit({
+    AddPostUseCase? addPostUseCase,
+    PickPostImageUseCase? pickImageUseCase,
+    LikePostUseCase? likePostUseCase,
+    UnlikePostUseCase? unlikePostUseCase,
+    IsPostLikedUseCase? isPostLikedUseCase,
+    AddCommentUseCase? addCommentUseCase,
+    WatchPostsUseCase? watchPostsUseCase,
+    WatchCommentsUseCase? watchCommentsUseCase,
+  })  : _addPost = addPostUseCase ?? sl<AddPostUseCase>(),
+        _pickImage = pickImageUseCase ?? sl<PickPostImageUseCase>(),
+        _likePost = likePostUseCase ?? sl<LikePostUseCase>(),
+        _unlikePost = unlikePostUseCase ?? sl<UnlikePostUseCase>(),
+        _isPostLiked = isPostLikedUseCase ?? sl<IsPostLikedUseCase>(),
+        _addComment = addCommentUseCase ?? sl<AddCommentUseCase>(),
+        _watchPosts = watchPostsUseCase ?? sl<WatchPostsUseCase>(),
+        _watchComments = watchCommentsUseCase ?? sl<WatchCommentsUseCase>(),
+        super(PostInitial());
+
   final TextEditingController contentController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  final PostRepo _postRepo = PostRepo();
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final TextEditingController commentController = TextEditingController();
 
-  void addPost() async {
-    emit(PostUploadLoading());
-    try {
-      await _postRepo.addPost(content: contentController.text);
-      emit(PostUploadSuccess());
-    } catch (e) {
-      emit(PostUploadError(e.toString()));
-    }
-  }
+  final AddPostUseCase _addPost;
+  final PickPostImageUseCase _pickImage;
+  final LikePostUseCase _likePost;
+  final UnlikePostUseCase _unlikePost;
+  final IsPostLikedUseCase _isPostLiked;
+  final AddCommentUseCase _addComment;
+  final WatchPostsUseCase _watchPosts;
+  final WatchCommentsUseCase _watchComments;
 
   File? postImage;
 
   void imagePick() async {
     try {
       emit(PostUploadLoading());
-      await _postRepo.imagePick();
-      postImage = _postRepo.postImage;
+  await _pickImage();
+  final path = _pickImage.path;
+      if (path != null) postImage = File(path);
       emit(PostImagePicked());
     } catch (e) {
       emit(PostImageError(e.toString()));
     }
   }
 
-  Stream<List<PostModel>> getPostList() async* {
-    await for (var snapshot in _firestore
-        .collection('posts')
-        .orderBy('createdAt', descending: true)
-        .snapshots()) {
-      yield snapshot.docs.map((e) => PostModel.fromMap(e.data())).toList();
+  void addPost() async {
+    emit(PostUploadLoading());
+    try {
+  await _addPost(contentController.text);
+      emit(PostUploadSuccess());
+      contentController.clear();
+      postImage = null;
+    } catch (e) {
+      emit(PostUploadError(e.toString()));
     }
   }
 
-  //* Like and unlike post
+  Stream<List<Post>> getPostList() => _watchPosts();
 
   Future<void> addLike({required String postID, required int likes}) async {
     try {
-      await _postRepo.likePost(postId: postID, likes: likes);
+  await _likePost(postID, likes);
     } catch (e) {
       emit(PostUploadError(e.toString()));
     }
@@ -61,7 +85,7 @@ class PostCubit extends Cubit<PostState> {
 
   Future<bool> isPostLiked({required String postID}) async {
     try {
-      return await _postRepo.isPostLiked(postID);
+  return await _isPostLiked(postID);
     } catch (e) {
       throw Exception(e.toString());
     }
@@ -69,21 +93,16 @@ class PostCubit extends Cubit<PostState> {
 
   Future<void> unlikePost({required String postID, required int likes}) async {
     try {
-      await _postRepo.unLikePost(postID, likes);
+  await _unlikePost(postID, likes);
     } catch (e) {
       emit(PostUploadError(e.toString()));
     }
   }
 
-  //* Comment on post
-
-  TextEditingController commentController = TextEditingController();
-
   Future<void> addComment({required String postID}) async {
     emit(PostCommentLoading());
     try {
-      await _postRepo.addCommentToPost(
-          postId: postID, commentText: commentController.text);
+  await _addComment(postID, commentController.text);
       emit(PostCommentAdded());
     } catch (e) {
       emit(PostCommentError(e.toString()));
@@ -92,21 +111,6 @@ class PostCubit extends Cubit<PostState> {
     }
   }
 
-  Stream<List<CommentModel>> getComments({required String postID}) async* {
-    try {
-      String postId = await _postRepo.getPostDocId(postID);
-      await for (var snapshot in _firestore
-          .collection('posts')
-          .doc(postId)
-          .collection('comments')
-          .orderBy('createdAt', descending: true)
-          .snapshots()) {
-        yield snapshot.docs
-            .map((e) => CommentModel.fromMap(e.data()))
-            .toList(); //* void to List<CommentModel>
-      }
-    } catch (e) {
-      emit(PostCommentError(e.toString()));
-    }
-  }
+  Stream<List<Comment>> getComments({required String postID}) =>
+      _watchComments(postID);
 }

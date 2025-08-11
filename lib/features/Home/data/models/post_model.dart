@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../domain/entities/post.dart';
 
 class PostModel {
   final String content;
@@ -54,4 +55,30 @@ class PostModel {
       postID: map['postID'],
     );
   }
+
+  Post toEntity() => Post(
+        content: content,
+        imageUrl: imageUrl,
+        createdAt: createdAt,
+        userName: userName,
+        userImageUrl: userImageUrl,
+        userEmail: userEmail,
+        userRole: userRole,
+        likes: likes,
+        comments: comments,
+        postID: postID,
+      );
+
+  factory PostModel.fromEntity(Post post) => PostModel(
+        content: post.content,
+        imageUrl: post.imageUrl,
+        createdAt: post.createdAt,
+        userName: post.userName,
+        userImageUrl: post.userImageUrl,
+        userEmail: post.userEmail,
+        userRole: post.userRole,
+        likes: post.likes,
+        comments: post.comments,
+        postID: post.postID,
+      );
 }

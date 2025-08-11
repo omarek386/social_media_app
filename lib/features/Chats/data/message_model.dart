@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../domain/entities/message.dart';
 
 class MessageModel {
   final String message;
@@ -46,4 +47,15 @@ class MessageModel {
       'timestamp': timestamp,
     };
   }
+
+  Message toEntity() => Message(
+        message: message,
+        senderName: senderName,
+        senderEmail: senderEmail,
+        senderImage: senderImage,
+        receiverName: receiverName,
+        receiverEmail: receiverEmail,
+        receiverImage: receiverImage,
+        timestamp: timestamp,
+      );
 }

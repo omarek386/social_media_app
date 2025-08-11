@@ -8,8 +8,7 @@ final class PostInitial extends PostState {}
 final class PostLoading extends PostState {}
 
 final class PostLoaded extends PostState {
-  final List<PostModel> posts;
-
+  final List<Post> posts;
   PostLoaded(this.posts);
 }
 

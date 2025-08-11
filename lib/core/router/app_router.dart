@@ -11,7 +11,7 @@ import '../../features/Authentication/presentation/views/signup_view.dart';
 import '../../features/Chats/presentation/cubit/chat_cubit.dart';
 import '../../features/Chats/presentation/views/user_chat_screen.dart';
 import '../../features/Chats/presentation/views/users_view.dart';
-import '../../features/Home/data/post_model.dart';
+import '../../features/Home/domain/entities/post.dart';
 import '../../features/Home/presentation/cubit/post_cubit.dart';
 import '../../features/Home/presentation/views/add_comment_screen.dart';
 import '../../features/Home/presentation/views/add_post_screen.dart';
@@ -74,11 +74,11 @@ class AppRouter {
                   ),
                 ));
       case Routes.addComment:
-        PostModel postModel = settings.arguments as PostModel;
+        Post post = settings.arguments as Post;
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) => postCubit,
-            child: AddCommentScreen(postModel: postModel, theme: theme),
+            child: AddCommentScreen(postModel: post, theme: theme),
           ),
         );
       case Routes.usersView:

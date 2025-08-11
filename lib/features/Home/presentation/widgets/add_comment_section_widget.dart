@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../generated/l10n.dart';
-import '../../data/post_model.dart';
+import '../../domain/entities/post.dart';
 import '../cubit/post_cubit.dart';
 
 class AddCommentSectionWidget extends StatelessWidget {
@@ -14,7 +14,7 @@ class AddCommentSectionWidget extends StatelessWidget {
     required this.theme,
   });
 
-  final PostModel postModel;
+  final Post postModel;
   final ThemeClass theme;
 
   @override

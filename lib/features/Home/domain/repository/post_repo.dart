@@ -6,10 +6,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/constants/cach_keys.dart';
-import '../../../core/services/database/cache_helper.dart';
-import '../data/comment_model.dart';
-import '../data/post_model.dart';
+import '../../../../core/constants/cach_keys.dart';
+import '../../../../core/services/database/cache_helper.dart';
+import '../../data/models/comment_model.dart';
+import '../../data/models/post_model.dart';
 
 class PostRepo {
   final CollectionReference<Map<String, dynamic>> _firebaseStore =

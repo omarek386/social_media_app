@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../generated/l10n.dart';
-import '../../data/post_model.dart';
+import '../../domain/entities/post.dart';
 
 class ViewPost extends StatelessWidget {
   const ViewPost({
@@ -13,7 +13,7 @@ class ViewPost extends StatelessWidget {
     required this.theme,
   });
 
-  final PostModel postModel;
+  final Post postModel;
   final ThemeClass theme;
 
   @override

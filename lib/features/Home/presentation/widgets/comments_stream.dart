@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/themes/theme_class.dart';
 import '../../../../core/utils/media_query.dart';
 import '../../../../generated/l10n.dart';
-import '../../data/post_model.dart';
+import '../../domain/entities/post.dart';
 import '../cubit/post_cubit.dart';
 
 class CommentsStream extends StatelessWidget {
@@ -16,7 +16,7 @@ class CommentsStream extends StatelessWidget {
   });
   final ThemeClass theme;
 
-  final PostModel postModel;
+  final Post postModel;
 
   @override
   Widget build(BuildContext context) {

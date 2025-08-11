@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/utils/media_query.dart';
-import '../../data/post_model.dart';
+import '../../domain/entities/post.dart';
 import '../cubit/post_cubit.dart';
 
 class LikeAndCommentWIdget extends StatefulWidget {
@@ -11,7 +11,7 @@ class LikeAndCommentWIdget extends StatefulWidget {
     super.key,
     required this.postModel,
   });
-  final PostModel postModel;
+  final Post postModel;
 
   @override
   State<LikeAndCommentWIdget> createState() => _LikeAndCommentWIdgetState();

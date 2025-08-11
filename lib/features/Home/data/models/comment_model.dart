@@ -1,3 +1,5 @@
+import '../../domain/entities/comment.dart';
+
 class CommentModel {
   final String commentText;
   final String commentBy;
@@ -32,4 +34,20 @@ class CommentModel {
       'createdAt': createdAt.toIso8601String(),
     };
   }
+
+  Comment toEntity() => Comment(
+        commentText: commentText,
+        commentBy: commentBy,
+        commentByImageUrl: commentByImageUrl,
+        commentByRole: commentByRole,
+        createdAt: createdAt,
+      );
+
+  factory CommentModel.fromEntity(Comment comment) => CommentModel(
+        commentText: comment.commentText,
+        commentBy: comment.commentBy,
+        commentByImageUrl: comment.commentByImageUrl,
+        commentByRole: comment.commentByRole,
+        createdAt: comment.createdAt,
+      );
 }
