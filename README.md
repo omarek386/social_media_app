@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:21384A,55:396685,100:79ADAD&height=220&section=header&text=Easy%20Learn&fontSize=54&fontColor=ffffff&fontAlignY=38&desc=Educational%20Social%20Platform%20%E2%80%A2%20Khalifa%20Learn%20Academy&descSize=17&descAlignY=60&animation=fadeIn" width="100%" alt="Easy Learn — Educational Social Platform Banner" />
+<img src="assets/banner.svg" width="100%" alt="Easy Learn — Educational Social Platform Banner" />
 
 <br />
 
@@ -315,4 +315,4 @@ social_media_app/
 ---
 
 <!-- Footer Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:79ADAD,50:396685,100:21384A&height=120&section=footer" width="100%" alt="Easy Learn Footer Banner" />
+<img src="assets/footer.svg" width="100%" alt="Easy Learn Footer Banner" />
